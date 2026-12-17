@@ -1,0 +1,30 @@
+{
+  "notes": [
+    "Scenario generation should use the explicit weighted_demands below.",
+    "These weights are time-averaged weighted-node demand estimates derived from isolated micro-cluster baselines.",
+    "The apps section is retained only as a footprint-style reference and fallback for older tooling."
+  ],
+  "node_weights": {
+    "H100": 1.0,
+    "A100": 0.5
+  },
+  "weighted_demands": {
+    "batch-app": 0.886,
+    "infer-app": 1.06,
+    "train-app": 0.847
+  },
+  "apps": {
+    "batch-app": {
+      "H100": 1,
+      "A100": 2
+    },
+    "train-app": {
+      "H100": 2,
+      "A100": 3
+    },
+    "infer-app": {
+      "H100": 3,
+      "A100": 5
+    }
+  }
+}

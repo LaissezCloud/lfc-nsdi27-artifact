@@ -1,0 +1,131 @@
+{
+  "lc_version": "1",
+  "experiment": "price_response",
+  "experiment_json_sha256": "45c435bd72ebe43d239796fd4fe585eac19b9417095d3ec250a8fa5e49466194",
+  "variant": null,
+  "config": {
+    "id": "lfc-arrival/arrival",
+    "arm": "lfc-arrival",
+    "name": "arrival",
+    "kind": "experiment",
+    "scheduler": "lfc",
+    "cluster": "harness/cluster_configs/cluster.micro.json",
+    "experiment_config": "harness/experiment_configs/eq2_1_source_experiment_config.json",
+    "preempt_file": null,
+    "non_preempt_price_factor": 1.0,
+    "master_seed": 209196964,
+    "timeout_seconds": 1500,
+    "pre_app_warmup_seconds": 0,
+    "mapping": {
+      "batch-app": 1,
+      "train-app": 1
+    },
+    "seed_bases": {
+      "batch-app": 1008679914,
+      "train-app": 1668716656
+    },
+    "metadata": {
+      "figure": "eq2_1",
+      "machines": [
+        "H100_0001",
+        "H100_0002",
+        "A100_0001",
+        "A100_0002"
+      ],
+      "kind": "experiment"
+    },
+    "env": {
+      "BATCH_APP_MAX_NODES": "1",
+      "TRAIN_APP_START_TICK": "150",
+      "TRAIN_APP_WORK_PER_EPOCH": "18",
+      "TRAIN_APP_BUDGET": "34.515",
+      "TRAIN_APP_MAX_TICKS": "230"
+    },
+    "rep": 1,
+    "cluster_sha256": "45a7c00a9531908702f7d2e9e122d079eb63e416ff50b3eb42450e49219bc7d1"
+  },
+  "source": {
+    "laissezcloud_tree_digest": "7180d95b6a797e863729de48f7ff222f60c170a4ae491c5a9958f12a6584747f",
+    "harness_tree_digest": "2a224525457aea23bdf513c4723a0d1eb2b1b53f20aaf316703296f7b35f9358"
+  },
+  "images": {
+    "scheduler": {
+      "ref": "lcae-lfc:7180d95b6a79",
+      "id": "sha256:8fe5db64a0bdc4923b18877a0e9496cac4dbe4c74c466fb6c49131b0ee62bded"
+    },
+    "cloud-madcim": {
+      "ref": "lcae-cloud-madcim:7180d95b6a79",
+      "id": "sha256:ed01c9ae7127fc3a54c0cdbe91b486a9e1b4d8c16b360c6fccfa334013b60dd5"
+    },
+    "finance-dashboard": {
+      "ref": "lcae-finance-dashboard:7180d95b6a79",
+      "id": "sha256:0850ed94ffdb981d42d190eb289434286e7a38cbc2c439c42e5b685abdfc932e"
+    },
+    "batch-app": {
+      "ref": "lcae-app-7180d95b6a79:batch-app",
+      "id": "sha256:09cacfe0373ba850ec1fc90d25cfcb23535492b438947607a84e03dadf6f9b07"
+    },
+    "train-app": {
+      "ref": "lcae-app-7180d95b6a79:train-app",
+      "id": "sha256:74bc314260cd5f6b7afd19910d618510f809bb0d46dceb734b0c062ca3450be2"
+    }
+  },
+  "infer_trace_sha256": "5fc223d97cd897c7f6e25df098dd4ac1f07cf287f9dd73b5ae868003b9bf3c4b",
+  "isolation": {
+    "namespace": "lcae-66f615ae",
+    "run_id": "lcae-66f615ae-price_response"
+  },
+  "host": {
+    "os": "Linux-6.12.121.1.amd64-smp-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "cpus": 12,
+    "cpu_model": "Intel(R) Xeon(R) Gold 6142 CPU @ 2.60GHz",
+    "mem_total": "394804692 kB",
+    "docker_server": "29.10.1",
+    "docker_compose": "5.8.1"
+  },
+  "parallel_slots": 1,
+  "command": [
+    "/usr/bin/python3",
+    "harness/scripts/run_evals.py",
+    "--scheduler",
+    "lfc",
+    "--project-path",
+    "laissezcloud",
+    "--cluster-config",
+    "harness/cluster_configs/cluster.micro.json",
+    "--experiment-config",
+    "harness/experiment_configs/eq2_1_source_experiment_config.json",
+    "--run-plan-config",
+    "_gridout/lfc-arrival/.inflight/arrival.9564/unit_plan.json",
+    "--results-dir",
+    "_gridout/lfc-arrival/.inflight/arrival.9564/run",
+    "--master-seed",
+    "209196964",
+    "--timeout-seconds",
+    "1500",
+    "--pre-app-warmup-seconds",
+    "0",
+    "--non-preempt-price-factor",
+    "1.0",
+    "--run-id",
+    "lcae-66f615ae-price_response",
+    "--namespace",
+    "lcae-66f615ae",
+    "--compose-project",
+    "lcae-66f615ae",
+    "--net-name",
+    "lcae-66f615ae-net",
+    "--workspace-base",
+    "_gridout/.ws",
+    "--no-host-ports"
+  ],
+  "started_at": "2026-12-16T18:48:49+00:00",
+  "finished_at": "2026-12-16T18:50:50+00:00",
+  "wall_seconds": 121.5,
+  "run_evals_rc": 0,
+  "stats_rows": 2,
+  "stats_rows_expected": 2,
+  "leftover_docker_objects_removed": [],
+  "verified": true
+}

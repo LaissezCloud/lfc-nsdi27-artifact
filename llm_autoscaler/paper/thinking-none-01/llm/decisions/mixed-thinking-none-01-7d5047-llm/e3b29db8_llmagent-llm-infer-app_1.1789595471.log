@@ -1,0 +1,23 @@
+2026/09/16 21:48:16 [llm-agent] profile=infer app=e3b29db8_llm-infer-app_1 otlp=:4317 plans=http://e3b29db8_llm-infer-app_1:8080/managed-plan model=http://lc-llm-model-thinking-none-01--5862499-n0-g0:8080
+2026/09/16 21:48:20 [llm-agent] window=1 seq=1 phase=pending thinking=false tool=submit_market_plan outcome=applied latency_ms=1035 
+2026/09/16 21:48:22 [llm-agent] window=8 seq=3 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=999 
+2026/09/16 21:48:29 [llm-agent] window=20 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1609 
+2026/09/16 21:48:36 [llm-agent] window=34 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1779 
+2026/09/16 21:48:43 [llm-agent] window=48 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1822 
+2026/09/16 21:48:50 [llm-agent] window=62 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1812 
+2026/09/16 21:48:57 [llm-agent] window=76 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1851 
+2026/09/16 21:49:04 [llm-agent] window=90 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1826 
+2026/09/16 21:49:11 [llm-agent] window=104 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1833 
+2026/09/16 21:49:18 [llm-agent] window=118 seq=4 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1832 
+2026/09/16 21:49:23 [llm-agent] window=128 seq=5 phase=running thinking=false tool=hold outcome=held latency_ms=1810 
+2026/09/16 21:49:25 [llm-agent] window=131 seq=6 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1749 
+2026/09/16 21:49:27 [llm-agent] window=137 seq=7 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=1772 
+2026/09/16 21:49:35 [llm-agent] window=151 seq=7 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2133 
+2026/09/16 21:49:38 [llm-agent] window=157 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2120 
+2026/09/16 21:49:45 [llm-agent] window=172 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2252 
+2026/09/16 21:49:53 [llm-agent] window=187 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2270 
+2026/09/16 21:50:00 [llm-agent] window=202 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2238 
+2026/09/16 21:50:08 [llm-agent] window=217 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2276 
+2026/09/16 21:50:15 [llm-agent] window=232 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2349 
+2026/09/16 21:50:23 [llm-agent] window=247 seq=8 phase=running thinking=false tool=submit_market_plan outcome=applied latency_ms=2277 
+2026/09/16 21:51:02 [llm-agent] no telemetry for 30s after window 269 (phase complete); exiting

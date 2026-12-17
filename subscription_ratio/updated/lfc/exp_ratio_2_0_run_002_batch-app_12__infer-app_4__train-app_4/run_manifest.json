@@ -1,0 +1,27 @@
+{
+  "run_directory": "<path>",
+  "scheduler": "lfc",
+  "project_path": "<path>",
+  "cluster_config": "<path>",
+  "experiment_config": "<path>",
+  "run_plan_config": "<path>",
+  "preempt_file": null,
+  "non_preempt_price_factor": 1.0,
+  "master_seed": 1649098044,
+  "num_reps": 1,
+  "timeout_seconds": 1500,
+  "no_teardown": false,
+  "dry_run": false,
+  "lc_run_id": "lcae-2c5f27d3-subscription_ratio",
+  "lc_namespace": "lcae-2c5f27d3",
+  "lc_port_base": null,
+  "lc_workspace": "<path>",
+  "lc_compose_project": "lcae-2c5f27d3",
+  "lc_net": "lcae-2c5f27d3-net",
+  "image_identity": {
+    "mode": "prebuilt",
+    "digest24": null,
+    "scheduler_image": "lcae-lfc:609954a26ca6",
+    "app_images": {}
+  }
+}

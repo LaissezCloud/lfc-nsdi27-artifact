@@ -1,0 +1,27 @@
+{
+  "run_directory": "<path>",
+  "scheduler": "fcfs",
+  "project_path": "<path>",
+  "cluster_config": "<path>",
+  "experiment_config": "<path>",
+  "run_plan_config": "<path>",
+  "preempt_file": null,
+  "non_preempt_price_factor": 1.0,
+  "master_seed": 209196964,
+  "num_reps": 1,
+  "timeout_seconds": 1800,
+  "no_teardown": false,
+  "dry_run": false,
+  "lc_run_id": "lcae-15ec1338-power_steering",
+  "lc_namespace": "lcae-15ec1338",
+  "lc_port_base": null,
+  "lc_workspace": "<path>",
+  "lc_compose_project": "lcae-15ec1338",
+  "lc_net": "lcae-15ec1338-net",
+  "image_identity": {
+    "mode": "prebuilt",
+    "digest24": null,
+    "scheduler_image": "lcae-fcfs:7180d95b6a79",
+    "app_images": {}
+  }
+}

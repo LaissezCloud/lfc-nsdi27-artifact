@@ -1,0 +1,5 @@
+{
+  "batch-app": "1",
+  "train-app": "1",
+  "llm-infer-app": "1"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "topology",
+  "description": "Topology-aware bidding: cluster.topo6 (6 H100 in 3 scale-up domains of 2, one scale-out network). Four batch tenants hold one node each; one training job (300 work, deadline 230 ticks, up to 2 nodes) arrives at tick 90 and runs until its work is done. With topology-aware bidding it also bids for an occupied node in its domain (TRAIN_APP_OUTBID_NEIGHBOR), whose holder then moves if the node is worth less to it. LFC_TRAIN_TOPOLOGY_AWARE=false vs true, everything else equal. Scale-out factor 0.41 (Gandiva, ResNet-50, 40G). 10 seeds.",
+  "cluster": "harness/cluster_configs/cluster.topo6.json",
+  "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
+  "master_seed": 20261219,
+  "timeout_seconds": 2400,
+  "pre_app_warmup_seconds": 0,
+  "plan": {
+    "generator": "harness/scripts/eval/make_eq12_runplan.py",
+    "args": [
+      "--cluster",
+      "harness/cluster_configs/cluster.topo6.json",
+      "--mix",
+      "frag:4/0/1",
+      "--reps",
+      "10",
+      "--no-baselines",
+      "--master-seed",
+      "20261219"
+    ]
+  },
+  "env": {
+    "BATCH_APP_MAX_NODES": "1",
+    "TRAIN_APP_MAX_NODES": "2",
+    "TRAIN_APP_WORK_PER_EPOCH": "15",
+    "BATCH_APP_WORK_TOTAL": "500",
+    "BATCH_APP_SPOT_BID_FRAC": "0.35",
+    "BATCH_APP_SPOT_SELL_MARGIN": "1",
+    "BATCH_APP_BUDGET": "892",
+    "BATCH_APP_DEADLINE": "820",
+    "TRAIN_APP_BUDGET": "34.6",
+    "TRAIN_APP_SLO_WINDOW_TICKS": "35",
+    "TRAIN_APP_MAX_TICKS": "230",
+    "TRAIN_APP_RUN_TO_COMPLETION": "true",
+    "TRAIN_APP_OUTBID_NEIGHBOR": "true",
+    "INFER_APP_TRACE_SEC_PER_TICK": "6",
+    "LFC_EA_TICK": "1s"
+  },
+  "arms": [
+    {
+      "name": "nordma-off",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_TRAIN_TOPOLOGY_AWARE": "false",
+        "TRAIN_APP_SCALEOUT_FACTOR": "0.41",
+        "TRAIN_APP_START_TICK": "90"
+      },
+      "units": [
+        "exp_*"
+      ]
+    },
+    {
+      "name": "nordma-on",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_TRAIN_TOPOLOGY_AWARE": "true",
+        "TRAIN_APP_SCALEOUT_FACTOR": "0.41",
+        "TRAIN_APP_START_TICK": "90"
+      },
+      "units": [
+        "exp_*"
+      ]
+    }
+  ]
+}

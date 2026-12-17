@@ -1,0 +1,18 @@
+{
+  "cluster_config": "cluster_configs/cluster.micro_v2.json",
+  "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+  "kind": "experiment",
+  "mapping": {
+    "batch-app": 1,
+    "infer-app": 1,
+    "train-app": 2
+  },
+  "master_seed": 20260314,
+  "ratio_group": 2,
+  "ratio_key": "1_5",
+  "ratio_label": "1.5",
+  "ratio_nominal": 1.5,
+  "ratio_value": 1.494,
+  "rep_run": 1,
+  "run_kind": "experiment"
+}

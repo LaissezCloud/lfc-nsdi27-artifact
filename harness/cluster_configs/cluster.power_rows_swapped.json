@@ -1,0 +1,10 @@
+[
+  {"name": "H100_0001", "type": "H100", "geo": 0, "row": 7, "rack": 15, "slot": 0, "scale_out": 0, "scale_up": 0, "socket": 0, "numa": 1, "price": 1.43},
+  {"name": "H100_0002", "type": "H100", "geo": 0, "row": 7, "rack": 15, "slot": 0, "scale_out": 0, "scale_up": 0, "socket": 0, "numa": 2, "price": 1.43},
+  {"name": "H100_0003", "type": "H100", "geo": 0, "row": 7, "rack": 15, "slot": 1, "scale_out": 0, "scale_up": 1, "socket": 1, "numa": 3, "price": 1.43},
+  {"name": "H100_0004", "type": "H100", "geo": 0, "row": 7, "rack": 15, "slot": 1, "scale_out": 0, "scale_up": 1, "socket": 1, "numa": 4, "price": 1.43},
+  {"name": "H100_0005", "type": "H100", "geo": 0, "row": 10, "rack": 44, "slot": 0, "scale_out": 0, "scale_up": 0, "socket": 0, "numa": 1, "price": 1.43},
+  {"name": "H100_0006", "type": "H100", "geo": 0, "row": 10, "rack": 44, "slot": 0, "scale_out": 0, "scale_up": 0, "socket": 0, "numa": 2, "price": 1.43},
+  {"name": "H100_0007", "type": "H100", "geo": 0, "row": 10, "rack": 44, "slot": 1, "scale_out": 0, "scale_up": 1, "socket": 1, "numa": 3, "price": 1.43},
+  {"name": "H100_0008", "type": "H100", "geo": 0, "row": 10, "rack": 44, "slot": 1, "scale_out": 0, "scale_up": 1, "socket": 1, "numa": 4, "price": 1.43}
+]

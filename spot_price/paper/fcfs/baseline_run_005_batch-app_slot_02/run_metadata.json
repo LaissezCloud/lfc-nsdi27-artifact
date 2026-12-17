@@ -1,0 +1,9 @@
+{
+  "app": "batch-app",
+  "app_slot": 2,
+  "cluster_config": "cluster_configs/cluster.micro_v2.json",
+  "kind": "baseline",
+  "master_seed": 20260314,
+  "rep_run": 5,
+  "run_kind": "baseline"
+}

@@ -1,0 +1,29 @@
+{
+  "notes": [
+    "Demand profile v2 for eq1_2 with demand-tuned app footprints (cluster.micro: 2xH100 + 2xA100).",
+    "Footprints: infer 4 nodes H100, batch 4 nodes (1.0 H100/tick, work 200), train 4-node budget (1.0 H100/tick).",
+    "Weighted demands derived from steady-state node holds on cluster.micro with the demand knobs:",
+    "  infer = 4xH100 = 4.0;  batch = 4xH100 = 4.0 (active for ~200 ticks);  train = 4xH100 = 4.0 (active for the full horizon).",
+    "Scenario generator (run_eq1_2.fit_mapping_even) uses even app mixes (micro cluster is too small for uneven spreads):",
+    "  supply = 2xH100*1.0 + 2xA100*0.5 = 3.0  ->  ratio 1.0 => 1/1/1 (3.0 = 1.00x), 1.5 => 2/2/2 (6.0 = 2.00x), 2.0 => 2/2/2 (6.0 = 2.00x).",
+    "Physical H100 oversubscription: ratio 1.0 -> 6 nodes demanded vs 8 = 0.75x (near saturation);  ratio 1.5/2.0 -> 12 vs 8 = 1.50x.",
+    "Batch and train run ~200-tick SLO windows (work 200, per-epoch 40) that fit the run horizon, so pressure is sustained.",
+    "The 1.5 and 2.0 labels map to the same 2/2/2 mix: the micro cluster cannot express a 4.5 weighted-demand mix with",
+    "integer even counts, so both are the maximum even oversubscribed mix (recorded per run as achieved=6.0).",
+    "The apps section is retained only as a fallback for older tooling (not used when weighted_demands is present)."
+  ],
+  "node_weights": {
+    "H100": 1.0,
+    "A100": 0.5
+  },
+  "weighted_demands": {
+    "batch-app": 3.0,
+    "infer-app": 3.0,
+    "train-app": 3.0
+  },
+  "apps": {
+    "batch-app": { "H100": 3 },
+    "train-app": { "H100": 3 },
+    "infer-app": { "H100": 3 }
+  }
+}

@@ -1,0 +1,12 @@
+2026/09/16 21:52:12 [llm-agent] profile=infer app=01f004ad_llm-infer-app_1 otlp=:4317 plans=http://01f004ad_llm-infer-app_1:8080/managed-plan model=http://lc-llm-model-thinking-high-01--5862501-n0-g0:8080
+2026/09/16 21:52:22 [llm-agent] window=1 seq=1 phase=pending thinking=true tool=submit_market_plan outcome=applied latency_ms=9008 
+2026/09/16 21:52:37 [llm-agent] window=21 seq=4 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=13603 
+2026/09/16 21:52:53 [llm-agent] window=50 seq=5 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=15047 
+2026/09/16 21:53:14 [llm-agent] window=82 seq=7 phase=running thinking=true tool=hold outcome=held latency_ms=20484 
+2026/09/16 21:53:27 [llm-agent] window=122 seq=7 phase=running thinking=true tool=hold outcome=held latency_ms=12659 
+2026/09/16 21:53:39 [llm-agent] window=148 seq=8 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=11563 
+2026/09/16 21:53:52 [llm-agent] window=173 seq=9 phase=running thinking=true tool=hold outcome=held latency_ms=13143 
+2026/09/16 21:54:08 [llm-agent] window=199 seq=10 phase=running thinking=true tool=hold outcome=held latency_ms=15779 
+2026/09/16 21:54:20 [llm-agent] window=230 seq=10 phase=running thinking=true tool=hold outcome=held latency_ms=11889 
+2026/09/16 21:54:34 [llm-agent] window=254 seq=10 phase=running thinking=true tool=hold outcome=held latency_ms=14078 
+2026/09/16 21:54:57 [llm-agent] no telemetry for 30s after window 269 (phase complete); exiting

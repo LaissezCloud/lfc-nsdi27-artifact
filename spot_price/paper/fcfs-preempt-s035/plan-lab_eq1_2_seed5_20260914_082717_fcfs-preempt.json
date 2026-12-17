@@ -1,0 +1,1382 @@
+{
+  "cluster_config": "cluster_configs/cluster.micro_v2.json",
+  "cluster_profile": "<site>",
+  "created_at": "2026-09-14T06:28:18+00:00",
+  "evals_root": "<site>/laissezcloud-evals",
+  "experiment_config": "experiment_configs/eq1_2_exp_counts.json",
+  "job_ids": {
+    "baseline_run_001_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858435",
+      "quick": false
+    },
+    "baseline_run_001_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858436",
+      "quick": false
+    },
+    "baseline_run_001_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858437",
+      "quick": false
+    },
+    "baseline_run_001_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858438",
+      "quick": false
+    },
+    "baseline_run_001_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858439",
+      "quick": false
+    },
+    "baseline_run_001_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858440",
+      "quick": false
+    },
+    "baseline_run_002_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858441",
+      "quick": false
+    },
+    "baseline_run_002_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858442",
+      "quick": false
+    },
+    "baseline_run_002_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858443",
+      "quick": false
+    },
+    "baseline_run_002_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858444",
+      "quick": false
+    },
+    "baseline_run_002_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5859150",
+      "quick": false
+    },
+    "baseline_run_002_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858446",
+      "quick": false
+    },
+    "baseline_run_003_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858447",
+      "quick": false
+    },
+    "baseline_run_003_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858448",
+      "quick": false
+    },
+    "baseline_run_003_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858449",
+      "quick": false
+    },
+    "baseline_run_003_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858450",
+      "quick": false
+    },
+    "baseline_run_003_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858451",
+      "quick": false
+    },
+    "baseline_run_003_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858452",
+      "quick": false
+    },
+    "baseline_run_004_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858453",
+      "quick": false
+    },
+    "baseline_run_004_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858454",
+      "quick": false
+    },
+    "baseline_run_004_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858455",
+      "quick": false
+    },
+    "baseline_run_004_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858456",
+      "quick": false
+    },
+    "baseline_run_004_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858457",
+      "quick": false
+    },
+    "baseline_run_004_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858458",
+      "quick": false
+    },
+    "baseline_run_005_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858459",
+      "quick": false
+    },
+    "baseline_run_005_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858460",
+      "quick": false
+    },
+    "baseline_run_005_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858461",
+      "quick": false
+    },
+    "baseline_run_005_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858462",
+      "quick": false
+    },
+    "baseline_run_005_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5858463",
+      "quick": false
+    },
+    "baseline_run_005_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5858464",
+      "quick": false
+    },
+    "exp_ratio_1_3_run_001_batch-app_1__infer-app_1__train-app_1": {
+      "array_id": null,
+      "job_id": "5858465",
+      "quick": false
+    },
+    "exp_ratio_1_3_run_002_batch-app_1__infer-app_1__train-app_1": {
+      "array_id": null,
+      "job_id": "5858466",
+      "quick": false
+    },
+    "exp_ratio_1_3_run_003_batch-app_1__infer-app_1__train-app_1": {
+      "array_id": null,
+      "job_id": "5858467",
+      "quick": false
+    },
+    "exp_ratio_1_3_run_004_batch-app_1__infer-app_1__train-app_1": {
+      "array_id": null,
+      "job_id": "5858468",
+      "quick": false
+    },
+    "exp_ratio_1_3_run_005_batch-app_1__infer-app_1__train-app_1": {
+      "array_id": null,
+      "job_id": "5858469",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_001_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5858470",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_002_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5858471",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_003_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5858472",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_004_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5858473",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_005_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5858474",
+      "quick": false
+    },
+    "exp_ratio_2_1_run_001_batch-app_3__infer-app_1__train-app_3": {
+      "array_id": null,
+      "job_id": "5858475",
+      "quick": false
+    },
+    "exp_ratio_2_1_run_002_batch-app_3__infer-app_1__train-app_3": {
+      "array_id": null,
+      "job_id": "5858476",
+      "quick": false
+    },
+    "exp_ratio_2_1_run_003_batch-app_3__infer-app_1__train-app_3": {
+      "array_id": null,
+      "job_id": "5858477",
+      "quick": false
+    },
+    "exp_ratio_2_1_run_004_batch-app_3__infer-app_1__train-app_3": {
+      "array_id": null,
+      "job_id": "5858478",
+      "quick": false
+    },
+    "exp_ratio_2_1_run_005_batch-app_3__infer-app_1__train-app_3": {
+      "array_id": null,
+      "job_id": "5858479",
+      "quick": false
+    }
+  },
+  "master_seed": 20260314,
+  "no_teardown": false,
+  "non_preempt_price_factor": 0.35,
+  "num_reps": 5,
+  "pre_app_warmup_seconds": 0,
+  "preempt_file": "preempt_lists/preempt.lst",
+  "repos": {
+    "laissezcloud": {
+      "branch": "fix/train-promotion-and-startup-race",
+      "dirty": false,
+      "dirty_diff_file": null,
+      "dirty_diff_sha256": null,
+      "head_sha": "6949868516bbdb30767cf7ae6faa1862364a5008",
+      "path": "<site>/laissezcloud",
+      "repo": "laissezcloud",
+      "untracked_count": 0,
+      "worktree_digest": "sha256:ac8d9cd6f771163dce87184a9705270c12b77555569a4eb62fa80c50507ff1f0"
+    },
+    "laissezcloud-evals": {
+      "branch": "fix/infer-trace-cache-and-health-gate",
+      "dirty": true,
+      "dirty_diff_file": "dirty/laissezcloud-evals.diff",
+      "dirty_diff_sha256": "3b10d3462eec91adc3e4d776281f513686d1afb3d9aa4da2bc263d020dec5e65",
+      "head_sha": "afe49dc6a1cda3dda69174a65cf3c7cc6c528b58",
+      "path": "<site>/laissezcloud-evals",
+      "repo": "laissezcloud-evals",
+      "untracked_count": 20,
+      "worktree_digest": "sha256:84b5e9a2f06455f48d99dfa40a6e3702c9c9f6cb898936d14e773d438982d2d4"
+    }
+  },
+  "results_root": "results",
+  "run_id": "lab_eq1_2_seed5_20260914_082717_fcfs-preempt",
+  "run_plan_config": "experiment_configs/v4b/lab_eq12_leverA.json",
+  "scheduler": "fcfs-preempt",
+  "schema_version": 2,
+  "source_root": "<site>/snapshots/lab_eq1_2_seed5_20260914_082717_fcfs-preempt",
+  "source_snapshot": {
+    "branch": "fix/infer-trace-cache-and-health-gate",
+    "dirty": true,
+    "dirty_diff_file": "dirty/laissezcloud-evals.diff",
+    "dirty_diff_sha256": "3b10d3462eec91adc3e4d776281f513686d1afb3d9aa4da2bc263d020dec5e65",
+    "head_sha": "afe49dc6a1cda3dda69174a65cf3c7cc6c528b58",
+    "path": "<site>/laissezcloud-evals",
+    "repo": "laissezcloud-evals",
+    "untracked_count": 20,
+    "worktree_digest": "sha256:84b5e9a2f06455f48d99dfa40a6e3702c9c9f6cb898936d14e773d438982d2d4"
+  },
+  "staged_at": "2026-09-14T06:28:37+00:00",
+  "staging_root": "<site>",
+  "submitted_at": "2026-09-14T13:36:56+00:00",
+  "timeout_seconds": 1500,
+  "units": [
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 358957225
+      },
+      "unit_id": "baseline_run_001_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 358957226
+      },
+      "unit_id": "baseline_run_001_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 167300460
+      },
+      "unit_id": "baseline_run_001_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 167300461
+      },
+      "unit_id": "baseline_run_001_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 245182868
+      },
+      "unit_id": "baseline_run_001_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 245182869
+      },
+      "unit_id": "baseline_run_001_train-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 10987972
+      },
+      "unit_id": "baseline_run_002_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 10987973
+      },
+      "unit_id": "baseline_run_002_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 2081853190
+      },
+      "unit_id": "baseline_run_002_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 2081853191
+      },
+      "unit_id": "baseline_run_002_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 1365459914
+      },
+      "unit_id": "baseline_run_002_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 1365459915
+      },
+      "unit_id": "baseline_run_002_train-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 1515061083
+      },
+      "unit_id": "baseline_run_003_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 1515061084
+      },
+      "unit_id": "baseline_run_003_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 2039741062
+      },
+      "unit_id": "baseline_run_003_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 2039741063
+      },
+      "unit_id": "baseline_run_003_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 2038356455
+      },
+      "unit_id": "baseline_run_003_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 2038356456
+      },
+      "unit_id": "baseline_run_003_train-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 4,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_004_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 1582944461
+      },
+      "unit_id": "baseline_run_004_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 4,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_004_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 1582944462
+      },
+      "unit_id": "baseline_run_004_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 4,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_004_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 1034158335
+      },
+      "unit_id": "baseline_run_004_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 4,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_004_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 1034158336
+      },
+      "unit_id": "baseline_run_004_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 4,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_004_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 659955360
+      },
+      "unit_id": "baseline_run_004_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 4,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_004_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 659955361
+      },
+      "unit_id": "baseline_run_004_train-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 5,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_005_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 2019092121
+      },
+      "unit_id": "baseline_run_005_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 5,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_005_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 2019092122
+      },
+      "unit_id": "baseline_run_005_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 5,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_005_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 64128076
+      },
+      "unit_id": "baseline_run_005_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 5,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_005_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 64128077
+      },
+      "unit_id": "baseline_run_005_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 5,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_005_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 2003634649
+      },
+      "unit_id": "baseline_run_005_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 5,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_005_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 2003634650
+      },
+      "unit_id": "baseline_run_005_train-app_slot_02"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 1
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 1
+        },
+        "master_seed": 20260314,
+        "ratio_group": 1,
+        "ratio_key": "1_3",
+        "ratio_label": "1.3",
+        "ratio_nominal": 1.3,
+        "ratio_value": 1.3038,
+        "rep_run": 1,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_3_run_001_batch-app_1__infer-app_1__train-app_1",
+      "seed_bases": {
+        "batch-app": 358957225,
+        "infer-app": 167300460,
+        "train-app": 245182868
+      },
+      "unit_id": "exp_ratio_1_3_run_001_batch-app_1__infer-app_1__train-app_1"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 1
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 1
+        },
+        "master_seed": 20260314,
+        "ratio_group": 1,
+        "ratio_key": "1_3",
+        "ratio_label": "1.3",
+        "ratio_nominal": 1.3,
+        "ratio_value": 1.3038,
+        "rep_run": 2,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_3_run_002_batch-app_1__infer-app_1__train-app_1",
+      "seed_bases": {
+        "batch-app": 10987972,
+        "infer-app": 2081853190,
+        "train-app": 1365459914
+      },
+      "unit_id": "exp_ratio_1_3_run_002_batch-app_1__infer-app_1__train-app_1"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 1
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 1
+        },
+        "master_seed": 20260314,
+        "ratio_group": 1,
+        "ratio_key": "1_3",
+        "ratio_label": "1.3",
+        "ratio_nominal": 1.3,
+        "ratio_value": 1.3038,
+        "rep_run": 3,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_3_run_003_batch-app_1__infer-app_1__train-app_1",
+      "seed_bases": {
+        "batch-app": 1515061083,
+        "infer-app": 2039741062,
+        "train-app": 2038356455
+      },
+      "unit_id": "exp_ratio_1_3_run_003_batch-app_1__infer-app_1__train-app_1"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 1
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 1
+        },
+        "master_seed": 20260314,
+        "ratio_group": 1,
+        "ratio_key": "1_3",
+        "ratio_label": "1.3",
+        "ratio_nominal": 1.3,
+        "ratio_value": 1.3038,
+        "rep_run": 4,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_3_run_004_batch-app_1__infer-app_1__train-app_1",
+      "seed_bases": {
+        "batch-app": 1582944461,
+        "infer-app": 1034158335,
+        "train-app": 659955360
+      },
+      "unit_id": "exp_ratio_1_3_run_004_batch-app_1__infer-app_1__train-app_1"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 1
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 1
+        },
+        "master_seed": 20260314,
+        "ratio_group": 1,
+        "ratio_key": "1_3",
+        "ratio_label": "1.3",
+        "ratio_nominal": 1.3,
+        "ratio_value": 1.3038,
+        "rep_run": 5,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_3_run_005_batch-app_1__infer-app_1__train-app_1",
+      "seed_bases": {
+        "batch-app": 2019092121,
+        "infer-app": 64128076,
+        "train-app": 2003634649
+      },
+      "unit_id": "exp_ratio_1_3_run_005_batch-app_1__infer-app_1__train-app_1"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 1,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_001_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 358957225,
+        "infer-app": 167300460,
+        "train-app": 245182868
+      },
+      "unit_id": "exp_ratio_1_5_run_001_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 2,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_002_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 10987972,
+        "infer-app": 2081853190,
+        "train-app": 1365459914
+      },
+      "unit_id": "exp_ratio_1_5_run_002_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 3,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_003_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 1515061083,
+        "infer-app": 2039741062,
+        "train-app": 2038356455
+      },
+      "unit_id": "exp_ratio_1_5_run_003_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 4,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_004_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 1582944461,
+        "infer-app": 1034158335,
+        "train-app": 659955360
+      },
+      "unit_id": "exp_ratio_1_5_run_004_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 5,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_005_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 2019092121,
+        "infer-app": 64128076,
+        "train-app": 2003634649
+      },
+      "unit_id": "exp_ratio_1_5_run_005_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 3,
+        "infer-app": 1,
+        "train-app": 3
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 3,
+          "infer-app": 1,
+          "train-app": 3
+        },
+        "master_seed": 20260314,
+        "ratio_group": 3,
+        "ratio_key": "2_1",
+        "ratio_label": "2.1",
+        "ratio_nominal": 2.1,
+        "ratio_value": 2.0749,
+        "rep_run": 1,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_2_1_run_001_batch-app_3__infer-app_1__train-app_3",
+      "seed_bases": {
+        "batch-app": 358957225,
+        "infer-app": 167300460,
+        "train-app": 245182868
+      },
+      "unit_id": "exp_ratio_2_1_run_001_batch-app_3__infer-app_1__train-app_3"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 3,
+        "infer-app": 1,
+        "train-app": 3
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 3,
+          "infer-app": 1,
+          "train-app": 3
+        },
+        "master_seed": 20260314,
+        "ratio_group": 3,
+        "ratio_key": "2_1",
+        "ratio_label": "2.1",
+        "ratio_nominal": 2.1,
+        "ratio_value": 2.0749,
+        "rep_run": 2,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_2_1_run_002_batch-app_3__infer-app_1__train-app_3",
+      "seed_bases": {
+        "batch-app": 10987972,
+        "infer-app": 2081853190,
+        "train-app": 1365459914
+      },
+      "unit_id": "exp_ratio_2_1_run_002_batch-app_3__infer-app_1__train-app_3"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 3,
+        "infer-app": 1,
+        "train-app": 3
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 3,
+          "infer-app": 1,
+          "train-app": 3
+        },
+        "master_seed": 20260314,
+        "ratio_group": 3,
+        "ratio_key": "2_1",
+        "ratio_label": "2.1",
+        "ratio_nominal": 2.1,
+        "ratio_value": 2.0749,
+        "rep_run": 3,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_2_1_run_003_batch-app_3__infer-app_1__train-app_3",
+      "seed_bases": {
+        "batch-app": 1515061083,
+        "infer-app": 2039741062,
+        "train-app": 2038356455
+      },
+      "unit_id": "exp_ratio_2_1_run_003_batch-app_3__infer-app_1__train-app_3"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 3,
+        "infer-app": 1,
+        "train-app": 3
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 3,
+          "infer-app": 1,
+          "train-app": 3
+        },
+        "master_seed": 20260314,
+        "ratio_group": 3,
+        "ratio_key": "2_1",
+        "ratio_label": "2.1",
+        "ratio_nominal": 2.1,
+        "ratio_value": 2.0749,
+        "rep_run": 4,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_2_1_run_004_batch-app_3__infer-app_1__train-app_3",
+      "seed_bases": {
+        "batch-app": 1582944461,
+        "infer-app": 1034158335,
+        "train-app": 659955360
+      },
+      "unit_id": "exp_ratio_2_1_run_004_batch-app_3__infer-app_1__train-app_3"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 3,
+        "infer-app": 1,
+        "train-app": 3
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 3,
+          "infer-app": 1,
+          "train-app": 3
+        },
+        "master_seed": 20260314,
+        "ratio_group": 3,
+        "ratio_key": "2_1",
+        "ratio_label": "2.1",
+        "ratio_nominal": 2.1,
+        "ratio_value": 2.0749,
+        "rep_run": 5,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_2_1_run_005_batch-app_3__infer-app_1__train-app_3",
+      "seed_bases": {
+        "batch-app": 2019092121,
+        "infer-app": 64128076,
+        "train-app": 2003634649
+      },
+      "unit_id": "exp_ratio_2_1_run_005_batch-app_3__infer-app_1__train-app_3"
+    }
+  ]
+}

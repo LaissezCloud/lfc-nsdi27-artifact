@@ -1,0 +1,124 @@
+Third-party material in and around this artifact
+=================================================
+
+This file lists code, data and images from other parties that this repository
+contains, or that `./lc build` and the experiments download. The authors' own code
+is released under the MIT licence (LICENSE). LICENSE does not cover the items listed
+here: they keep their own licences.
+
+Where we write "not established", we could not determine the licence from the
+repository, the downloaded files or the image metadata. Check it yourself before
+redistributing that item.
+
+
+1. Code contained in this repository
+------------------------------------
+
+laissezcloud/apps/lfc-scheduler/pkg/matchingo/
+    Modified copy of Matchingo (https://github.com/gonevo/matchingo).
+    MIT License, Copyright (c) 2023-present Vano Devium.
+    The full licence text is in laissezcloud/apps/lfc-scheduler/pkg/matchingo/LICENSE.md.
+
+
+2. Go modules downloaded by `./lc build` and compiled into the images
+---------------------------------------------------------------------
+
+These modules are not in the repository. The Go toolchain downloads them while
+the images are built. We read each licence from the LICENSE file of the exact
+version that the go.mod files require.
+
+    module                                              version                              licence
+    github.com/cenkalti/backoff/v5                      v5.0.3                               MIT
+    github.com/felixge/httpsnoop                        v1.0.4                               MIT
+    github.com/gammazero/deque                          v0.2.1                               MIT
+    github.com/go-logr/logr                             v1.4.3                               Apache-2.0
+    github.com/go-logr/stdr                             v1.2.2                               Apache-2.0
+    github.com/gonevo/matchingo                         v0.0.0-20230811141428-7aa642f0ffc8   MIT (see section 1)
+    github.com/google/uuid                              v1.6.0                               BSD-3-Clause
+    github.com/gorilla/mux                              v1.8.1                               BSD-3-Clause
+    github.com/grpc-ecosystem/grpc-gateway/v2           v2.27.2                              BSD-3-Clause
+    github.com/hashicorp/go-set                         v0.1.13                              MPL-2.0
+    github.com/nikolaydubina/fpdecimal                  v0.16.0                              MIT
+    go.opentelemetry.io/auto/sdk                        v1.1.0                               Apache-2.0
+    go.opentelemetry.io/contrib/.../otelhttp            v0.63.0                              Apache-2.0
+    go.opentelemetry.io/otel (and its sdk, metric,
+      trace and otlp exporter modules)                  v1.38.0                              Apache-2.0
+    go.opentelemetry.io/proto/otlp                      v1.7.1                               Apache-2.0
+    golang.org/x/net                                    v0.43.0                              BSD-3-Clause
+    golang.org/x/sys                                    v0.35.0                              BSD-3-Clause
+    golang.org/x/text                                   v0.28.0                              BSD-3-Clause
+    google.golang.org/genproto/googleapis/{api,rpc}     v0.0.0-20250825161204-c5933d9347a5   Apache-2.0
+    google.golang.org/grpc                              v1.75.0                              Apache-2.0
+    google.golang.org/protobuf                          v1.36.8                              BSD-3-Clause
+
+The upstream gonevo/matchingo module at the pinned version carries the same MIT
+licence (LICENSE.md, Copyright (c) 2023-present Vano Devium) as the in-tree copy.
+
+
+3. Container images pulled by `./lc build`, the experiments or the optional GPU run
+------------------------------------------------------------------------------------
+
+These images are not in the repository. They are pulled by digest from Docker Hub
+(or, for llama.cpp, from ghcr.io). Each image contains many packages with their own
+licences. The licence below is the one the image declares in its metadata, where it
+declares one.
+
+    image                                               licence
+    golang:1.25 (build stage only)                      not established
+    alpine:3.24                                         not established
+    python:3.12-alpine (finance dashboard)              not established
+    otel/opentelemetry-collector-contrib:0.138.0        Apache-2.0 (image label)
+    jaegertracing/all-in-one:1.76.0                     not established (no licence label)
+    prom/prometheus:v3.14.0                             Apache License 2.0 (image label)
+    ghcr.io/ggml-org/llama.cpp:server-cuda12-b10830     not established for the image (no licence
+                                                        label; llama.cpp itself is MIT); optional
+                                                        GPU run only
+
+The tree that llm_autoscaler/make_tree.py rebuilds for the optional GPU run
+builds from images pinned by tag only, not by digest, as in the original runs:
+golang:1.25, golang:1.23-alpine (build stages), alpine:latest, alpine:3.21,
+python:3.12-alpine, otel/opentelemetry-collector-contrib:0.138.0,
+jaegertracing/all-in-one:latest and prom/prometheus:latest. Licences: as above,
+not established where not stated.
+
+Alpine packages installed in the scalability image (licence from the package metadata):
+
+    wrk 4.2.0-r3                                        Apache-2.0
+    python3 3.14.11-r0                                  PSF-2.0
+
+
+4. Data
+-------
+
+traces/azure/AzureLLMInferenceTrace_code_1week.head20000.csv  (contained in this repository)
+    The first 20,000 rows of the Azure LLM inference trace 2024 (code, 1 week),
+    https://github.com/Azure/AzurePublicDataset. Unmodified apart from the truncation.
+    Licence: CC-BY-4.0 (https://github.com/Azure/AzurePublicDataset/blob/master/LICENSE).
+    Attribution requested by the dataset owners:
+    J. Stojkovic, C. Zhang, I. Goiri, J. Torrellas, E. Choukse. "DynamoLLM: Designing
+    LLM Inference Clusters for Performance and Energy Efficiency", HPCA 2025.
+
+Google PowerData 2019  (downloaded by traces/fetch.py, not contained in this repository)
+    55 PDU files from https://storage.googleapis.com/powerdata_2019/, described at
+    https://github.com/google/cluster-data/blob/master/PowerData2019.md.
+    Licence: CC-BY-4.0, as stated in PowerData2019.md.
+
+Alibaba clusterdata, cluster-trace-v2026-spot-gpu/job_info_df.csv  (downloaded, not contained)
+    https://github.com/alibaba/clusterdata, commit 7deb28c.
+    Licence: not established. The repository has no licence file, and neither its
+    README nor that of cluster-trace-v2026-spot-gpu states licence terms, so we do not
+    redistribute the file.
+
+Qwen3-4B-Q4_K_M.gguf  (optional GPU run of llm_autoscaler/ only; you download it, not contained)
+    https://huggingface.co/Qwen/Qwen3-4B-GGUF. Licence: Apache-2.0, as declared on
+    the model card.
+
+Model output contained in this repository: llm_autoscaler/paper/*/llm/decisions/ holds
+the reasoning text that this model produced during the authors' runs.
+
+
+5. Images (pictures)
+--------------------
+
+The repository contains no third-party pictures. Every PDF in it was drawn by the
+gnuplot scripts of this repository.

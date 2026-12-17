@@ -1,0 +1,2 @@
+app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
+batch-app,1,2,628,600,True,1,1,8,63933,2406.619999999934,False,,0,,,

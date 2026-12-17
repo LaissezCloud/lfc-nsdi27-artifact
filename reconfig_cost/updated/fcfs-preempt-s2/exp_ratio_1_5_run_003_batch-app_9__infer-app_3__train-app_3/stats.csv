@@ -1,0 +1,16 @@
+app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
+batch-app,9,4,1852,0,False,0,0,0,0,0,False,,0,,,
+batch-app,8,2,1378,600,True,1,1,8,63934,2476.759999999959,False,,0,,,
+batch-app,7,4,1786,600,True,1,1,6,47920,1911.9800000000148,False,,0,,,
+batch-app,6,4,1788,600,True,1,1,6,47917,1911.9800000000148,False,,0,,,
+batch-app,5,1,607,600,True,1,1,4,31950,1730.30000000005,False,,0,,,
+batch-app,4,4,1852,0,False,0,0,0,0,0,False,,0,,,
+batch-app,3,1,762,600,True,1,1,2,15974,1088.2299999998754,False,,0,,,
+batch-app,2,0,906,600,True,1,1,4,31886,1549.7199999998409,False,,0,,,
+batch-app,1,1,762,600,True,1,1,2,15975,1088.2299999998754,False,,0,,,
+train-app,3,2,361,0,False,0,0,0,0,0,False,,0,,,
+train-app,2,3,361,0,False,0,0,0,0,0,False,,0,,,
+train-app,1,2,361,0,False,0,0,0,0,0,False,,0,,,
+infer-app,3,1,751,107422,False,0.16368015694958382,0.16368015694958382,6,5970,316.0300000000009,False,,0,102963,16853,0.11218836565096953
+infer-app,2,3,751,107431,False,0.34672688422688425,0.34672688422688425,6,5972,470.4700000000019,False,,0,102960,35699,0.30193905817174516
+infer-app,1,0,751,104636,False,0.31556673453906653,0.31556673453906653,6,5958,420.42000000000166,False,,0,100188,31616,0.24653739612188366

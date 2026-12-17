@@ -1,0 +1,33 @@
+{
+  "baseline_runs": [],
+  "experiment_runs": [
+    {
+      "unit_id": "exp_ratio_1_5_run_002_batch-app_9__infer-app_3__train-app_3",
+      "kind": "experiment",
+      "name": "exp_ratio_1_5_run_002_batch-app_9__infer-app_3__train-app_3",
+      "mapping": {
+        "batch-app": 9,
+        "train-app": 3,
+        "infer-app": 3
+      },
+      "seed_bases": {
+        "batch-app": 447040656,
+        "train-app": 1407597245,
+        "infer-app": 308142278
+      },
+      "metadata": {
+        "run_kind": "experiment",
+        "mapping": {
+          "batch-app": 9,
+          "train-app": 3,
+          "infer-app": 3
+        },
+        "rep_run": 2,
+        "master_seed": 1649098044,
+        "ratio_group": 2,
+        "ratio_value": 1.5,
+        "kind": "experiment"
+      }
+    }
+  ]
+}

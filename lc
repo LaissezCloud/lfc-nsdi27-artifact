@@ -1,0 +1,1036 @@
+#!/usr/bin/env python3
+"""lc: build, list, run and plot the LaissezCloud NSDI'27 artifact experiments.
+
+  ./lc build                      build all Docker images once (needs network)
+  ./lc list <exp>                 print unit names
+  ./lc run <exp> [options]        run units on this machine
+  ./lc command <exp> [options]    one shell line per unit (ssh, GNU parallel, any scheduler)
+  ./lc plot <exp> [--data ...]    summarise results and draw the figure
+  ./lc smoke                      smallest end-to-end check
+  ./lc clean [--yes] [--all]      remove containers/networks left by killed units of this checkout
+
+<exp> is an experiment directory that holds experiment.json (e.g. subscription_ratio).
+The experiment.json schema is documented in harness/README.md.
+Only the Python 3 standard library is used (Python >= 3.9).
+"""
+from __future__ import annotations
+
+import sys
+
+if sys.version_info < (3, 9):
+    sys.exit("lc: error: Python >= 3.9 is required (this is %s)" % sys.version.split()[0])
+
+import argparse
+import concurrent.futures
+import datetime as dt
+import fcntl
+import fnmatch
+import hashlib
+import io
+import json
+import os
+import platform
+import re
+import secrets
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+LC_VERSION = "1"
+ROOT = Path(__file__).resolve().parent
+SYSTEM = ROOT / "laissezcloud"
+EVAL = ROOT / "evaluation"
+HARNESS = ROOT / "harness"
+RUN_EVALS = HARNESS / "scripts" / "run_evals.py"
+TRACES = ROOT / "traces"
+INFER_TRACE = TRACES / "azure" / "AzureLLMInferenceTrace_code_1week.head20000.csv"
+MADCIM_CACHE = TRACES / "cache" / "madcim"
+SMOKE_DIR = HARNESS / "smoke"
+# one file per unit that is running (or was killed) from this checkout; `lc clean` uses it
+UNIT_REGISTRY = ROOT / ".lc-state" / "units"
+
+# Images. The tag of every image built from laissezcloud/ and evaluation/ is a digest
+# of these two source trees, so a changed tree can never silently reuse an old image.
+APPS = ("batch-app", "infer-app", "train-app")
+# Build context of each image: one directory, or, for an image that needs files of both
+# trees, the listed directories, sent to docker as one archive (see context_tar); the
+# Dockerfile is the one of the last directory.
+BUILT = {
+    "lfc": "laissezcloud/apps/lfc-scheduler",
+    "fcfs": "evaluation/apps/fcfs-scheduler",
+    "cloud-madcim": ("laissezcloud/inframap", "evaluation/apps/cloud-madcim"),
+    "finance-dashboard": "evaluation/apps/finance-dashboard",
+}
+APP_CONTEXT = ("laissezcloud/econadapter", "evaluation/apps/client-econagent")
+# Third-party images started by deploy/compose.yaml (pinned there by digest).
+PULLED = (
+    "otel/opentelemetry-collector-contrib:0.138.0@sha256:4a951ff0a9772f4fa8e9c7a326434370301b98b2b813933468dcb54aa6a6b5e5",
+    "jaegertracing/all-in-one:1.76.0@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac",
+    "prom/prometheus:v3.14.0@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0",
+)
+# Used only to delete files that containers wrote as root into a unit workspace.
+HELPER_IMAGE = "alpine:3.24@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b"
+
+# Environment passed through from the caller to the harness. Everything else is
+# dropped: experiment knobs come only from experiment.json.
+PASS_ENV = ("PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "TERM",
+            "DOCKER_HOST", "DOCKER_CONFIG", "DOCKER_CONTEXT", "DOCKER_CERT_PATH",
+            "DOCKER_TLS_VERIFY", "XDG_RUNTIME_DIR")
+
+_print_lock = threading.Lock()
+
+
+def say(*a, **k):
+    with _print_lock:
+        print(*a, **k, flush=True)
+
+
+def die(msg: str, code: int = 2):
+    say(f"lc: error: {msg}")
+    sys.exit(code)
+
+
+def now_iso() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def tree_files(root: Path, skip_top=()):
+    """(relative path, path) of every source file under root, in a fixed order;
+    caches and outputs of runs are left out."""
+    skip_dirs = {"__pycache__", "appstate", ".lc-workspace", "output", "out"}
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip_dirs)
+        for fn in sorted(filenames):
+            if fn.endswith((".pyc", ".swp")):
+                continue
+            p = Path(dirpath) / fn
+            rel = p.relative_to(root).as_posix()
+            if rel in skip_top:
+                continue
+            yield rel, p
+
+
+def tree_digest(root: Path, skip_top=()) -> str:
+    """sha256 over (relative path, content) of every file under root."""
+    h = hashlib.sha256()
+    for rel, p in tree_files(root, skip_top):
+        h.update(rel.encode() + b"\0")
+        h.update(hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+# documentation files at the top of laissezcloud/ and evaluation/ do not change any image
+SYSTEM_DOCS = ("README.md", "LICENSE", "NOTICE")
+EVAL_DOCS = ("README.md",)
+
+
+def source_tag() -> str:
+    h = hashlib.sha256()
+    for name, root, docs in (("laissezcloud", SYSTEM, SYSTEM_DOCS), ("evaluation", EVAL, EVAL_DOCS)):
+        h.update(f"{name}\0{tree_digest(root, docs)}\n".encode())
+    return h.hexdigest()[:12]
+
+
+def context_tar(dirs, dest: Path) -> None:
+    """Write the repository-relative directories `dirs` as one tar build context to dest:
+    the files tree_files lists, with fixed owner, time and mode (0755 if executable,
+    else 0644), so that the same files always give the same archive."""
+    import tarfile
+    with tarfile.open(dest, "w", format=tarfile.PAX_FORMAT) as tf:
+        for d in dirs:
+            for rel, p in tree_files(ROOT / d):
+                ti = tarfile.TarInfo(f"{d}/{rel}")
+                data = p.read_bytes()
+                ti.size, ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = len(data), 0, 0, 0, "", ""
+                ti.mode = 0o755 if os.access(p, os.X_OK) else 0o644
+                tf.addfile(ti, io.BytesIO(data))
+
+
+def image_refs(tag: str) -> dict:
+    refs = {k: f"lcae-{k}:{tag}" for k in BUILT}
+    refs["app_prefix"] = f"lcae-app-{tag}"
+    for a in APPS:
+        refs[a] = f"lcae-app-{tag}:{a}"
+    return refs
+
+
+def docker(*args, capture=True, check=True, **kw) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(["docker", *args], check=check, text=True,
+                              capture_output=capture, **kw)
+    except FileNotFoundError:
+        die("`docker` not found in PATH")
+
+
+def image_id(ref: str) -> str | None:
+    r = docker("image", "inspect", "--format", "{{.Id}}", ref, check=False)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+# --------------------------------------------------------------------------- build
+
+def cmd_build(a) -> int:
+    for tool in ("docker", "make"):
+        if shutil.which(tool) is None:
+            die(f"`{tool}` not found in PATH")
+    if docker("compose", "version", check=False).returncode != 0:
+        die("`docker compose` (Compose v2 plugin) is required")
+    tag = source_tag()
+    refs = image_refs(tag)
+    say(f"[build] laissezcloud/ + evaluation/ source digest {tag}")
+    jobs = [(refs[k], ctx, None) for k, ctx in BUILT.items()]
+    jobs += [(refs[a], APP_CONTEXT, f"cmd/{a}") for a in APPS]
+    log_dir = ROOT / "build-logs"
+    log_dir.mkdir(exist_ok=True)
+    t0 = time.time()
+    for ref, ctx, target in jobs:
+        if image_id(ref) and not (a.force or a.no_cache):
+            say(f"[build] {ref} exists (use --force to rebuild)")
+            continue
+        cmd = ["docker", "build", "-t", ref]
+        if a.no_cache:
+            cmd += ["--no-cache", "--pull"]
+        if target:
+            cmd += ["--build-arg", f"TARGET={target}"]
+        log = log_dir / (ref.replace(":", "_").replace("/", "_") + ".log")
+        if isinstance(ctx, str):
+            cmd.append(str(ROOT / ctx))
+            shown = " ".join(cmd[1:])
+        else:  # files of both trees: a tar archive of the listed directories on stdin
+            cmd += ["-f", f"{ctx[-1]}/Dockerfile", "-"]
+            shown = " ".join(cmd[1:]) + " < tar of " + " ".join(ctx)
+        say(f"[build] {ref}  ({shown})  log: {log.relative_to(ROOT)}")
+        with log.open("w") as f, tempfile.TemporaryDirectory(prefix="lcae-ctx-") as td:
+            stdin = None
+            if not isinstance(ctx, str):
+                context_tar(ctx, Path(td) / "context.tar")
+                stdin = open(Path(td) / "context.tar", "rb")
+            try:
+                r = subprocess.run(cmd, stdin=stdin, stdout=f, stderr=subprocess.STDOUT)
+            finally:
+                if stdin:
+                    stdin.close()
+        if r.returncode != 0:
+            say(open(log).read()[-3000:])
+            die(f"docker build failed for {ref}; see {log}")
+    scale_run = ROOT / "scalability" / "run.py"
+    scale_ref = f"lcae-scale:{tag}"
+    if scale_run.is_file() and image_id(scale_ref) and not (a.force or a.no_cache):
+        say(f"[build] {scale_ref} exists (use --force to rebuild)")
+    elif scale_run.is_file():  # scalability experiment image (FROM the lfc image above)
+        log = log_dir / (scale_ref.replace(":", "_") + ".log")
+        cmd = [sys.executable, str(scale_run), "build"] + (["--force"] if a.force or a.no_cache else [])
+        say(f"[build] {scale_ref}  (python3 scalability/run.py build)  log: {log.relative_to(ROOT)}")
+        with log.open("w") as f:
+            r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=ROOT)
+        if r.returncode != 0:
+            say(open(log).read()[-3000:])
+            die(f"scalability image build failed; see {log}")
+    for ref in PULLED + (HELPER_IMAGE,):
+        if image_id(ref) and not a.force:
+            say(f"[build] {ref.split('@')[0]} present")
+            continue
+        say(f"[build] pull {ref}")
+        r = subprocess.run(["docker", "pull", ref])
+        if r.returncode != 0:
+            die(f"docker pull failed for {ref}")
+    ids = {ref: image_id(ref) for ref in [refs[k] for k in BUILT] + [refs[x] for x in APPS] + list(PULLED)}
+    if scale_run.is_file():
+        ids[f"lcae-scale:{tag}"] = image_id(f"lcae-scale:{tag}")
+    (log_dir / "images.json").write_text(json.dumps({"source_tag": tag, "built_at": now_iso(),
+                                                      "images": ids}, indent=2) + "\n")
+    say(f"[build] done in {time.time() - t0:.0f} s; image ids in build-logs/images.json")
+    say("[build] traces: python3 traces/fetch.py")
+    r = subprocess.run([sys.executable, str(TRACES / "fetch.py")])
+    return r.returncode
+
+
+def require_images() -> dict:
+    tag = source_tag()
+    refs = image_refs(tag)
+    missing = [refs[k] for k in list(BUILT) + list(APPS) if not image_id(refs[k])]
+    missing += [p for p in PULLED if not image_id(p)]
+    if missing:
+        die("images missing (run ./lc build first; laissezcloud/ or evaluation/ changed since the last build?):\n  "
+            + "\n  ".join(missing))
+    return refs
+
+
+# --------------------------------------------------------------------- experiments
+
+def resolve_exp_dir(name: str) -> Path:
+    p = Path(name)
+    for cand in (p, ROOT / p):
+        if (cand / "experiment.json").is_file():
+            return cand.resolve()
+    die(f"no experiment.json in {name!r}")
+
+
+def repo_path(rel: str, base: Path) -> Path:
+    """Paths in experiment.json are relative to the repository root, or to the
+    experiment directory when they start with './'."""
+    if rel.startswith("./"):
+        return (base / rel).resolve()
+    return (ROOT / rel).resolve()
+
+
+def rel_to_root(p: Path) -> str:
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def load_plan(spec: dict, exp_dir: Path, cluster: Path) -> list[dict]:
+    """Return plan entries [{name, kind, mapping, seed_bases, metadata}] in plan order."""
+    if "units" in spec:
+        raw = {"baseline_runs": [u for u in spec["units"] if u.get("kind") == "baseline"],
+               "experiment_runs": [u for u in spec["units"] if u.get("kind") != "baseline"]}
+    elif "file" in spec:
+        raw = json.loads(repo_path(spec["file"], exp_dir).read_text())
+    elif "generator" in spec:
+        gen = repo_path(spec["generator"], exp_dir)
+        with tempfile.TemporaryDirectory(prefix="lcae-plan-") as td:
+            out = Path(td) / "plan.json"
+            cmd = [sys.executable, str(gen), str(out), *[str(x) for x in spec.get("args", [])]]
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                               env={**{k: os.environ[k] for k in PASS_ENV if k in os.environ},
+                                    "PYTHONDONTWRITEBYTECODE": "1"})
+            if r.returncode != 0:
+                die(f"plan generator failed: {' '.join(cmd)}\n{r.stdout}\n{r.stderr}")
+            raw = json.loads(out.read_text())
+    else:
+        die("plan needs one of: generator, file, units")
+    entries = []
+    for kind, key in (("baseline", "baseline_runs"), ("experiment", "experiment_runs")):
+        for r in raw.get(key, []):
+            md = dict(r.get("metadata") or {})
+            # generators record absolute paths; keep them repo-relative so that
+            # unit definitions do not depend on where the repository lives
+            if "cluster_config" in md:
+                md["cluster_config"] = rel_to_root(Path(md["cluster_config"]))
+            md["kind"] = kind
+            e = {"name": r["name"], "kind": kind,
+                 "mapping": {str(k): int(v) for k, v in r["mapping"].items()},
+                 "seed_bases": {str(k): int(v) for k, v in (r.get("seed_bases") or {}).items()},
+                 "metadata": md}
+            if r.get("env"):  # per-unit settings from the plan (e.g. per-seed arrival ticks)
+                e["env"] = {str(k): str(v) for k, v in r["env"].items()}
+            entries.append(e)
+    return entries
+
+
+def merge_env(*layers) -> dict:
+    env: dict = {}
+    for layer in layers:
+        for k, v in (layer or {}).items():
+            if v is None:
+                env.pop(k, None)
+            else:
+                env[k] = str(v)
+    return env
+
+
+class Experiment:
+    def __init__(self, exp_dir: Path, variant: str | None):
+        self.dir = exp_dir
+        self.path = exp_dir / "experiment.json"
+        self.cfg = json.loads(self.path.read_text())
+        if self.cfg.get("schema") != 1:
+            die(f"{self.path}: unsupported schema {self.cfg.get('schema')!r} (expected 1)")
+        self.name = self.cfg.get("name") or exp_dir.name
+        self.variant = variant
+        variants = self.cfg.get("variants", {})
+        if variant and variant not in variants:
+            die(f"unknown variant {variant!r}; known: {', '.join(variants) or '(none)'}")
+        self.vcfg = variants.get(variant, {}) if variant else {}
+        self._units = None
+
+    def units(self) -> list[dict]:
+        if self._units is not None:
+            return self._units
+        # a variant may replace the plan and the master seed (e.g. `as-run`: the seeds of the paper's runs)
+        c = {**self.cfg, **{k: self.vcfg[k] for k in ("plan", "master_seed") if k in self.vcfg}}
+        units = []
+        plan_cache: dict = {}
+        for arm in c["arms"]:
+            spec = arm.get("plan", c.get("plan"))
+            cluster = repo_path(arm.get("cluster", c["cluster"]), self.dir)
+            key = json.dumps(spec, sort_keys=True)
+            if key not in plan_cache:
+                plan_cache[key] = load_plan(spec, self.dir, cluster)
+            keep = arm.get("units")
+            for e in plan_cache[key]:
+                if keep and not any(fnmatch.fnmatchcase(e["name"], g) for g in keep):
+                    continue
+                uid = f"{arm['name']}/{e['name']}"
+                env = merge_env(c.get("env"), arm.get("env"), e.get("env"))
+                for ov in self.vcfg.get("unit_env", []):
+                    if any(fnmatch.fnmatchcase(uid, g) for g in ov["units"]):
+                        env = dict(ov.get("env", {})) if ov.get("mode") == "replace" else merge_env(env, ov.get("env"))
+                units.append({
+                    "id": uid, "arm": arm["name"], "name": e["name"], "kind": e["kind"],
+                    "scheduler": arm["scheduler"],
+                    "cluster": rel_to_root(cluster),
+                    "experiment_config": arm.get("experiment_config", c.get(
+                        "experiment_config", "harness/experiment_configs/eq1_2_exp_counts.json")),
+                    "preempt_file": arm.get("preempt_file"),
+                    "non_preempt_price_factor": float(arm.get("non_preempt_price_factor", 1.0)),
+                    "master_seed": int(arm.get("master_seed", c.get("master_seed", 20260316))),
+                    "timeout_seconds": int(arm.get("timeout_seconds", c.get("timeout_seconds", 1500))),
+                    "pre_app_warmup_seconds": int(arm.get("pre_app_warmup_seconds", c.get("pre_app_warmup_seconds", 0))),
+                    "mapping": e["mapping"], "seed_bases": e["seed_bases"], "metadata": e["metadata"],
+                    "env": env,
+                })
+        self._units = units
+        return units
+
+    def select(self, filters, exact=None) -> list[dict]:
+        us = self.units()
+        if exact:
+            sel = [u for u in us if u["id"] in exact]
+            missing = set(exact) - {u["id"] for u in sel}
+            if missing:
+                die("unknown unit(s): " + ", ".join(sorted(missing)))
+            return sel
+        if not filters:
+            return us
+        return [u for u in us if any(fnmatch.fnmatchcase(u["id"], f) for f in filters)]
+
+
+def unit_config(u: dict, rep: int) -> dict:
+    """Everything that defines a unit's inputs (used for skip/compare)."""
+    cfg = {k: u[k] for k in ("id", "arm", "name", "kind", "scheduler", "cluster", "experiment_config",
+                             "preempt_file", "non_preempt_price_factor", "master_seed",
+                             "timeout_seconds", "pre_app_warmup_seconds", "mapping", "seed_bases",
+                             "metadata", "env")}
+    cfg["rep"] = rep
+    for key, rel in (("cluster", u["cluster"]), ("preempt_file", u["preempt_file"])):
+        if rel:
+            cfg[key + "_sha256"] = sha256_file(ROOT / rel)
+    return cfg
+
+
+def unit_dirname(u: dict, rep: int) -> str:
+    return u["name"] if rep == 1 else f"{u['name']}.r{rep}"
+
+
+# ---------------------------------------------------------------------- run units
+
+def usable_cpus() -> int:
+    """CPUs this process may run on (a cpuset or taskset limits them), not the host's count."""
+    try:
+        return len(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        return os.cpu_count() or 1
+
+
+def host_info() -> dict:
+    info = {"os": platform.platform(), "python": platform.python_version(), "cpus": usable_cpus()}
+    try:
+        for line in open("/proc/cpuinfo"):
+            if line.startswith("model name"):
+                info["cpu_model"] = line.split(":", 1)[1].strip()
+                break
+        for line in open("/proc/meminfo"):
+            if line.startswith("MemTotal"):
+                info["mem_total"] = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    r = docker("version", "--format", "{{.Server.Version}}", check=False)
+    info["docker_server"] = r.stdout.strip()
+    r = docker("compose", "version", "--short", check=False)
+    info["docker_compose"] = r.stdout.strip()
+    return info
+
+
+def cleanup_namespace(ns: str) -> list[str]:
+    """Remove every container and network whose name starts with the unit's namespace."""
+    removed = []
+    r = docker("ps", "-a", "--format", "{{.Names}}", check=False)
+    names = [n for n in r.stdout.split() if n.startswith(ns + "_") or n.startswith(ns + "-")]
+    if names:
+        docker("rm", "-f", "-v", *names, check=False)
+        removed += names
+    r = docker("network", "ls", "--format", "{{.Name}}", check=False)
+    nets = [n for n in r.stdout.split() if n.startswith(ns)]
+    for n in nets:
+        docker("network", "rm", n, check=False)
+        removed.append("net:" + n)
+    return removed
+
+
+def remove_tree(p: Path) -> None:
+    """Delete a workspace; containers may have written root-owned files into it."""
+    if not p.exists():
+        return
+    shutil.rmtree(p, ignore_errors=True)
+    if p.exists():
+        docker("run", "--rm", "-v", f"{p.parent}:/w", HELPER_IMAGE, "rm", "-rf", f"/w/{p.name}",
+               check=False)
+
+
+def prune_empty(out: Path) -> None:
+    """Remove empty bookkeeping dirs (.inflight, .ws) left after successful units."""
+    for d in sorted(out.glob("*/.inflight")) + [out / ".ws" / "lc-ws", out / ".ws"]:
+        try:
+            d.rmdir()
+        except OSError:
+            pass
+
+
+def unit_lock(path: Path):
+    """Exclusive, non-blocking lock of one unit in one --out dir (released on exit,
+    also when lc is killed). Returns the open file, or None if another process holds it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    while True:
+        f = open(path, "a+")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            f.close()
+            return None
+        try:  # the previous holder may have unlinked the file meanwhile
+            if os.stat(path).st_ino == os.fstat(f.fileno()).st_ino:
+                f.seek(0)
+                f.truncate()
+                f.write(f"{os.getpid()} {socket.gethostname()}\n")
+                f.flush()
+                return f
+        except FileNotFoundError:
+            pass
+        f.close()
+
+
+def unit_unlock(f) -> None:
+    try:
+        os.unlink(f.name)
+    except OSError:
+        pass
+    f.close()
+
+
+def count_stats_rows(path: Path) -> int:
+    if not path.is_file():
+        return -1
+    lines = [l for l in path.read_text().splitlines() if l.strip()]
+    return max(0, len(lines) - 1)
+
+
+class Runner:
+    def __init__(self, exp: Experiment, out: Path, refs: dict, verbose: bool, slots: int):
+        self.exp, self.out, self.refs, self.verbose = exp, out, refs, verbose
+        self.slots = slots
+        self.force = False
+        self.stopping = False
+        self.active: dict = {}
+        self.lock = threading.Lock()
+        self.host = host_info()
+
+    def result_dir(self, u, rep) -> Path:
+        return self.out / u["arm"] / unit_dirname(u, rep)
+
+    def status(self, u, rep, cfg) -> str:
+        d = self.result_dir(u, rep)
+        if not (d / ".verified").is_file():
+            return "todo"
+        try:
+            old = json.loads((d / "unit.json").read_text())["config"]
+        except (OSError, KeyError, ValueError):
+            return "mismatch"
+        return "done" if old == cfg else "mismatch"
+
+    def run_unit(self, u: dict, rep: int) -> tuple[str, str]:
+        lockf = unit_lock(self.out / u["arm"] / ".inflight" / f"{unit_dirname(u, rep)}.lock")
+        if lockf is None:
+            say(f"[busy] {u['id']}" + (f" rep {rep}" if rep > 1 else "")
+                + ": another lc process is running this unit into the same --out; not started")
+            return "busy", ""
+        try:
+            cfg = unit_config(u, rep)
+            if not self.force and self.status(u, rep, cfg) == "done":
+                say(f"[skip] {u['id']}" + (f" rep {rep}" if rep > 1 else "")
+                    + " (finished by another lc process meanwhile)")
+                return "skip", str(self.result_dir(u, rep))
+            return self._run_unit(u, rep, cfg)
+        finally:
+            unit_unlock(lockf)
+
+    def _run_unit(self, u: dict, rep: int, cfg: dict) -> tuple[str, str]:
+        final = self.result_dir(u, rep)
+        token = secrets.token_hex(2)
+        h = hashlib.sha256(f"{self.out}|{u['id']}|{rep}|{token}".encode()).hexdigest()
+        ns = f"lcae-{h[:8]}"
+        run_id = f"{ns}-{self.exp.name}"[:64]
+        inflight = self.out / u["arm"] / ".inflight" / f"{unit_dirname(u, rep)}.{token}"
+        ws_base = self.out / ".ws"
+        ws = ws_base / "lc-ws" / run_id
+        if inflight.exists():
+            remove_tree(inflight)
+        inflight.mkdir(parents=True)
+        plan = {"baseline_runs": [], "experiment_runs": []}
+        entry = {"unit_id": u["name"], "kind": u["kind"], "name": u["name"], "mapping": u["mapping"],
+                 "seed_bases": u["seed_bases"], "metadata": u["metadata"]}
+        plan["baseline_runs" if u["kind"] == "baseline" else "experiment_runs"].append(entry)
+        (inflight / "unit_plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+        runres = inflight / "run"
+        cmd = [sys.executable, str(RUN_EVALS),
+               "--scheduler", u["scheduler"],
+               "--project-path", str(EVAL),
+               "--cluster-config", str(ROOT / u["cluster"]),
+               "--experiment-config", str(ROOT / u["experiment_config"]),
+               "--run-plan-config", str(inflight / "unit_plan.json"),
+               "--results-dir", str(runres),
+               "--master-seed", str(u["master_seed"]),
+               "--timeout-seconds", str(u["timeout_seconds"]),
+               "--pre-app-warmup-seconds", str(u["pre_app_warmup_seconds"]),
+               "--non-preempt-price-factor", repr(u["non_preempt_price_factor"]),
+               "--run-id", run_id, "--namespace", ns, "--compose-project", ns,
+               "--net-name", f"{ns}-net", "--workspace-base", str(ws_base),
+               "--no-host-ports"]
+        if u["preempt_file"]:
+            cmd += ["--preempt-file", str(ROOT / u["preempt_file"])]
+        sched_img = self.refs["lfc"] if u["scheduler"] == "lfc" else self.refs["fcfs"]
+        env = {k: os.environ[k] for k in PASS_ENV if k in os.environ}
+        env.update({
+            "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1",
+            "LC_PREBUILT_IMAGES": "1", "LC_REGISTRY_MODE": "1",
+            "LC_EXCHANGE_IMAGE": sched_img,
+            "LC_CLOUD_MADCIM_IMAGE": self.refs["cloud-madcim"],
+            "LC_DASHBOARD_IMAGE": self.refs["finance-dashboard"],
+            "LC_ECONAGENT_IMAGE_PREFIX": self.refs["app_prefix"],
+            "LC_INFER_TRACE_FILE": str(INFER_TRACE),
+            "LC_MADCIM_CACHE_DIR": str(MADCIM_CACHE),
+        })
+        env.update(u["env"])
+        images = {"scheduler": sched_img, "cloud-madcim": self.refs["cloud-madcim"],
+                  "finance-dashboard": self.refs["finance-dashboard"],
+                  **{a: self.refs[a] for a in u["mapping"]}}
+        record = {
+            "lc_version": LC_VERSION, "experiment": self.exp.name,
+            "experiment_json_sha256": sha256_file(self.exp.path), "variant": self.exp.variant,
+            "config": cfg,
+            "source": {"laissezcloud_tree_digest": tree_digest(SYSTEM, SYSTEM_DOCS),
+                       "evaluation_tree_digest": tree_digest(EVAL, EVAL_DOCS),
+                       "harness_tree_digest": tree_digest(HARNESS)},
+            "images": {k: {"ref": v, "id": image_id(v)} for k, v in images.items()},
+            "infer_trace_sha256": sha256_file(INFER_TRACE) if INFER_TRACE.is_file() else None,
+            "isolation": {"namespace": ns, "run_id": run_id},
+            "host": self.host, "parallel_slots": self.slots,
+            "command": [rel_to_root(Path(x)) if x.startswith(str(ROOT)) else x for x in cmd],
+            "started_at": now_iso(),
+        }
+        with self.lock:
+            self.active[ns] = u["id"]
+        UNIT_REGISTRY.mkdir(parents=True, exist_ok=True)
+        (UNIT_REGISTRY / ns).write_text(json.dumps({"unit": u["id"], "rep": rep, "out": str(self.out),
+                                                    "pid": os.getpid(), "started_at": now_iso()}) + "\n")
+        t0 = time.time()
+        say(f"[run] {u['id']}" + (f" rep {rep}" if rep > 1 else "") + f"  ns={ns}")
+        rc = None
+        try:
+            with (inflight / "run_evals.stdout.log").open("w") as logf:
+                p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                                     stderr=subprocess.STDOUT, text=True, start_new_session=True)
+                with self.lock:
+                    self.active[ns] = (u["id"], p)
+                    if self.stopping:  # interrupted while this unit was starting
+                        os.killpg(p.pid, signal.SIGTERM)
+                for line in p.stdout:
+                    logf.write(line)
+                    if self.verbose:
+                        say(f"  [{u['name']}] {line.rstrip()[:200]}")
+                rc = p.wait()
+        finally:
+            leftovers = cleanup_namespace(ns)
+            with self.lock:
+                self.active.pop(ns, None)
+            try:
+                (UNIT_REGISTRY / ns).unlink()
+            except OSError:
+                pass
+        wall = time.time() - t0
+        unit_res = runres / u["name"]
+        nrows = count_stats_rows(unit_res / "stats.csv")
+        want = sum(u["mapping"].values())
+        # run_evals writes failure.json when the exchange or a client crashed:
+        # such a unit is never verified, and "failure" tells a resume that it
+        # is retryable (reason "process_crash").
+        failure = None
+        try:
+            failure = json.loads((unit_res / "failure.json").read_text())
+        except (OSError, ValueError):
+            pass
+        ok = rc == 0 and nrows == want and failure is None
+        record.update({"finished_at": now_iso(), "wall_seconds": round(wall, 1), "run_evals_rc": rc,
+                       "stats_rows": nrows, "stats_rows_expected": want,
+                       "leftover_docker_objects_removed": leftovers, "verified": ok})
+        if failure is not None:
+            record["failure"] = failure
+        # assemble the unit's result dir
+        dest = inflight / "result"
+        dest.mkdir()
+        if unit_res.is_dir():
+            for p in unit_res.iterdir():
+                shutil.move(str(p), str(dest / p.name))
+        if runres.is_dir():
+            for p in runres.iterdir():
+                if p.is_file():
+                    shutil.move(str(p), str(dest / p.name))
+            if (runres / "logs").is_dir():
+                shutil.move(str(runres / "logs"), str(dest / "logs"))
+        for f in ("run_evals.stdout.log", "unit_plan.json"):
+            shutil.move(str(inflight / f), str(dest / f))
+        spans = ws / "output" / "holding_spans.json"
+        if spans.is_file() and spans.stat().st_size > 0:
+            shutil.copy(spans, dest / "holding_spans.json")
+        (dest / "unit.json").write_text(json.dumps(record, indent=2) + "\n")
+        remove_tree(ws)
+        if ok:
+            (dest / ".verified").touch()
+            if final.exists():
+                old = self.out / u["arm"] / ".replaced" / f"{final.name}.{int(time.time())}"
+                old.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(final), str(old))
+            final.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(dest), str(final))
+            remove_tree(inflight)
+            say(f"[ok]  {u['id']}" + (f" rep {rep}" if rep > 1 else "") + f"  {wall:.0f} s")
+            return "ok", str(final)
+        failed = self.out / u["arm"] / ".failed" / f"{unit_dirname(u, rep)}.{int(time.time())}"
+        failed.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(dest), str(failed))
+        remove_tree(inflight)
+        why = "no stats.csv" if nrows < 0 else f"stats.csv has {nrows} of {want} tenant rows"
+        if failure:
+            why = (f"{failure['reason']} {failure.get('role')} {failure.get('container')} exit {failure.get('exit_code')}"
+                   f"{': ' + failure['fatal'] if failure.get('fatal') else ''}; " + why)
+        try:
+            log = (failed / "run_evals.stdout.log").read_text(errors="replace")
+            if "Timeout (" in log:
+                why += f"; timeout_seconds ({u['timeout_seconds']}) reached"
+            if any("all predefined address pools have been fully subnetted" in t for t in
+                   [log] + [f.read_text(errors="replace") for f in failed.glob("logs/**/*.log")]):
+                why += ("; Docker ran out of network address pools: run fewer units at once"
+                        " (--parallel), or remove leftover unit networks with `./lc clean --yes`")
+        except OSError:
+            pass
+        say(f"[FAIL] {u['id']}" + (f" rep {rep}" if rep > 1 else "")
+            + f"  run_evals rc={rc}, {why}  {wall:.0f} s  -> {rel_to_root(failed)}")
+        return "fail", str(failed)
+
+    def interrupt(self):
+        with self.lock:
+            self.stopping = True
+            items = list(self.active.items())
+        for ns, v in items:
+            if isinstance(v, tuple):
+                try:
+                    os.killpg(v[1].pid, signal.SIGTERM)
+                except (ProcessLookupError, PermissionError):
+                    pass
+            cleanup_namespace(ns)
+
+
+def cmd_run(a) -> int:
+    exp = Experiment(resolve_exp_dir(a.exp), a.variant)
+    units = exp.select(a.filter, a.unit)
+    if not units:
+        die("no unit matches")
+    out = Path(a.out).resolve() if a.out else exp.dir / "out"
+    if a.reps < 1 or (a.rep is not None and a.rep < 1):
+        die("--reps and --rep must be >= 1")
+    reps = [a.rep] if a.rep is not None else range(1, a.reps + 1)
+    jobs = [(u, r) for r in reps for u in units]
+    if a.dry_run:
+        for u, r in jobs:
+            say(json.dumps(unit_config(u, r), sort_keys=True))
+        return 0
+    refs = require_images()
+    # all traces must be present with the pinned sha256; otherwise cloud-madcim would
+    # silently download whatever upstream serves today (or exit), see traces/README.md
+    r = subprocess.run([sys.executable, str(TRACES / "fetch.py"), "--verify", "--quiet"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        die("trace check failed; run `python3 traces/fetch.py` (needs network):\n"
+            + (r.stdout + r.stderr).strip())
+    ncpu = usable_cpus()
+    if a.parallel > max(1, ncpu // 4):
+        say(f"[warn] --parallel {a.parallel} on {ncpu} CPUs: runs are wall-clock coupled; "
+            "overloading the host changes results (see harness/README.md)")
+    runner = Runner(exp, out, refs, a.verbose, a.parallel)
+    runner.force = a.force
+    todo = []
+    nmismatch = 0
+    for u, r in jobs:
+        cfg = unit_config(u, r)
+        st = runner.status(u, r, cfg)
+        if st == "done" and not a.force:
+            say(f"[skip] {u['id']}" + (f" rep {r}" if r > 1 else "") + " (verified result exists)")
+            continue
+        if st == "mismatch" and not a.force:
+            say(f"[skip] {u['id']}: a result with a DIFFERENT configuration exists in "
+                f"{rel_to_root(runner.result_dir(u, r))}; use --force to replace it or --out for a new dir")
+            nmismatch += 1
+            continue
+        todo.append((u, r))
+    say(f"[run] {len(todo)} unit(s) to run, {len(jobs) - len(todo)} skipped, parallel {a.parallel}, "
+        f"out {rel_to_root(out)}")
+    results = []
+    futs: dict = {}
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.parallel))
+    try:
+        futs = {pool.submit(runner.run_unit, u, r): (u, r) for u, r in todo}
+        for f in concurrent.futures.as_completed(futs):
+            try:
+                results.append(f.result())
+            except Exception as e:  # a harness bug must not abort the other units silently
+                u, r = futs[f]
+                say(f"[FAIL] {u['id']}" + (f" rep {r}" if r > 1 else "") + f": lc error: {e!r}")
+                results.append(("fail", ""))
+    except KeyboardInterrupt:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)  # a second Ctrl-C must not stop the cleanup
+        say("[run] interrupted: stopping units and removing their containers")
+        for f in futs:
+            f.cancel()
+        runner.interrupt()
+        pool.shutdown(wait=True, cancel_futures=True)
+        say("[run] interrupted; partial results of the running units are in <out>/<arm>/.failed/")
+        return 130
+    pool.shutdown(wait=True)
+    prune_empty(out)
+    nfail = sum(1 for s, _ in results if s == "fail")
+    nbusy = sum(1 for s, _ in results if s == "busy")
+    nok = sum(1 for s, _ in results if s == "ok")
+    say(f"[run] finished: {nok} ok, {nfail} failed"
+        + (f", {nbusy} not run (running in another lc process)" if nbusy else "")
+        + (f", {nmismatch} not run (configuration mismatch)" if nmismatch else ""))
+    return 1 if nfail or nbusy or nmismatch else 0
+
+
+def cmd_list(a) -> int:
+    exp = Experiment(resolve_exp_dir(a.exp), a.variant)
+    for u in exp.select(a.filter):
+        say(u["id"])
+    return 0
+
+
+def cmd_command(a) -> int:
+    exp = Experiment(resolve_exp_dir(a.exp), a.variant)
+    out = Path(a.out).resolve() if a.out else exp.dir / "out"
+    rel_exp = rel_to_root(exp.dir)
+    out_s = rel_to_root(out)
+    for u in exp.select(a.filter):
+        for r in range(1, a.reps + 1):
+            parts = [f"cd \"${{LC_REPO:-{ROOT}}}\" && ./lc run {rel_exp} --unit '{u['id']}' --out {out_s}"]
+            if a.variant:
+                parts.append(f"--variant {a.variant}")
+            if r > 1:
+                parts.append(f"--rep {r}")
+            print(" ".join(parts))
+    return 0
+
+
+# ---------------------------------------------------------------------- plot/smoke
+
+def cmd_plot(a) -> int:
+    # experiments without run_evals units (scalability, llm_autoscaler) have only plot.sh
+    exp_dir = None
+    for cand in (Path(a.exp), ROOT / a.exp):
+        if (cand / "plot.sh").is_file() or (cand / "experiment.json").is_file():
+            exp_dir = cand.resolve()
+            break
+    if exp_dir is None:
+        for cand in (Path(a.exp), ROOT / a.exp):
+            if (cand / "README.md").is_file():  # e.g. econadapter_loc: processed by its own script
+                die(f"{a.exp!r} is not plotted by `lc plot`; see {rel_to_root(cand.resolve())}/README.md")
+        die(f"no experiment directory {a.exp!r}")
+    script = exp_dir / "plot.sh"
+    if not script.is_file():
+        die(f"{rel_to_root(exp_dir)} has no plot.sh")
+    if a.data is None:  # default: updated/ if the experiment ships it, else the results of `./lc run`
+        a.data = "updated"
+        if not (exp_dir / "updated").is_dir() and (exp_dir / "experiment.json").is_file():
+            if not (exp_dir / "out").is_dir():
+                die(f"{rel_to_root(exp_dir)}/ has neither updated/ nor out/ (the results of `./lc run`); "
+                    "pass --data <results dir>")
+            a.data = str(exp_dir / "out")
+    if a.data in ("paper", "updated"):
+        data = str(exp_dir / a.data)
+        if not Path(data).exists():
+            subdirs = sorted(d.name + "/" for d in exp_dir.iterdir()
+                             if d.is_dir() and not d.name.startswith("."))
+            die(f"{rel_to_root(exp_dir)}/ has no {a.data}/ directory"
+                + (f"; it has: {' '.join(subdirs)} (use --data <one of them or any results dir>)"
+                   if subdirs else "; pass --data <results dir>"))
+    elif Path(a.data).exists():
+        data = str(Path(a.data).resolve())
+    elif (exp_dir / a.data).exists():
+        data = a.data  # a name inside the experiment dir
+    else:
+        die(f"data dir {a.data} does not exist (neither from here nor in {rel_to_root(exp_dir)}/)")
+    flags = ["--allow-partial"] if a.allow_partial else []
+    return subprocess.run(["bash", str(script), *flags, data], cwd=exp_dir).returncode
+
+
+def cmd_smoke(a) -> int:
+    """Two short units in parallel: fcfs batch-app alone and lfc infer-app alone."""
+    out = SMOKE_DIR / "out"
+    t0 = time.time()
+    rc = subprocess.run([sys.executable, str(TRACES / "fetch.py"), "--verify", "--quiet"]).returncode
+    if rc != 0:
+        die("trace check failed (run python3 traces/fetch.py)")
+    ns = argparse.Namespace(exp=str(SMOKE_DIR), variant=None, filter=[], unit=None, out=str(out),
+                            reps=1, rep=None, parallel=2, force=True, verbose=a.verbose, dry_run=False)
+    rc = cmd_run(ns)
+    say(f"[smoke] units finished in {time.time() - t0:.0f} s (rc {rc})")
+    say("[smoke] PASS: both units ran and produced verified results" if rc == 0 else "[smoke] FAIL")
+    return rc
+
+
+def live_namespaces() -> set:
+    """Namespaces of units whose run_evals.py process is still running on this host."""
+    live = set()
+    for d in Path("/proc").glob("[0-9]*"):
+        try:
+            args = (d / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if not any(x.endswith(b"run_evals.py") for x in args):
+            continue
+        for i, x in enumerate(args[:-1]):
+            if x == b"--namespace" and args[i + 1].startswith(b"lcae-"):
+                live.add(args[i + 1].decode())
+    return live
+
+
+UNIT_NS = re.compile(r"^lcae-[0-9a-f]{8}(?=[_-]|$)")
+
+
+def ns_of(name: str) -> str | None:
+    """lcae-1a2b3c4d_exchange_app / lcae-1a2b3c4d-net -> lcae-1a2b3c4d; None for objects
+    that are not unit objects (e.g. lcae-scale-* of the scalability experiment)"""
+    m = UNIT_NS.match(name)
+    return m.group(0) if m else None
+
+
+def cmd_clean(a) -> int:
+    """Default: objects of units started from THIS checkout whose run_evals.py is gone.
+    --all: every lcae-<8 hex> unit object on the host, also other checkouts' and running units."""
+    r = docker("ps", "-a", "--format", "{{.Names}}", check=False)
+    names = [n for n in r.stdout.split() if ns_of(n)]
+    r = docker("network", "ls", "--format", "{{.Name}}", check=False)
+    nets = [n for n in r.stdout.split() if ns_of(n)]
+    mine = {f.name for f in UNIT_REGISTRY.glob("lcae-*")} if UNIT_REGISTRY.is_dir() else set()
+    live = live_namespaces()
+    present = {ns_of(n) for n in names + nets}
+    if a.all:
+        keep = set()
+    else:
+        keep = present - (mine - live)
+        running = sorted(present & live & mine)
+        other = sorted(present - mine)
+        if running:
+            say("running units of this checkout (kept): " + " ".join(running))
+        if other:
+            say(f"units of other checkouts or users (kept; --all removes them too): {len(other)}")
+    names = [n for n in names if ns_of(n) not in keep]
+    nets = [n for n in nets if ns_of(n) not in keep]
+    if a.yes:  # forget killed units whose objects are gone
+        for ns in mine - live - present:
+            (UNIT_REGISTRY / ns).unlink(missing_ok=True)
+    if not names and not nets:
+        say("nothing to clean")
+        return 0
+    say("containers: " + " ".join(names))
+    say("networks:   " + " ".join(nets))
+    if not a.yes:
+        say("(dry run; add --yes to remove)")
+        return 0
+    if names:
+        docker("rm", "-f", "-v", *names, check=False)
+    for n in nets:
+        docker("network", "rm", n, check=False)
+    for ns in {ns_of(n) for n in names + nets}:
+        (UNIT_REGISTRY / ns).unlink(missing_ok=True)
+    return 0
+
+
+def _raise_interrupt(signum, frame):
+    raise KeyboardInterrupt
+
+
+def main() -> int:
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    if not (ROOT / "laissezcloud" / "apps" / "lfc-scheduler" / "go.mod").is_file():
+        sys.exit("lc: laissezcloud/ is empty: clone with --recurse-submodules, or run `git submodule update --init`")
+    ap = argparse.ArgumentParser(prog="lc", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build", help="build all images once")
+    b.add_argument("--force", action="store_true", help="rebuild/pull even if present")
+    b.add_argument("--no-cache", action="store_true",
+                   help="rebuild without Docker's layer cache and re-pull the pinned base images")
+
+    def common(p, run=False):
+        p.add_argument("exp")
+        p.add_argument("--filter", action="append", default=[], metavar="GLOB",
+                       help="select units whose id (<arm>/<unit>) matches; repeatable (OR)")
+        p.add_argument("--variant", default=None, help="experiment.json variant")
+        if run:
+            p.add_argument("--out", default=None, help="results dir (default <exp>/out)")
+            p.add_argument("--reps", type=int, default=1,
+                           help="run each unit R times with identical inputs (rep k>1 -> <unit>.r<k>)")
+
+    l = sub.add_parser("list", help="print unit names")
+    common(l)
+    r = sub.add_parser("run", help="run units on this machine")
+    common(r, run=True)
+    r.add_argument("--unit", action="append", default=None, help="exact unit id; repeatable")
+    r.add_argument("--rep", type=int, default=None, help="run only this repetition index")
+    r.add_argument("--parallel", type=int, default=1, help="units at once (default 1)")
+    r.add_argument("--force", action="store_true", help="re-run units that already have a verified result")
+    r.add_argument("--verbose", action="store_true")
+    r.add_argument("--dry-run", action="store_true", help="print each unit's full configuration")
+    c = sub.add_parser("command", help="one shell line per unit")
+    common(c, run=True)
+    p = sub.add_parser("plot", help="summarise and plot")
+    p.add_argument("exp")
+    p.add_argument("--data", default=None,
+                   help="paper | updated | DIR | name of a dir inside <exp> "
+                        "(default: <exp>/updated if it exists, else <exp>/out)")
+    p.add_argument("--allow-partial", action="store_true",
+                   help="plot an incomplete result: leave out what cannot be computed (passed to plot.sh)")
+    s = sub.add_parser("smoke", help="smallest end-to-end check")
+    s.add_argument("--verbose", action="store_true")
+    cl = sub.add_parser("clean", help="remove leftover lcae-* containers and networks")
+    cl.add_argument("--yes", action="store_true", help="really remove (default: only list)")
+    cl.add_argument("--all", action="store_true",
+                    help="remove the unit objects of EVERY lc checkout and user on this host, "
+                         "including units that are running right now")
+    a = ap.parse_args()
+    # a scheduler timeout (SIGTERM) or a closed ssh session (SIGHUP) must clean up
+    # like Ctrl-C does: run_evals runs in its own session and would outlive lc
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, _raise_interrupt)
+    return {"build": cmd_build, "list": cmd_list, "run": cmd_run, "command": cmd_command,
+            "plot": cmd_plot, "smoke": cmd_smoke, "clean": cmd_clean}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

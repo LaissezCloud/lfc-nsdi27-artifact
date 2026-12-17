@@ -1,0 +1,766 @@
+diff --git a/main.go b/main.go
+index 66aed02..38b5958 100644
+--- a/main.go
++++ b/main.go
+@@ -11,7 +11,9 @@ import (
+ 	"log"
+ 	"net/http"
+ 	"os"
++	"sort"
+ 	"strings"
++	"sync"
+ 	"time"
+ 
+ 	mtg "gitlab.mpi-sws.org/osnet/laissezcloud/laissezcloud/apps/lfc-scheduler/pkg/matchingo"
+@@ -52,16 +54,24 @@ var rootMeter metric.Meter
+ 
+ func ledgerEvent(kind string, fields map[string]any) {
+ 	endpoint := os.Getenv("LC_DASHBOARD_URL")
+-	if endpoint == "" { return }
++	if endpoint == "" {
++		return
++	}
+ 	fields["kind"] = kind
+ 	fields["run_id"] = os.Getenv("LC_RUN_ID")
+ 	fields["source"] = "exchange"
+ 	fields["ts"] = time.Now().UTC().Format(time.RFC3339Nano)
+ 	b, _ := json.Marshal(fields) // before returning: the caller may reuse the map
+ 	go func() {
+-		req, err := http.NewRequest(http.MethodPost, endpoint+"/events", bytes.NewReader(b)); if err != nil { return }
++		req, err := http.NewRequest(http.MethodPost, endpoint+"/events", bytes.NewReader(b))
++		if err != nil {
++			return
++		}
+ 		req.Header.Set("Content-Type", "application/json")
+-		resp, err := http.DefaultClient.Do(req); if err == nil && resp != nil { resp.Body.Close() }
++		resp, err := http.DefaultClient.Do(req)
++		if err == nil && resp != nil {
++			resp.Body.Close()
++		}
+ 	}()
+ }
+ 
+@@ -141,15 +151,7 @@ func main() {
+ 	shr.ObByTypeSOSUSock = make(map[string]*mtg.OrderBook)     // type|so|su|sock
+ 	shr.ObByTypeSOSUSockNUMA = make(map[string]*mtg.OrderBook) // type|so|su|sock|numa
+ 
+-	var ob *mtg.OrderBook
+-	for _, n := range shr.Nordered {
+-		ob = ensure(shr.ObByType, n.Type, nil)
+-		ob = ensure(shr.ObByTypeSO, fmt.Sprintf("%s|so=%d", n.Type, n.ScaleOut), ob)
+-		ob = ensure(shr.ObByTypeSOSU, fmt.Sprintf("%s|so=%d|su=%d", n.Type, n.ScaleOut, n.ScaleUp), ob)
+-		ob = ensure(shr.ObByTypeSOSUSock, fmt.Sprintf("%s|so=%d|su=%d|sock=%d", n.Type, n.ScaleOut, n.ScaleUp, n.Socket), ob)
+-		ob = ensure(shr.ObByTypeSOSUSockNUMA, fmt.Sprintf("%s|so=%d|su=%d|sock=%d|numa=%d", n.Type, n.ScaleOut, n.ScaleUp, n.Socket, n.NUMA), ob)
+-		ensure(shr.ObByName, n.Name, ob)
+-	}
++	buildTrees()
+ 
+ 	// example: show how many distinct queues were spawned at each level
+ 	fmt.Println("names:", len(shr.ObByName))
+@@ -169,6 +171,8 @@ func main() {
+ 
+ 	_, errcb := rootMeter.RegisterCallback(
+ 		func(ctx context.Context, obs metric.Observer) error {
++			unlock := shr.RLockAllTrees()
++			defer unlock()
+ 			for nodename, ob := range shr.ObByName {
+ 				ledgerEvent("book_snapshot", map[string]any{"instrument": nodename, "side": "bid", "price": ob.GetBestBid(), "best_bid": ob.GetBestBid(), "best_ask": ob.GetBestAsk()})
+ 				ledgerEvent("book_snapshot", map[string]any{"instrument": nodename, "side": "ask", "price": ob.GetBestAsk(), "best_bid": ob.GetBestBid(), "best_ask": ob.GetBestAsk()})
+@@ -190,57 +194,7 @@ func main() {
+ 		Orders: make(map[string]struct{})}
+ 	fmt.Println("MASTER Account Created")
+ 
+-	go func() {
+-		for {
+-			var err error
+-			job := <-queue
+-			shr.BookMu.Lock()
+-			switch job.ReqType {
+-			case shr.CANCEL:
+-				err = cancel_logic(job)
+-			case shr.NEWORDER:
+-				err = new_order_logic(job)
+-			case shr.REPLACE:
+-				err = replace_logic(job)
+-			case shr.MREPLACE:
+-				// **Note:**
+-				// MASTER orders auto replace
+-				// and auto-order could've been
+-				// between master checking and
+-				// issuing of replace.
+-				// MASTER orders may be
+-				// concurrent. all others ack
+-				rootInfo, _ := shr.LookupRoot(job.OrderID)
+-				masterSide := rootInfo.Side
+-				if rootInfo != nil && rootInfo.ROB != nil {
+-					log.Printf("[TRACE] MREPLACE start order=%s instrument=%s root_side=%s req_side=%s req_price=%s bestBid=%.3f bestAsk=%.3f",
+-						job.OrderID, rootInfo.ROB.Name, masterSide.String(), job.Body.Side().String(), job.Body.Price().String(),
+-						rootInfo.ROB.GetBestBid(), rootInfo.ROB.GetBestAsk())
+-				}
+-				err = cancel_logic(job)
+-				// ensure MASTER always sets
+-				// the same side as they cancel
+-				job.Body.SetSide(masterSide)
+-				err = new_order_logic(job)
+-				if post, ok := shr.LookupRoot(job.OrderID); ok && post != nil && post.ROB != nil {
+-					log.Printf("[TRACE] MREPLACE end order=%s instrument=%s root_side=%s body_side=%s body_price=%s bestBid=%.3f bestAsk=%.3f",
+-						job.OrderID, post.ROB.Name, post.Side.String(), job.Body.Side().String(), job.Body.Price().String(),
+-						post.ROB.GetBestBid(), post.ROB.GetBestAsk())
+-				}
+-			default:
+-			} // switch job.ReqType
+-			shr.BookMu.Unlock()
+-			if job.Ack != nil {
+-				job.Ack <- err
+-			}
+-			// The per-order utilisation/price snapshot is experiment telemetry (run_evals.py
+-			// reads it). -scaleTest does not use it, and it costs O(pool size) per order,
+-			// so the scalability test would measure this logging. Skip it there only.
+-			if !is_scalability_test {
+-				shr.PrintUtilization()
+-			}
+-		} // for
+-	}()
++	startTrees(queue)
+ 
+ 	if is_scalability_test {
+ 		// The trace output below is experiment telemetry like PrintUtilization (several log
+@@ -321,7 +275,9 @@ func master_counter_order(job shr.Job, trade *mtg.TradeOrder, rinfo *shr.RootInf
+ 		return nil, fmt.Errorf("MASTER Counter-bid resulted in %d trades, expected: 0", len(cbdone.Trades))
+ 	}
+ 	shr.SetRoot(trade.OrderID, &shr.RootInfo{TAID: "MASTER", Side: oppSide, ROB: rinfo.ROB})
++	shr.Climu.RLock()
+ 	master := shr.Clients["MASTER"]
++	shr.Climu.RUnlock()
+ 	master.Ordermu.Lock()
+ 	master.Orders[trade.OrderID] = struct{}{}
+ 	master.Ordermu.Unlock()
+@@ -343,7 +299,9 @@ func cancel_logic(job shr.Job) error {
+ 	var err error
+ 	if rinfo, ok := shr.LookupRoot(job.OrderID); ok {
+ 		rinfo.ROB.CancelOrder(job.OrderID)
++		shr.Climu.RLock()
+ 		ta := shr.Clients[job.TradingAccID]
++		shr.Climu.RUnlock()
+ 		ta.Ordermu.Lock()
+ 		delete(ta.Orders, job.OrderID)
+ 		ta.Ordermu.Unlock()
+@@ -579,3 +537,176 @@ func new_order_logic(job shr.Job) error {
+ 	}
+ 	return err
+ }
++
++// ---------------------------------------------------------------------------
++// Parallel trees, one per node type.
++
++// buildTrees builds the book trees from shr.Nordered: one tree per node type.
++func buildTrees() {
++	var ob *mtg.OrderBook
++	for _, n := range shr.Nordered {
++		ob = ensure(shr.ObByType, n.Type, nil)
++		ob = ensure(shr.ObByTypeSO, fmt.Sprintf("%s|so=%d", n.Type, n.ScaleOut), ob)
++		ob = ensure(shr.ObByTypeSOSU, fmt.Sprintf("%s|so=%d|su=%d", n.Type, n.ScaleOut, n.ScaleUp), ob)
++		ob = ensure(shr.ObByTypeSOSUSock, fmt.Sprintf("%s|so=%d|su=%d|sock=%d", n.Type, n.ScaleOut, n.ScaleUp, n.Socket), ob)
++		ob = ensure(shr.ObByTypeSOSUSockNUMA, fmt.Sprintf("%s|so=%d|su=%d|sock=%d|numa=%d", n.Type, n.ScaleOut, n.ScaleUp, n.Socket, n.NUMA), ob)
++		ensure(shr.ObByName, n.Name, ob)
++	}
++}
++
++// handleJob is the body of the matching loop.
++func handleJob(job shr.Job) error {
++	var err error
++	switch job.ReqType {
++	case shr.CANCEL:
++		err = cancel_logic(job)
++	case shr.NEWORDER:
++		err = new_order_logic(job)
++	case shr.REPLACE:
++		err = replace_logic(job)
++	case shr.MREPLACE:
++		// **Note:**
++		// MASTER orders auto replace
++		// and auto-order could've been
++		// between master checking and
++		// issuing of replace.
++		// MASTER orders may be
++		// concurrent. all others ack
++		rootInfo, _ := shr.LookupRoot(job.OrderID)
++		masterSide := rootInfo.Side
++		if rootInfo != nil && rootInfo.ROB != nil {
++			log.Printf("[TRACE] MREPLACE start order=%s instrument=%s root_side=%s req_side=%s req_price=%s bestBid=%.3f bestAsk=%.3f",
++				job.OrderID, rootInfo.ROB.Name, masterSide.String(), job.Body.Side().String(), job.Body.Price().String(),
++				rootInfo.ROB.GetBestBid(), rootInfo.ROB.GetBestAsk())
++		}
++		err = cancel_logic(job)
++		// ensure MASTER always sets
++		// the same side as they cancel
++		job.Body.SetSide(masterSide)
++		err = new_order_logic(job)
++		if post, ok := shr.LookupRoot(job.OrderID); ok && post != nil && post.ROB != nil {
++			log.Printf("[TRACE] MREPLACE end order=%s instrument=%s root_side=%s body_side=%s body_price=%s bestBid=%.3f bestAsk=%.3f",
++				job.OrderID, post.ROB.Name, post.Side.String(), job.Body.Side().String(), job.Body.Price().String(),
++				post.ROB.GetBestBid(), post.ROB.GetBestAsk())
++		}
++	default:
++	} // switch job.ReqType
++	return err
++}
++
++// jobTrees lists the roots a job touches, in shr.TreeOrder order.
++func jobTrees(job shr.Job) []*mtg.OrderBook {
++	want := map[*mtg.OrderBook]bool{}
++	if job.Book != nil {
++		want[shr.TreeRoot(job.Book)] = true
++	}
++	if ri, ok := shr.LookupRoot(job.OrderID); ok && ri != nil && ri.ROB != nil {
++		want[shr.TreeRoot(ri.ROB)] = true
++	}
++	var out []*mtg.OrderBook
++	for _, r := range shr.TreeOrder {
++		if want[r] {
++			out = append(out, r)
++		}
++	}
++	return out
++}
++
++// runJob locks the trees the job touches (write), runs it, unlocks, acks, and
++// then prints the utilisation snapshot (outside the tree locks).
++func runJob(job shr.Job) {
++	var held []*sync.RWMutex
++	for _, r := range jobTrees(job) {
++		if m := shr.TreeMu[r]; m != nil { // no tree locks outside -scaleTest (one tree)
++			m.Lock()
++			held = append(held, m)
++		}
++	}
++	err := handleJob(job)
++	for i := len(held) - 1; i >= 0; i-- {
++		held[i].Unlock()
++	}
++	if job.Ack != nil {
++		job.Ack <- err
++	}
++	// The per-order utilisation/price snapshot is experiment telemetry (run_evals.py
++	// reads it). -scaleTest does not use it, and it costs O(pool size) per order,
++	// so the scalability test would measure this logging. Skip it there only.
++	if !is_scalability_test {
++		shr.PrintUtilization()
++	}
++}
++
++// startTrees starts one goroutine and queue per root tree, and a dispatcher that
++// reads the shared queue in order and routes each job. A new order goes to its
++// book's tree. Every later job for the same order id (cancel, replace) goes to
++// the goroutine that got the order first, so the jobs of one order keep their
++// order even when a replace moves the order to another tree; the job then
++// locks the trees it touches. An id not seen before is routed by OrderRootBook.
++// With one tree every job goes to one goroutine in arrival order.
++//
++// This is for the scalability benchmark only: more than one tree is refused
++// unless -scaleTest is set, and the tree locks exist only with -scaleTest.
++// Outside the benchmark the locks would be held while the grow/shrink-success
++// notifications are sent, and a tenant that reads the book while handling one
++// would wait for the notification's timeout.
++// When queue is closed the tree goroutines stop; the returned function waits
++// for that (used by tests).
++func startTrees(queue <-chan shr.Job) (wait func()) {
++	shr.TreeOrder = nil
++	shr.TreeMu = map[*mtg.OrderBook]*sync.RWMutex{}
++	for _, r := range shr.ObByType {
++		shr.TreeOrder = append(shr.TreeOrder, r)
++	}
++	sort.Slice(shr.TreeOrder, func(i, j int) bool { return shr.TreeOrder[i].Name < shr.TreeOrder[j].Name })
++	if len(shr.TreeOrder) > 1 && !is_scalability_test {
++		log.Fatalf("parallel-trees market: the pool has %d node types (trees); one matching loop per tree is "+
++			"for the scalability benchmark only and needs -scaleTest. Use the unpatched market for anything else.",
++			len(shr.TreeOrder))
++	}
++	if is_scalability_test {
++		for _, r := range shr.TreeOrder {
++			shr.TreeMu[r] = &sync.RWMutex{}
++		}
++	}
++	chans := map[*mtg.OrderBook]chan shr.Job{}
++	var wg sync.WaitGroup
++	for _, r := range shr.TreeOrder {
++		ch := make(chan shr.Job, 10000)
++		chans[r] = ch
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			for job := range ch {
++				runJob(job)
++			}
++		}()
++	}
++	go func() {
++		owner := map[string]*mtg.OrderBook{} // order id -> the tree goroutine that runs its jobs
++		for job := range queue {
++			root, ok := owner[job.OrderID]
++			if job.ReqType == shr.NEWORDER && job.Book != nil {
++				root, ok = shr.TreeRoot(job.Book), false
++			}
++			if !ok {
++				if root == nil {
++					if ri, found := shr.LookupRoot(job.OrderID); found && ri != nil && ri.ROB != nil {
++						root = shr.TreeRoot(ri.ROB)
++					} else if job.Book != nil {
++						root = shr.TreeRoot(job.Book)
++					}
++				}
++				if root == nil || chans[root] == nil {
++					root = shr.TreeOrder[0]
++				}
++				owner[job.OrderID] = root
++			}
++			chans[root] <- job
++		}
++		for _, ch := range chans {
++			close(ch)
++		}
++	}()
++	return wg.Wait
++}
+diff --git a/pkg/rest/api/bid_clamp.go b/pkg/rest/api/bid_clamp.go
+index fa47507..c62684d 100644
+--- a/pkg/rest/api/bid_clamp.go
++++ b/pkg/rest/api/bid_clamp.go
+@@ -79,6 +79,8 @@ func clampBuyLimitRequest(
+ func bidReference(ob *mtg.OrderBook, orderID string) float64 {
+ 	shr.BookMu.RLock()
+ 	defer shr.BookMu.RUnlock()
++	unlock := shr.RLockTree(ob)
++	defer unlock()
+ 	if current := ob.GetOrder(orderID); current != nil && current.Side() == mtg.Buy && current.IsLimitOrder() {
+ 		if price := current.Price().Float64(); price > 0.0 {
+ 			return price
+diff --git a/pkg/rest/api/market.go b/pkg/rest/api/market.go
+index cad1d15..2c9e3b9 100644
+--- a/pkg/rest/api/market.go
++++ b/pkg/rest/api/market.go
+@@ -108,5 +108,8 @@ func (s *MarketService) BookDepth(ctx context.Context, bookName string, req GetO
+ 		return reply(http.StatusBadRequest, nil), errors.New("Could not find " + bookMap.Name + ": " + bookIdx)
+ 	}
+ 
+-	return reply(http.StatusOK, ob.Depth()), nil
++	unlock := shr.RLockTree(ob)
++	depth := ob.Depth()
++	unlock()
++	return reply(http.StatusOK, depth), nil
+ }
+diff --git a/pkg/rest/api/orders.go b/pkg/rest/api/orders.go
+index 25dadf8..a14ee91 100644
+--- a/pkg/rest/api/orders.go
++++ b/pkg/rest/api/orders.go
+@@ -313,6 +313,8 @@ func (s *OrderService) ReplaceOrder(ctx context.Context, accountID string, oid s
+ 					postPrice := effectivePrice
+ 					if post, ok := shr.LookupRoot(oid); ok {
+ 						if post.ROB != nil {
++							unlockTree := shr.RLockTree(post.ROB)
++							defer unlockTree()
+ 							effectiveInstrument = post.ROB.Name
+ 							switch post.Side {
+ 							case mtg.Sell:
+diff --git a/pkg/shared/shared.go b/pkg/shared/shared.go
+index e2cf348..aa73ce3 100644
+--- a/pkg/shared/shared.go
++++ b/pkg/shared/shared.go
+@@ -60,6 +60,8 @@ type Node struct {
+ }
+ 
+ func PrintUtilization() {
++	unlock := RLockAllTrees()
++	defer unlock()
+ 	utilPrint := struct {
+ 		TS     int64              `json:"ts"`
+ 		Util   map[string]float64 `json:"util"`
+@@ -183,3 +185,49 @@ func SetRoot(id string, info *RootInfo) {
+ 	OrderRootBook[id] = info
+ 	RootMu.Unlock()
+ }
++
++// ---------------------------------------------------------------------------
++// parallel trees (scalability benchmark): one matching goroutine per root tree.
++
++// TreeRoot returns the root book of the tree that ob belongs to.
++func TreeRoot(ob *matchingo.OrderBook) *matchingo.OrderBook {
++	for ob != nil && ob.Parent != nil {
++		ob = ob.Parent
++	}
++	return ob
++}
++
++// TreeMu holds one lock per root tree (only with -scaleTest). It is filled once at
++// start-up and only read afterwards. The tree's goroutine holds the write lock
++// while it works on a job; readers of a book (HTTP handlers, PrintUtilization)
++// take the read lock.
++var TreeMu = map[*matchingo.OrderBook]*sync.RWMutex{}
++
++// TreeOrder lists the roots in a fixed order (by name) for deadlock-free locking.
++var TreeOrder []*matchingo.OrderBook
++
++// RLockTree read-locks the tree of ob and returns the unlock function.
++func RLockTree(ob *matchingo.OrderBook) func() {
++	m := TreeMu[TreeRoot(ob)]
++	if m == nil {
++		return func() {}
++	}
++	m.RLock()
++	return m.RUnlock
++}
++
++// RLockAllTrees read-locks every tree (in TreeOrder) and returns the unlock function.
++func RLockAllTrees() func() {
++	var held []*sync.RWMutex
++	for _, r := range TreeOrder {
++		if m := TreeMu[r]; m != nil {
++			m.RLock()
++			held = append(held, m)
++		}
++	}
++	return func() {
++		for i := len(held) - 1; i >= 0; i-- {
++			held[i].RUnlock()
++		}
++	}
++}
+diff --git a/ptrees_test.go b/ptrees_test.go
+new file mode 100644
+index 0000000..cd680ba
+--- /dev/null
++++ b/ptrees_test.go
+@@ -0,0 +1,333 @@
++package main
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"log"
++	"sync"
++	"testing"
++
++	mtg "gitlab.mpi-sws.org/osnet/laissezcloud/laissezcloud/apps/lfc-scheduler/pkg/matchingo"
++	shr "gitlab.mpi-sws.org/osnet/laissezcloud/laissezcloud/apps/lfc-scheduler/pkg/shared"
++)
++
++// setupPool builds a pool of `types` node types with perTree nodes each, as main() does.
++func setupPool(t *testing.T, types, perTree int) {
++	t.Helper()
++	shr.Nordered = nil
++	for ty := 0; ty < types; ty++ {
++		for i := 0; i < perTree; i++ {
++			shr.Nordered = append(shr.Nordered, shr.Node{
++				Name: fmt.Sprintf("T%d_n%d", ty, i), Type: fmt.Sprintf("T%d", ty),
++				ScaleOut: i / 8, ScaleUp: i / 4, Socket: i / 2, NUMA: i})
++		}
++	}
++	shr.NodeMap = map[string]shr.Node{}
++	for _, n := range shr.Nordered {
++		shr.NodeMap[n.Name] = n
++	}
++	shr.ObByName = map[string]*mtg.OrderBook{}
++	shr.ObByType = map[string]*mtg.OrderBook{}
++	shr.ObByTypeSO = map[string]*mtg.OrderBook{}
++	shr.ObByTypeSOSU = map[string]*mtg.OrderBook{}
++	shr.ObByTypeSOSUSock = map[string]*mtg.OrderBook{}
++	shr.ObByTypeSOSUSockNUMA = map[string]*mtg.OrderBook{}
++	buildTrees()
++	shr.RootMu.Lock()
++	shr.OrderRootBook = map[string]*shr.RootInfo{}
++	shr.RootMu.Unlock()
++	shr.Climu.Lock()
++	shr.Clients["MASTER"] = &shr.TradingAccount{AppId: "cloud_madcim", Orders: map[string]struct{}{}}
++	shr.Clients["B"] = &shr.TradingAccount{AppId: "tenant", Orders: map[string]struct{}{}}
++	shr.Climu.Unlock()
++	if !is_scalability_test { // written once: idle tree goroutines of earlier tests read it
++		is_scalability_test = true
++	}
++	if rootTracer == nil {
++		_ = TraceInit()
++	}
++}
++
++// legacyLoop is the matching loop of the exchange before this change (commit
++// 71a63e9, main.go), copied verbatim except that it ends when queue is closed.
++func legacyLoop(queue <-chan shr.Job) (wait func()) {
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		for job := range queue {
++			var err error
++			switch job.ReqType {
++			case shr.CANCEL:
++				err = cancel_logic(job)
++			case shr.NEWORDER:
++				err = new_order_logic(job)
++			case shr.REPLACE:
++				err = replace_logic(job)
++			case shr.MREPLACE:
++				// **Note:**
++				// MASTER orders auto replace
++				// and auto-order could've been
++				// between master checking and
++				// issuing of replace.
++				// MASTER orders may be
++				// concurrent. all others ack
++				rootInfo, _ := shr.LookupRoot(job.OrderID)
++				masterSide := rootInfo.Side
++				if rootInfo != nil && rootInfo.ROB != nil {
++					log.Printf("[TRACE] MREPLACE start order=%s instrument=%s root_side=%s req_side=%s req_price=%s bestBid=%.3f bestAsk=%.3f",
++						job.OrderID, rootInfo.ROB.Name, masterSide.String(), job.Body.Side().String(), job.Body.Price().String(),
++						rootInfo.ROB.GetBestBid(), rootInfo.ROB.GetBestAsk())
++				}
++				err = cancel_logic(job)
++				// ensure MASTER always sets
++				// the same side as they cancel
++				job.Body.SetSide(masterSide)
++				err = new_order_logic(job)
++				if post, ok := shr.LookupRoot(job.OrderID); ok && post != nil && post.ROB != nil {
++					log.Printf("[TRACE] MREPLACE end order=%s instrument=%s root_side=%s body_side=%s body_price=%s bestBid=%.3f bestAsk=%.3f",
++						job.OrderID, post.ROB.Name, post.Side.String(), job.Body.Side().String(), job.Body.Price().String(),
++						post.ROB.GetBestBid(), post.ROB.GetBestAsk())
++				}
++			default:
++			} // switch job.ReqType
++			if job.Ack != nil {
++				job.Ack <- err
++			}
++			// The per-order utilisation/price snapshot is experiment telemetry (run_evals.py
++			// reads it). -scaleTest does not use it, and it costs O(pool size) per order,
++			// so the scalability test would measure this logging. Skip it there only.
++			if !is_scalability_test {
++				shr.PrintUtilization()
++			}
++		}
++	}()
++	return func() { <-done }
++}
++
++type step struct {
++	kind  shr.JobReq
++	id    string
++	acc   string
++	book  *mtg.OrderBook
++	order *mtg.Order
++	tree  *mtg.OrderBook // the tree the job belongs to (a cancel carries no book, as in the API)
++}
++
++func plim(id string, side mtg.Side, price float64) *mtg.Order {
++	return mtg.NewLimitOrder(id, side, mtg.FromFloat(1), mtg.FromFloat(price), mtg.GTC, "")
++}
++
++// script is a fixed mix over all trees: MASTER sells on leaves, tenant buys
++// anywhere (some fill), cancels and replaces (repricing, same tree) of resting
++// and of filled orders, and MASTER replaces of its sells.
++func script(roots []*mtg.OrderBook) []step {
++	var s []step
++	for i, n := range shr.Nordered {
++		id := "m" + n.Name
++		s = append(s, step{shr.NEWORDER, id, "MASTER", shr.ObByName[n.Name], plim(id, mtg.Sell, 1.0+float64(i%7)/10), shr.TreeRoot(shr.ObByName[n.Name])})
++	}
++	for k := 0; k < 3*len(shr.Nordered); k++ {
++		root := roots[k%len(roots)]
++		id := fmt.Sprintf("b%d", k)
++		s = append(s, step{shr.NEWORDER, id, "B", root, plim(id, mtg.Buy, 0.9+float64(k%5)/10), root})
++		if k%3 == 2 { // cancel the previous buy (another tree): routed by the order's root
++			prev := roots[(k-1)%len(roots)]
++			s = append(s, step{shr.CANCEL, fmt.Sprintf("b%d", k-1), "B", nil, nil, prev})
++		}
++		if k%4 == 3 { // reprice the buy before the previous one in its own tree
++			old := roots[(k-2+len(roots))%len(roots)]
++			oid := fmt.Sprintf("b%d", k-2)
++			s = append(s, step{shr.REPLACE, oid, "B", old, plim(oid, mtg.Buy, 1.25), old})
++		}
++		if k%7 == 6 { // MASTER reprices one of its sells
++			n := shr.Nordered[k%len(shr.Nordered)]
++			mid := "m" + n.Name
++			s = append(s, step{shr.MREPLACE, mid, "MASTER", shr.ObByName[n.Name], plim(mid, mtg.Sell, 1.35), shr.TreeRoot(shr.ObByName[n.Name])})
++		}
++	}
++	return s
++}
++
++func (st step) job(ack chan error) shr.Job {
++	return shr.Job{CTX: context.Background(), ReqType: st.kind, OrderID: st.id, TradingAccID: st.acc, Book: st.book, Body: st.order, Ack: ack}
++}
++
++func roots() []*mtg.OrderBook {
++	var r []*mtg.OrderBook
++	for i := 0; i < len(shr.ObByType); i++ {
++		r = append(r, shr.ObByType[fmt.Sprintf("T%d", i)])
++	}
++	return r
++}
++
++func snapshot() string {
++	out := ""
++	for _, n := range shr.Nordered {
++		ob := shr.ObByName[n.Name]
++		out += fmt.Sprintf("%s %.2f %.2f|", n.Name, ob.GetBestBid(), ob.GetBestAsk())
++	}
++	for _, r := range roots() {
++		out += fmt.Sprintf("%s %.2f %.2f %s|", r.Name, r.GetBestBid(), r.GetBestAsk(), r.DepthJSON())
++	}
++	shr.RootMu.RLock()
++	out += fmt.Sprintf("orb=%d|", len(shr.OrderRootBook))
++	shr.RootMu.RUnlock()
++	for _, a := range []string{"MASTER", "B"} {
++		out += fmt.Sprintf("%s=%d|", a, len(shr.Clients[a].Orders))
++	}
++	return out
++}
++
++// runSerial sends the script through loop one job at a time; returns the errors.
++func runSerial(loop func(<-chan shr.Job) func()) []string {
++	q := make(chan shr.Job, 16)
++	wait := loop(q)
++	var errs []string
++	for _, st := range script(roots()) {
++		ack := make(chan error, 1)
++		q <- st.job(ack)
++		errs = append(errs, fmt.Sprint(<-ack))
++	}
++	close(q)
++	wait()
++	return errs
++}
++
++// One tree: the same jobs (orders, cancels, replaces) through the new dispatcher
++// and tree goroutine give the same answers and leave the market exactly as the
++// former loop of 62f1a05.
++func TestSingleTreeSameAsLegacyLoop(t *testing.T) {
++	setupPool(t, 1, 64)
++	wantErrs := runSerial(legacyLoop)
++	want := snapshot()
++	setupPool(t, 1, 64)
++	gotErrs := runSerial(startTrees)
++	if len(shr.TreeOrder) != 1 {
++		t.Fatalf("want 1 tree, got %d", len(shr.TreeOrder))
++	}
++	if got := snapshot(); got != want {
++		t.Fatalf("single tree differs from the former loop\nwant %s\ngot  %s", want, got)
++	}
++	if fmt.Sprint(gotErrs) != fmt.Sprint(wantErrs) {
++		t.Fatalf("answers differ\nwant %v\ngot  %v", wantErrs, gotErrs)
++	}
++}
++
++// Several trees, one sender per tree, readers at the same time: run with -race.
++// Each tree's result must equal the former loop run on the same jobs.
++func TestParallelTreesRace(t *testing.T) {
++	setupPool(t, 4, 32)
++	runSerial(legacyLoop)
++	want := snapshot()
++
++	setupPool(t, 4, 32)
++	q := make(chan shr.Job, 64)
++	wait := startTrees(q)
++	if len(shr.TreeOrder) != 4 {
++		t.Fatalf("want 4 trees, got %d", len(shr.TreeOrder))
++	}
++	per := map[*mtg.OrderBook][]step{}
++	for _, st := range script(roots()) {
++		per[st.tree] = append(per[st.tree], st)
++	}
++	stop := make(chan struct{})
++	var rd sync.WaitGroup
++	rd.Add(1)
++	go func() { // readers as the HTTP handlers and the printer do
++		defer rd.Done()
++		for {
++			select {
++			case <-stop:
++				return
++			default:
++			}
++			shr.PrintUtilization()
++			for _, r := range shr.TreeOrder {
++				unlock := shr.RLockTree(r)
++				_ = r.Depth()
++				unlock()
++			}
++			_, _ = shr.LookupRoot("b1")
++			_, _ = shr.LookupNode(shr.Nordered[0].Name)
++		}
++	}()
++	var wg sync.WaitGroup
++	for _, steps := range per {
++		wg.Add(1)
++		go func(steps []step) {
++			defer wg.Done()
++			for _, st := range steps {
++				ack := make(chan error, 1)
++				q <- st.job(ack)
++				<-ack
++			}
++		}(steps)
++	}
++	wg.Wait()
++	close(q)
++	wait()
++	close(stop)
++	rd.Wait()
++	if got := snapshot(); got != want {
++		t.Fatalf("parallel trees differ from one loop\nwant %s\ngot  %s", want, got)
++	}
++}
++
++// A replace that moves an order to another tree, followed at once by a cancel
++// of the same order: the cancel must run after the replace (as with one
++// loop) and with the lock of the tree the order is in (run with -race).
++// Otherwise the cancel can overtake the replace.
++func TestCrossTreeReplaceThenCancelInOrder(t *testing.T) {
++	setupPool(t, 2, 8)
++	q := make(chan shr.Job, 64)
++	wait := startTrees(q)
++	t0, t1 := shr.TreeOrder[0], shr.TreeOrder[1]
++	stop := make(chan struct{})
++	var rd sync.WaitGroup
++	rd.Add(1)
++	go func() {
++		defer rd.Done()
++		for {
++			select {
++			case <-stop:
++				return
++			default:
++			}
++			u := shr.RLockTree(t1)
++			_ = t1.Depth()
++			_ = shr.ObByName[shr.Nordered[9].Name].Depth()
++			u()
++		}
++	}()
++	send := func(kind shr.JobReq, id string, book *mtg.OrderBook, o *mtg.Order) chan error {
++		ack := make(chan error, 1)
++		q <- shr.Job{CTX: context.Background(), ReqType: kind, OrderID: id, TradingAccID: "B", Book: book, Body: o, Ack: ack}
++		return ack
++	}
++	overtaken := 0
++	for i := 0; i < 2000; i++ {
++		id := fmt.Sprintf("x%d", i)
++		if err := <-send(shr.NEWORDER, id, t0, plim(id, mtg.Buy, 0.5)); err != nil {
++			t.Fatal(err)
++		}
++		shr.TreeMu[t0].Lock() // tree 0 busy with some other job for a moment
++		ra := send(shr.REPLACE, id, t1, plim(id, mtg.Buy, 0.6))
++		ca := send(shr.CANCEL, id, nil, nil)
++		shr.TreeMu[t0].Unlock()
++		rerr, cerr := <-ra, <-ca
++		if errors.Is(rerr, shr.ErrNotResting) || cerr != nil {
++			overtaken++
++		}
++		if t1.GetOrder(id) != nil || t0.GetOrder(id) != nil {
++			t.Fatalf("%s still resting after replace and cancel", id)
++		}
++	}
++	close(q)
++	wait()
++	close(stop)
++	rd.Wait()
++	if overtaken > 0 {
++		t.Fatalf("the cancel overtook the replace sent before it %d times", overtaken)
++	}
++}

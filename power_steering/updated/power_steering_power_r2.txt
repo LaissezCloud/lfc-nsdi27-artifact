@@ -1,0 +1,51 @@
+unit power/exp_eq3_1_run_001_batch-app_2__train-app_1 (cluster harness/cluster_configs/cluster.power_rows.json); times in s since first price snapshot
+  rows: row 7 = cellf_pdu17.csv.gz (H100_0001-0004), row 10 = cella_pdu6.csv.gz (H100_0005-0008)
+  price = 0.5 + 14.7 x max(0, util - 0.634); trace s = 1382700 + 10 x (t - c)
+  trace check: 1476/1512 operator prices above the floor equal the model at c = 5.1 s (+-1 s)
+  row 7 operator price: min 0.500 max 2.455 (664 changes)
+  row 10 operator price: min 1.558 max 1.764 (852 changes)
+  node-ticks per row, by which row the operator priced higher:
+    row 10 >= row 7 + 0.5      182 s: row 7 5120, row 10 500
+    row 7 >= row 10 + 0.5      366 s: row 7 1370, row 10 11390
+    unpriced                     3 s: row 7 0, row 10 0
+    within 0.5                  90 s: row 7 640, row 10 1740
+  batch-app_2 held H100_0001 (row 7) from 21.4 to 124.4 s
+  train-app_1 held H100_0004 (row 7) from 21.6 to 124.4 s
+  train-app_1 held H100_0002 (row 7) from 21.7 to 154.4 s
+  batch-app_1 held H100_0003 (row 7) from 23.4 to 124.4 s
+  train-app_1 held H100_0003 (row 7) from 124.7 to 155.4 s
+  train-app_1 held H100_0005 (row 10) from 154.3 to 285.4 s
+  train-app_1 held H100_0006 (row 10) from 155.7 to 545.3 s
+  batch-app_1 held H100_0008 (row 10) from 187.5 to 247.4 s
+  batch-app_2 held H100_0007 (row 10) from 187.5 to 247.4 s
+  train-app_1 held H100_0008 (row 10) from 285.5 to 545.3 s
+  batch-app_2 held H100_0005 (row 10) from 372.5 to 429.4 s
+  batch-app_1 held H100_0007 (row 10) from 372.5 to 429.4 s
+  batch-app_1 held H100_0003 (row 7) from 380.6 to 397.4 s
+  batch-app_2 held H100_0001 (row 7) from 380.6 to 397.4 s
+  batch-app_2 held H100_0001 (row 7) from 405.6 to 429.4 s
+  batch-app_1 held H100_0004 (row 7) from 405.6 to 429.4 s
+  batch-app_1 held H100_0005 (row 10) from 429.5 to 603.4 s
+  batch-app_2 held H100_0007 (row 10) from 429.5 to 603.4 s
+  batch-app_2 held H100_0004 (row 7) from 488.6 to 513.4 s
+  batch-app_1 held H100_0002 (row 7) from 489.6 to 514.4 s
+  batch-app_1 held H100_0002 (row 7) from 579.6 to 603.4 s
+  batch-app_2 held H100_0003 (row 7) from 579.6 to 603.4 s
+  batch-app_1 held H100_0004 (row 7) from 603.5 to 635.4 s
+  batch-app_2 held H100_0001 (row 7) from 603.5 to 633.4 s
+  row changes (next node in another row, direct or after a pause): 9
+    batch-app_1: H100_0003 (row 7) released 124.4 s at 1.631 -> H100_0008 (row 10) acquired 187.5 s at 1.587 (row 7 then 2.44; gap 63.1 s)
+    batch-app_1: H100_0007 (row 10) released 429.4 s at 1.602 -> H100_0003 (row 7) acquired 380.6 s at 2.455 (row 10 then 1.69; gap 0.0 s)
+    batch-app_1: H100_0004 (row 7) released 429.4 s at 2.366 -> H100_0005 (row 10) acquired 429.5 s at 1.602 (row 7 then 2.366; gap 0.1 s)
+    batch-app_1: H100_0005 (row 10) released 603.4 s at 1.69 -> H100_0002 (row 7) acquired 579.6 s at 1.19 (row 10 then 1.69; gap 0.0 s)
+    batch-app_2: H100_0001 (row 7) released 124.4 s at 1.631 -> H100_0007 (row 10) acquired 187.5 s at 1.587 (row 7 then 2.44; gap 63.1 s)
+    batch-app_2: H100_0005 (row 10) released 429.4 s at 1.602 -> H100_0001 (row 7) acquired 380.6 s at 2.455 (row 10 then 1.69; gap 0.0 s)
+    batch-app_2: H100_0001 (row 7) released 429.4 s at 2.366 -> H100_0007 (row 10) acquired 429.5 s at 1.602 (row 7 then 2.366; gap 0.1 s)
+    batch-app_2: H100_0007 (row 10) released 603.4 s at 1.69 -> H100_0003 (row 7) acquired 579.6 s at 1.19 (row 10 then 1.69; gap 0.0 s)
+    train-app_1: H100_0003 (row 7) released 155.4 s at 2.381 -> H100_0005 (row 10) acquired 154.3 s at 1.646 (row 7 then 2.381; gap 0.0 s)
+  same-row re-acquisitions: {'batch-app_1': 4, 'batch-app_2': 4, 'train-app_1': 3}
+  stats.csv:
+    app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
+    batch-app,2,1,6122,3926,False,0.9815,0.9815,22,87856,7484.887000000323,False,,0,,,
+    batch-app,1,3,6122,3926,False,0.9815,0.9815,22,87866,7491.721000000315,False,,0,,,
+    train-app,1,1,5209,7010.971428572178,False,1.1399953542393786,0.8763714285715223,20,25221,14921.341999999695,True,5208,7,,,

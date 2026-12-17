@@ -1,0 +1,2 @@
+app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
+infer-app,1,0,751,110436,False,0.9966353766116264,0.9966353766116264,46,22787,1529.5000000000016,False,,0,106104,105747,0.9930747922437673

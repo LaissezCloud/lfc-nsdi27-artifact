@@ -1,0 +1,252 @@
+{
+  "cluster_config": "cluster_configs/cluster.micro_v2.json",
+  "cluster_profile": "<site>",
+  "created_at": "2026-09-15T17:51:23+00:00",
+  "evals_root": "<site>/laissezcloud-evals",
+  "experiment_config": "experiment_configs/eq1_2_exp_counts.json",
+  "job_ids": {
+    "exp_ratio_1_5_run_001_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5860616",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_002_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5860617",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_003_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5860618",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_004_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5860619",
+      "quick": false
+    },
+    "exp_ratio_1_5_run_005_batch-app_1__infer-app_1__train-app_2": {
+      "array_id": null,
+      "job_id": "5860620",
+      "quick": false
+    }
+  },
+  "master_seed": 20260314,
+  "no_teardown": false,
+  "non_preempt_price_factor": 1.0,
+  "num_reps": 5,
+  "pre_app_warmup_seconds": 0,
+  "preempt_file": null,
+  "repos": {
+    "laissezcloud": {
+      "branch": "fix/train-promotion-and-startup-race",
+      "dirty": false,
+      "dirty_diff_file": null,
+      "dirty_diff_sha256": null,
+      "head_sha": "55e77df5178b8ecb9a293733b959dbd161b72a0e",
+      "path": "<site>/laissezcloud",
+      "repo": "laissezcloud",
+      "untracked_count": 0,
+      "worktree_digest": "sha256:8c24b12a30c3578b9c5f93c9c431fc6b2e0946282d826f05da408428c9b9f70d"
+    },
+    "laissezcloud-evals": {
+      "branch": "fix/infer-trace-cache-and-health-gate",
+      "dirty": true,
+      "dirty_diff_file": "dirty/laissezcloud-evals.diff",
+      "dirty_diff_sha256": "dbcc081b637bdfd801a057c5b606cd25cbefe631b7de4e666e27e4a15a9b12ef",
+      "head_sha": "0aeb785b1fca0a7d22cfa2bed26f630f7fd1f0ba",
+      "path": "<site>/laissezcloud-evals",
+      "repo": "laissezcloud-evals",
+      "untracked_count": 20,
+      "worktree_digest": "sha256:dd6cee50a5315471cf3729a822c01cc9a3533a7e1d42d43ca84a5727f1b1b372"
+    }
+  },
+  "results_root": "results",
+  "run_id": "lab_eq1_2_spot010_20260915_195123_lfc",
+  "run_plan_config": "experiment_configs/v4b/lab_eq12_leverA.json",
+  "scheduler": "lfc",
+  "schema_version": 2,
+  "source_root": "<site>/snapshots/lab_eq1_2_spot010_20260915_195123_lfc",
+  "source_snapshot": {
+    "branch": "fix/infer-trace-cache-and-health-gate",
+    "dirty": true,
+    "dirty_diff_file": "dirty/laissezcloud-evals.diff",
+    "dirty_diff_sha256": "dbcc081b637bdfd801a057c5b606cd25cbefe631b7de4e666e27e4a15a9b12ef",
+    "head_sha": "0aeb785b1fca0a7d22cfa2bed26f630f7fd1f0ba",
+    "path": "<site>/laissezcloud-evals",
+    "repo": "laissezcloud-evals",
+    "untracked_count": 20,
+    "worktree_digest": "sha256:dd6cee50a5315471cf3729a822c01cc9a3533a7e1d42d43ca84a5727f1b1b372"
+  },
+  "staged_at": "2026-09-15T17:51:48+00:00",
+  "staging_root": "<site>",
+  "submitted_at": "2026-09-15T17:51:51+00:00",
+  "timeout_seconds": 1500,
+  "units": [
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 1,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_001_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 358957225,
+        "infer-app": 167300460,
+        "train-app": 245182868
+      },
+      "unit_id": "exp_ratio_1_5_run_001_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 2,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_002_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 10987972,
+        "infer-app": 2081853190,
+        "train-app": 1365459914
+      },
+      "unit_id": "exp_ratio_1_5_run_002_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 3,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_003_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 1515061083,
+        "infer-app": 2039741062,
+        "train-app": 2038356455
+      },
+      "unit_id": "exp_ratio_1_5_run_003_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 4,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_004_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 1582944461,
+        "infer-app": 1034158335,
+        "train-app": 659955360
+      },
+      "unit_id": "exp_ratio_1_5_run_004_batch-app_1__infer-app_1__train-app_2"
+    },
+    {
+      "kind": "experiment",
+      "mapping": {
+        "batch-app": 1,
+        "infer-app": 1,
+        "train-app": 2
+      },
+      "metadata": {
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "infer-app": 1,
+          "train-app": 2
+        },
+        "master_seed": 20260314,
+        "ratio_group": 2,
+        "ratio_key": "1_5",
+        "ratio_label": "1.5",
+        "ratio_nominal": 1.5,
+        "ratio_value": 1.494,
+        "rep_run": 5,
+        "run_kind": "experiment"
+      },
+      "name": "exp_ratio_1_5_run_005_batch-app_1__infer-app_1__train-app_2",
+      "seed_bases": {
+        "batch-app": 2019092121,
+        "infer-app": 64128076,
+        "train-app": 2003634649
+      },
+      "unit_id": "exp_ratio_1_5_run_005_batch-app_1__infer-app_1__train-app_2"
+    }
+  ]
+}

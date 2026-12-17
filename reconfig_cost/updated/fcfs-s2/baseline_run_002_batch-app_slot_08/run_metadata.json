@@ -1,0 +1,8 @@
+{
+  "app": "batch-app",
+  "app_slot": 8,
+  "kind": "baseline",
+  "master_seed": 1649098044,
+  "rep_run": 2,
+  "run_kind": "baseline"
+}

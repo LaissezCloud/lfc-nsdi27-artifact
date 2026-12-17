@@ -1,0 +1,142 @@
+{
+  "lc_version": "1",
+  "experiment": "power_steering",
+  "experiment_json_sha256": "75f81e8ca46c6626d4cc1c3f72e399c85ef41565fa019f2d550ff21063b65e14",
+  "variant": null,
+  "config": {
+    "id": "nopower/exp_eq3_1_run_001_batch-app_2__train-app_1",
+    "arm": "nopower",
+    "name": "exp_eq3_1_run_001_batch-app_2__train-app_1",
+    "kind": "experiment",
+    "scheduler": "lfc",
+    "cluster": "harness/cluster_configs/cluster.power_rows.json",
+    "experiment_config": "harness/experiment_configs/eq3_1_experiment_config.json",
+    "preempt_file": null,
+    "non_preempt_price_factor": 1.0,
+    "master_seed": 209196964,
+    "timeout_seconds": 1800,
+    "pre_app_warmup_seconds": 3,
+    "mapping": {
+      "batch-app": 2,
+      "train-app": 1
+    },
+    "seed_bases": {
+      "batch-app": 762836164,
+      "train-app": 1841945183
+    },
+    "metadata": {
+      "eq": "eq3_1",
+      "scheduler": "lfc",
+      "rep_run": 1,
+      "power_pdu_a": "cellf_pdu17",
+      "power_pdu_b": "cella_pdu6",
+      "reconfig_runtime_scale": 1.0,
+      "reconfig_pricing_scale": 1.0,
+      "kind": "experiment"
+    },
+    "env": {
+      "MADCIM_POWER_START_OFFSET_SECONDS": "1382700",
+      "MADCIM_POWER_PLAYBACK_RATE": "10",
+      "MADCIM_POWER_PRICE_SCALE": "0",
+      "MADCIM_POWER_UTIL_REF": "0.634",
+      "BATCH_APP_WORK_TOTAL": "4000",
+      "BATCH_APP_DEADLINE": "6120",
+      "BATCH_APP_MAX_NODES": "2",
+      "BATCH_APP_BUDGET": "7585",
+      "TRAIN_APP_WORK_PER_EPOCH": "400",
+      "TRAIN_APP_SLO_WINDOW_TICKS": "638",
+      "TRAIN_APP_MAX_NODES": "2",
+      "TRAIN_APP_BUDGET": "745.9",
+      "TRAIN_APP_MAX_TICKS": "6150",
+      "LFC_EA_TICK": "1s",
+      "LFC_RECONFIG_RUNTIME_SCALE": "1.0",
+      "LFC_RECONFIG_PRICING_SCALE": "1.0"
+    },
+    "rep": 2,
+    "cluster_sha256": "2f14649453c7af0661137071e6ef532fa9f0adbd0321d874bda552cbacd68010"
+  },
+  "source": {
+    "laissezcloud_tree_digest": "7180d95b6a797e863729de48f7ff222f60c170a4ae491c5a9958f12a6584747f",
+    "harness_tree_digest": "2a224525457aea23bdf513c4723a0d1eb2b1b53f20aaf316703296f7b35f9358"
+  },
+  "images": {
+    "scheduler": {
+      "ref": "lcae-lfc:7180d95b6a79",
+      "id": "sha256:8fe5db64a0bdc4923b18877a0e9496cac4dbe4c74c466fb6c49131b0ee62bded"
+    },
+    "cloud-madcim": {
+      "ref": "lcae-cloud-madcim:7180d95b6a79",
+      "id": "sha256:ed01c9ae7127fc3a54c0cdbe91b486a9e1b4d8c16b360c6fccfa334013b60dd5"
+    },
+    "finance-dashboard": {
+      "ref": "lcae-finance-dashboard:7180d95b6a79",
+      "id": "sha256:0850ed94ffdb981d42d190eb289434286e7a38cbc2c439c42e5b685abdfc932e"
+    },
+    "batch-app": {
+      "ref": "lcae-app-7180d95b6a79:batch-app",
+      "id": "sha256:09cacfe0373ba850ec1fc90d25cfcb23535492b438947607a84e03dadf6f9b07"
+    },
+    "train-app": {
+      "ref": "lcae-app-7180d95b6a79:train-app",
+      "id": "sha256:74bc314260cd5f6b7afd19910d618510f809bb0d46dceb734b0c062ca3450be2"
+    }
+  },
+  "infer_trace_sha256": "5fc223d97cd897c7f6e25df098dd4ac1f07cf287f9dd73b5ae868003b9bf3c4b",
+  "isolation": {
+    "namespace": "lcae-979fff23",
+    "run_id": "lcae-979fff23-power_steering"
+  },
+  "host": {
+    "os": "Linux-6.12.121.1.amd64-smp-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "cpus": 12,
+    "cpu_model": "Intel(R) Xeon(R) Gold 6142 CPU @ 2.60GHz",
+    "mem_total": "394804676 kB",
+    "docker_server": "29.10.1",
+    "docker_compose": "5.8.1"
+  },
+  "parallel_slots": 1,
+  "command": [
+    "/usr/bin/python3",
+    "harness/scripts/run_evals.py",
+    "--scheduler",
+    "lfc",
+    "--project-path",
+    "laissezcloud",
+    "--cluster-config",
+    "harness/cluster_configs/cluster.power_rows.json",
+    "--experiment-config",
+    "harness/experiment_configs/eq3_1_experiment_config.json",
+    "--run-plan-config",
+    "_gridout/nopower/.inflight/exp_eq3_1_run_001_batch-app_2__train-app_1.r2.ce1b/unit_plan.json",
+    "--results-dir",
+    "_gridout/nopower/.inflight/exp_eq3_1_run_001_batch-app_2__train-app_1.r2.ce1b/run",
+    "--master-seed",
+    "209196964",
+    "--timeout-seconds",
+    "1800",
+    "--pre-app-warmup-seconds",
+    "3",
+    "--non-preempt-price-factor",
+    "1.0",
+    "--run-id",
+    "lcae-979fff23-power_steering",
+    "--namespace",
+    "lcae-979fff23",
+    "--compose-project",
+    "lcae-979fff23",
+    "--net-name",
+    "lcae-979fff23-net",
+    "--workspace-base",
+    "_gridout/.ws",
+    "--no-host-ports"
+  ],
+  "started_at": "2026-12-16T18:47:32+00:00",
+  "finished_at": "2026-12-16T18:56:31+00:00",
+  "wall_seconds": 539.2,
+  "run_evals_rc": 0,
+  "stats_rows": 3,
+  "stats_rows_expected": 3,
+  "leftover_docker_objects_removed": [],
+  "verified": true
+}

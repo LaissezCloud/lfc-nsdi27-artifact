@@ -1,0 +1,25 @@
+{
+  "_doc": "Single source of truth for inference per-GPU throughput. Only these four numbers feed the emulator (FSM tput map via INFER_APP_TPUT_*) and demand_model.py; everything else derives. Replace with AIConfigurator SILICON values by running the CLI ONCE on any machine (see todo) and editing this file -- no package needed on the eval host.",
+  "model": "Llama-3.1-8B Instruct, FP16",
+  "slo": {"ttft_ms": 300, "itl_ms": 10},
+  "trace": {"name": "AzureLLMInferenceTrace_code_1week", "isl_tokens": 2560, "osl_tokens": 23, "rate_req_s": 21},
+  "tick_seconds": 6,
+  "work_unit_tokens": 10000,
+  "gpus": {
+    "H100": {
+      "prefill_tok_s": 22269,
+      "decode_tok_s": 6067,
+      "config": "vLLM FP16 TP1",
+      "source": "Microsoft/Azure 'Inference performance of Llama 3.1 8B using vLLM across various GPUs' (published measurement)",
+      "confidence": "estimate: measured but not SLA-filtered; prefill ~fair for TTFT<=300ms (2560-token prompt ~0.115s), decode is an unconstrained aggregate so the ITL<=10ms rate is lower"
+    },
+    "A100": {
+      "prefill_tok_s": 7926,
+      "decode_tok_s": 2622,
+      "config": "vLLM FP16 TP1 (A100-80G)",
+      "source": "same study",
+      "confidence": "estimate (same caveats)"
+    }
+  },
+  "todo": "aiconfigurator cli --model LLAMA3.1_8B --system h100_sxm --backend vllm --ttft 300 --tpot 10 --database-mode SILICON ; same with --system a100_sxm ; paste tokens/s/gpu for the prefill and decode workers above and set confidence to 'AIConfigurator SILICON <version>'"
+}

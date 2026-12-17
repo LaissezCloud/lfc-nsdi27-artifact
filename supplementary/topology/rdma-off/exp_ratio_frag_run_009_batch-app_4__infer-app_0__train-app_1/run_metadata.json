@@ -1,0 +1,18 @@
+{
+  "cluster_config": "harness/cluster_configs/cluster.topo6.json",
+  "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+  "kind": "experiment",
+  "mapping": {
+    "batch-app": 4,
+    "infer-app": 0,
+    "train-app": 1
+  },
+  "master_seed": 20261219,
+  "ratio_group": 1,
+  "ratio_key": "frag",
+  "ratio_label": "0.5",
+  "ratio_nominal": 0.5,
+  "ratio_value": 0.5086,
+  "rep_run": 9,
+  "run_kind": "experiment"
+}

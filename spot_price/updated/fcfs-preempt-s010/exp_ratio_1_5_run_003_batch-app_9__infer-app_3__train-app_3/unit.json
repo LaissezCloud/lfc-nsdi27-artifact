@@ -1,0 +1,183 @@
+{
+  "lc_version": "1",
+  "experiment": "spot_price",
+  "experiment_json_sha256": "fc971d00e41848070dd136b1e0ba85e1c8ce1e0b7b01fc21a3e6fa4c3bad4d45",
+  "variant": null,
+  "config": {
+    "id": "fcfs-preempt-s010/exp_ratio_1_5_run_003_batch-app_9__infer-app_3__train-app_3",
+    "arm": "fcfs-preempt-s010",
+    "name": "exp_ratio_1_5_run_003_batch-app_9__infer-app_3__train-app_3",
+    "kind": "experiment",
+    "scheduler": "fcfs-preempt",
+    "cluster": "subscription_ratio/cluster.json",
+    "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
+    "preempt_file": "harness/preempt_lists/preempt.lst",
+    "non_preempt_price_factor": 0.1,
+    "master_seed": 1649098044,
+    "timeout_seconds": 1500,
+    "pre_app_warmup_seconds": 0,
+    "mapping": {
+      "batch-app": 9,
+      "train-app": 3,
+      "infer-app": 3
+    },
+    "seed_bases": {
+      "batch-app": 175769124,
+      "train-app": 543134657,
+      "infer-app": 2057664824
+    },
+    "metadata": {
+      "run_kind": "experiment",
+      "mapping": {
+        "batch-app": 9,
+        "train-app": 3,
+        "infer-app": 3
+      },
+      "rep_run": 3,
+      "master_seed": 1649098044,
+      "ratio_group": 2,
+      "ratio_value": 1.5,
+      "kind": "experiment"
+    },
+    "env": {
+      "LFC_EA_TICK": "1s",
+      "LFC_RECONFIG_RUNTIME_SCALE": "1",
+      "LFC_RECONFIG_PRICING_SCALE": "1",
+      "BATCH_APP_MAX_NODES": "4",
+      "BATCH_APP_SPOT_BID_FRAC": "0.35",
+      "BATCH_APP_SPOT_SELL_MARGIN": "1",
+      "BATCH_APP_WORK_TOTAL": "600",
+      "BATCH_APP_DEADLINE": "1850",
+      "TRAIN_APP_WORK_PER_EPOCH": "20",
+      "TRAIN_APP_MAX_TICKS": "360",
+      "TRAIN_APP_MAX_NODES": "2",
+      "TRAIN_APP_TYPES": "H100",
+      "INFER_APP_MIN_NODES": "1",
+      "INFER_APP_MAX_TICKS": "750",
+      "INFER_APP_TPUT_H100": "13.05",
+      "INFER_APP_TPUT_A100": "4.67",
+      "INFER_APP_TRACE_SEC_PER_TICK": "6",
+      "INFER_APP_RATE_SCALE": "0.35",
+      "BATCH_APP_BUDGET": "3439",
+      "TRAIN_APP_BUDGET": "66.9",
+      "INFER_APP_BUDGET": "4183",
+      "LFC_APP_GROW": "fastest",
+      "BATCH_APP_SCALEOUT_FACTOR": "0.71",
+      "MADCIM_FLOOR_RATE": "0.143",
+      "BATCH_APP_START_TICK__SLOT1": "0",
+      "BATCH_APP_START_TICK__SLOT2": "0",
+      "BATCH_APP_START_TICK__SLOT3": "0",
+      "BATCH_APP_START_TICK__SLOT4": "0",
+      "BATCH_APP_START_TICK__SLOT5": "0",
+      "BATCH_APP_START_TICK__SLOT6": "0",
+      "BATCH_APP_START_TICK__SLOT7": "0",
+      "BATCH_APP_START_TICK__SLOT8": "0",
+      "BATCH_APP_START_TICK__SLOT9": "0",
+      "BATCH_APP_START_TICK__SLOT10": "0",
+      "BATCH_APP_START_TICK__SLOT11": "0",
+      "BATCH_APP_START_TICK__SLOT12": "0",
+      "TRAIN_APP_START_TICK__SLOT1": "104",
+      "TRAIN_APP_START_TICK__SLOT2": "555",
+      "TRAIN_APP_START_TICK__SLOT3": "104",
+      "TRAIN_APP_START_TICK__SLOT4": "564",
+      "INFER_APP_START_TICK__SLOT1": "195",
+      "INFER_APP_START_TICK__SLOT2": "145",
+      "INFER_APP_START_TICK__SLOT3": "199",
+      "INFER_APP_START_TICK__SLOT4": "123"
+    },
+    "rep": 1,
+    "cluster_sha256": "00c46705d4316305b03bff90fe9b3ea2c0f067087e6b25102c9b200dcaebe47e",
+    "preempt_file_sha256": "702c63c2374d9e175143e6e6bc5b65818c68936377dfe3b7838fc711b8b132fd"
+  },
+  "source": {
+    "laissezcloud_tree_digest": "9a75731394e03d4f42491a42610a94572a8014fd45393137f0d1009f56301898",
+    "evaluation_tree_digest": "2114d3ba3ba1f82d6add433c8ae2c3833eb2c324e96dbe8d3aaab079cf6fc843",
+    "harness_tree_digest": "6c78d60b967aaa3de30166eaf748c0acd28537af4588bfe91277172b4dc8dee4"
+  },
+  "images": {
+    "scheduler": {
+      "ref": "lcae-fcfs:609954a26ca6",
+      "id": "sha256:da59f447b8d3683448dcaf8314743d93aa54accefbd3eb881adee89cd1250f09"
+    },
+    "cloud-madcim": {
+      "ref": "lcae-cloud-madcim:609954a26ca6",
+      "id": "sha256:ac47ef54aa8e959be80f373c428cf5ac4b21b9258c66508d744aa54c2f085301"
+    },
+    "finance-dashboard": {
+      "ref": "lcae-finance-dashboard:609954a26ca6",
+      "id": "sha256:0850ed94ffdb981d42d190eb289434286e7a38cbc2c439c42e5b685abdfc932e"
+    },
+    "batch-app": {
+      "ref": "lcae-app-609954a26ca6:batch-app",
+      "id": "sha256:54f490575ca20fc1563abdc0120bc706825574ec775babce9b8b3c4a0da8cfc0"
+    },
+    "train-app": {
+      "ref": "lcae-app-609954a26ca6:train-app",
+      "id": "sha256:352829907e3830977b222b606f9ae8c3a5e7ef2f238e0efd7f06d759571745c5"
+    },
+    "infer-app": {
+      "ref": "lcae-app-609954a26ca6:infer-app",
+      "id": "sha256:8b0b49bc8e59dbf23721a242c366466ddee8f1f0e9f51cb3e55dd70e63ee5415"
+    }
+  },
+  "infer_trace_sha256": "5fc223d97cd897c7f6e25df098dd4ac1f07cf287f9dd73b5ae868003b9bf3c4b",
+  "isolation": {
+    "namespace": "lcae-7e290557",
+    "run_id": "lcae-7e290557-spot_price"
+  },
+  "host": {
+    "os": "Linux-6.12.122.1.amd64-smp-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "cpus": 12,
+    "cpu_model": "Intel(R) Xeon(R) Gold 6142 CPU @ 2.60GHz",
+    "mem_total": "394804672 kB",
+    "docker_server": "29.10.2",
+    "docker_compose": "5.8.1"
+  },
+  "parallel_slots": 1,
+  "command": [
+    "/usr/bin/python3",
+    "harness/scripts/run_evals.py",
+    "--scheduler",
+    "fcfs-preempt",
+    "--project-path",
+    "evaluation",
+    "--cluster-config",
+    "subscription_ratio/cluster.json",
+    "--experiment-config",
+    "harness/experiment_configs/eq1_2_exp_counts.json",
+    "--run-plan-config",
+    "_gridout/fcfs-preempt-s010/.inflight/exp_ratio_1_5_run_003_batch-app_9__infer-app_3__train-app_3.6458/unit_plan.json",
+    "--results-dir",
+    "_gridout/fcfs-preempt-s010/.inflight/exp_ratio_1_5_run_003_batch-app_9__infer-app_3__train-app_3.6458/run",
+    "--master-seed",
+    "1649098044",
+    "--timeout-seconds",
+    "1500",
+    "--pre-app-warmup-seconds",
+    "0",
+    "--non-preempt-price-factor",
+    "0.1",
+    "--run-id",
+    "lcae-7e290557-spot_price",
+    "--namespace",
+    "lcae-7e290557",
+    "--compose-project",
+    "lcae-7e290557",
+    "--net-name",
+    "lcae-7e290557-net",
+    "--workspace-base",
+    "_gridout/.ws",
+    "--no-host-ports",
+    "--preempt-file",
+    "harness/preempt_lists/preempt.lst"
+  ],
+  "started_at": "2026-12-17T21:08:09+00:00",
+  "finished_at": "2026-12-17T21:12:38+00:00",
+  "wall_seconds": 268.9,
+  "run_evals_rc": 0,
+  "stats_rows": 15,
+  "stats_rows_expected": 15,
+  "leftover_docker_objects_removed": [],
+  "verified": true
+}

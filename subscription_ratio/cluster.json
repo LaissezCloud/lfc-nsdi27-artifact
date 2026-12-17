@@ -1,0 +1,80 @@
+[
+  {
+    "name": "H100_0001",
+    "type": "H100",
+    "geo": 0,
+    "row": 0,
+    "rack": 0,
+    "slot": 0,
+    "scale_out": 0,
+    "scale_up": 0,
+    "socket": 0,
+    "numa": 1,
+    "price": 1.43
+  },
+  {
+    "name": "H100_0002",
+    "type": "H100",
+    "geo": 0,
+    "row": 0,
+    "rack": 0,
+    "slot": 0,
+    "scale_out": 0,
+    "scale_up": 0,
+    "socket": 0,
+    "numa": 2,
+    "price": 1.43
+  },
+  {
+    "name": "H100_0003",
+    "type": "H100",
+    "geo": 0,
+    "row": 0,
+    "rack": 0,
+    "slot": 0,
+    "scale_out": 0,
+    "scale_up": 0,
+    "socket": 0,
+    "numa": 3,
+    "price": 1.43
+  },
+  {
+    "name": "H100_0004",
+    "type": "H100",
+    "geo": 0,
+    "row": 0,
+    "rack": 0,
+    "slot": 0,
+    "scale_out": 0,
+    "scale_up": 0,
+    "socket": 0,
+    "numa": 4,
+    "price": 1.43
+  },
+  {
+    "name": "A100_0001",
+    "type": "A100",
+    "geo": 0,
+    "row": 0,
+    "rack": 1,
+    "slot": 0,
+    "scale_out": 1,
+    "scale_up": 0,
+    "socket": 0,
+    "numa": 1,
+    "price": 0.86
+  },
+  {
+    "name": "A100_0002",
+    "type": "A100",
+    "geo": 0,
+    "row": 0,
+    "rack": 1,
+    "slot": 0,
+    "scale_out": 1,
+    "scale_up": 0,
+    "socket": 0,
+    "numa": 2,
+    "price": 0.86
+  }
+]

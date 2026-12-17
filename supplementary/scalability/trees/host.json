@@ -1,0 +1,38 @@
+{
+  "hostname_hash": "e6ff1800d9e6",
+  "cpu_model": "Intel(R) Xeon(R) Gold 6152 CPU @ 2.10GHz",
+  "logical_cpus": 88,
+  "mem_total_gb": 187.5,
+  "kernel": "6.1.175.1.amd64-smp",
+  "docker_server": "20.10.5+dfsg1",
+  "python_host": "3.10.13",
+  "image": {
+    "scale": "lcae-scale-trees:594241f08588-e369863f",
+    "scale_id": "sha256:db7fc5da0da6522c2204c432d21cb861c81cfd7652ab0935f5fd5b237e73e1f2",
+    "market": "lcae-lfc:594241f08588",
+    "market_id": "sha256:48bd8c3dfd9ba8c50d08e31307c78ead9c36f70509a8443fd422661fbbc95a73"
+  },
+  "parallel_trees_patch_sha256": "e369863f012743b02f0785c3b5232487e2104fd30f3865503f8c48c1cb5e36f1",
+  "in_container_versions": [
+    "python3-3.14.11-r0",
+    "wrk-4.2.0-r3",
+    "alpine 3.24.1"
+  ],
+  "started": "2026-12-17T20:32:44+00:00",
+  "args": {
+    "ops": "buy,sell,cancel",
+    "sizes": "8,16,32,64,128,256,512,1024,2048,4096,8192,16384",
+    "trees": "8",
+    "update_workers": 0,
+    "array": true,
+    "procs": 16,
+    "connections": "80,5",
+    "duration": "5s",
+    "reps": 3,
+    "point_timeout_s": 3600
+  },
+  "loadavg_start": "26.02 23.02 19.78 1/1641 340864",
+  "other_lcae_containers_at_start": [],
+  "finished": "2026-12-17T20:45:52+00:00",
+  "loadavg_end": "26.88 23.38 20.19 1/1446 1378952"
+}

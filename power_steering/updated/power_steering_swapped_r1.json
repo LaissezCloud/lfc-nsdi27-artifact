@@ -1,0 +1,479 @@
+{
+ "unit": "swapped/exp_eq3_1_run_001_batch-app_2__train-app_1",
+ "cluster": "harness/cluster_configs/cluster.power_rows_swapped.json",
+ "row_pdu": {
+  "7": "cella_pdu6.csv.gz",
+  "10": "cellf_pdu17.csv.gz"
+ },
+ "settings": {
+  "offset_s": 1382700.0,
+  "rate": 10.0,
+  "scale": 14.7,
+  "ref": 0.634
+ },
+ "trace_fit": {
+  "tick0_offset_s": 5.1,
+  "matched": 1484,
+  "operator_prices_above_floor": 1520
+ },
+ "node_ticks_by_period": {
+  "unpriced": {
+   "seconds": 3,
+   "row 7": 0,
+   "row 10": 0
+  },
+  "row 7 >= row 10 + 0.5": {
+   "seconds": 185,
+   "row 7": 1290,
+   "row 10": 4010
+  },
+  "within 0.5": {
+   "seconds": 90,
+   "row 7": 2090,
+   "row 10": 1220
+  },
+  "row 10 >= row 7 + 0.5": {
+   "seconds": 366,
+   "row 7": 11010,
+   "row 10": 860
+  }
+ },
+ "node_ticks_by_power_period": {
+  "row 7 >= row 10 + 0.5": {
+   "seconds": 164,
+   "row 7": 640,
+   "row 10": 3980
+  },
+  "within 0.5": {
+   "seconds": 120,
+   "row 7": 2900,
+   "row 10": 1300
+  },
+  "row 10 >= row 7 + 0.5": {
+   "seconds": 360,
+   "row 7": 10850,
+   "row 10": 810
+  }
+ },
+ "moves": [
+  {
+   "tenant": "batch-app_1",
+   "from": "H100_0008",
+   "from_row": 10,
+   "to": "H100_0002",
+   "to_row": 7,
+   "released": 123.6,
+   "acquired": 186.7,
+   "gap_s": 63.1,
+   "price_from": 1.631,
+   "price_to": 1.587,
+   "price_from_at_acquire": 2.44
+  },
+  {
+   "tenant": "batch-app_1",
+   "from": "H100_0004",
+   "from_row": 7,
+   "to": "H100_0007",
+   "to_row": 10,
+   "released": 428.6,
+   "acquired": 379.8,
+   "gap_s": 0.0,
+   "price_from": 1.602,
+   "price_to": 2.455,
+   "price_from_at_acquire": 1.69
+  },
+  {
+   "tenant": "batch-app_1",
+   "from": "H100_0007",
+   "from_row": 10,
+   "to": "H100_0002",
+   "to_row": 7,
+   "released": 396.6,
+   "acquired": 404.8,
+   "gap_s": 8.2,
+   "price_from": 2.44,
+   "price_to": 1.602,
+   "price_from_at_acquire": 2.44
+  },
+  {
+   "tenant": "batch-app_2",
+   "from": "H100_0007",
+   "from_row": 10,
+   "to": "H100_0001",
+   "to_row": 7,
+   "released": 123.6,
+   "acquired": 186.7,
+   "gap_s": 63.1,
+   "price_from": 1.631,
+   "price_to": 1.587,
+   "price_from_at_acquire": 2.44
+  },
+  {
+   "tenant": "batch-app_2",
+   "from": "H100_0003",
+   "from_row": 7,
+   "to": "H100_0008",
+   "to_row": 10,
+   "released": 428.6,
+   "acquired": 379.8,
+   "gap_s": 0.0,
+   "price_from": 1.602,
+   "price_to": 2.455,
+   "price_from_at_acquire": 1.69
+  },
+  {
+   "tenant": "batch-app_2",
+   "from": "H100_0008",
+   "from_row": 10,
+   "to": "H100_0001",
+   "to_row": 7,
+   "released": 396.6,
+   "acquired": 404.8,
+   "gap_s": 8.2,
+   "price_from": 2.44,
+   "price_to": 1.602,
+   "price_from_at_acquire": 2.44
+  },
+  {
+   "tenant": "train-app_1",
+   "from": "H100_0007",
+   "from_row": 10,
+   "to": "H100_0004",
+   "to_row": 7,
+   "released": 153.6,
+   "acquired": 153.7,
+   "gap_s": 0.1,
+   "price_from": 2.381,
+   "price_to": 1.646,
+   "price_from_at_acquire": 2.381
+  },
+  {
+   "tenant": "train-app_1",
+   "from": "H100_0001",
+   "from_row": 7,
+   "to": "H100_0006",
+   "to_row": 10,
+   "released": 403.6,
+   "acquired": 437.2,
+   "gap_s": 33.6,
+   "price_from": 1.602,
+   "price_to": 2.366,
+   "price_from_at_acquire": 1.602
+  },
+  {
+   "tenant": "train-app_1",
+   "from": "H100_0002",
+   "from_row": 7,
+   "to": "H100_0006",
+   "to_row": 10,
+   "released": 403.6,
+   "acquired": 437.2,
+   "gap_s": 33.6,
+   "price_from": 1.602,
+   "price_to": 2.366,
+   "price_from_at_acquire": 1.602
+  },
+  {
+   "tenant": "train-app_1",
+   "from": "H100_0006",
+   "from_row": 10,
+   "to": "H100_0003",
+   "to_row": 7,
+   "released": 458.0,
+   "acquired": 457.3,
+   "gap_s": 0.0,
+   "price_from": 2.278,
+   "price_to": 1.631,
+   "price_from_at_acquire": 2.278
+  },
+  {
+   "tenant": "train-app_1",
+   "from": "H100_0004",
+   "from_row": 7,
+   "to": "H100_0006",
+   "to_row": 10,
+   "released": 489.6,
+   "acquired": 489.9,
+   "gap_s": 0.3,
+   "price_from": 1.646,
+   "price_to": 2.161,
+   "price_from_at_acquire": 1.646
+  }
+ ],
+ "same_row_reacquisitions": {
+  "batch-app_1": 3,
+  "batch-app_2": 3,
+  "train-app_1": 7
+ },
+ "holdings": [
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0007",
+   "row": 10,
+   "from": 24.6,
+   "to": 123.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0006",
+   "row": 10,
+   "from": 24.8,
+   "to": 123.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0005",
+   "row": 10,
+   "from": 24.9,
+   "to": 123.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0008",
+   "row": 10,
+   "from": 26.6,
+   "to": 123.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0008",
+   "row": 10,
+   "from": 123.7,
+   "to": 153.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0007",
+   "row": 10,
+   "from": 123.9,
+   "to": 153.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 153.7,
+   "to": 283.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0003",
+   "row": 7,
+   "from": 153.9,
+   "to": 283.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0001",
+   "row": 7,
+   "from": 186.7,
+   "to": 246.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0002",
+   "row": 7,
+   "from": 186.7,
+   "to": 246.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0001",
+   "row": 7,
+   "from": 283.7,
+   "to": 307.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0002",
+   "row": 7,
+   "from": 283.9,
+   "to": 307.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0001",
+   "row": 7,
+   "from": 317.2,
+   "to": 403.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0002",
+   "row": 7,
+   "from": 320.3,
+   "to": 403.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 371.7,
+   "to": 428.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0003",
+   "row": 7,
+   "from": 371.7,
+   "to": 428.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0008",
+   "row": 10,
+   "from": 379.8,
+   "to": 396.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0007",
+   "row": 10,
+   "from": 379.8,
+   "to": 396.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0001",
+   "row": 7,
+   "from": 404.8,
+   "to": 428.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0002",
+   "row": 7,
+   "from": 404.8,
+   "to": 428.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0001",
+   "row": 7,
+   "from": 428.7,
+   "to": 638.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0002",
+   "row": 7,
+   "from": 428.7,
+   "to": 636.6
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 436.8,
+   "to": 456.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0003",
+   "row": 7,
+   "from": 436.8,
+   "to": 456.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0006",
+   "row": 10,
+   "from": 437.2,
+   "to": 458.0
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0003",
+   "row": 7,
+   "from": 457.3,
+   "to": 589.8
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 457.9,
+   "to": 489.6
+  },
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 489.8,
+   "to": 518.6
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0006",
+   "row": 10,
+   "from": 489.9,
+   "to": 589.8
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 518.9,
+   "to": 547.6
+  }
+ ],
+ "stats": [
+  {
+   "app": "batch-app",
+   "app_id": "2",
+   "start_time": "1",
+   "exec_time": "6122",
+   "work_done": "3926",
+   "slo_pass": "False",
+   "slo_rate": "0.9815",
+   "goal_attainment": "0.9815",
+   "resource_exchanges": "22",
+   "reconfig_duration_ms": "87879",
+   "total_spend": "7523.922000000248",
+   "bankrupt": "False",
+   "budget_exhausted_tick": "",
+   "unpaid_node_ticks": "0",
+   "requests_total": "",
+   "requests_on_time": "",
+   "goal_attainment_windows": ""
+  },
+  {
+   "app": "batch-app",
+   "app_id": "1",
+   "start_time": "3",
+   "exec_time": "6122",
+   "work_done": "3925",
+   "slo_pass": "False",
+   "slo_rate": "0.98125",
+   "goal_attainment": "0.98125",
+   "resource_exchanges": "22",
+   "reconfig_duration_ms": "87873",
+   "total_spend": "7555.047000000309",
+   "bankrupt": "False",
+   "budget_exhausted_tick": "",
+   "unpaid_node_ticks": "0",
+   "requests_total": "",
+   "requests_on_time": "",
+   "goal_attainment_windows": ""
+  },
+  {
+   "app": "train-app",
+   "app_id": "1",
+   "start_time": "1",
+   "exec_time": "5622",
+   "work_done": "7666.266666666553",
+   "slo_pass": "False",
+   "slo_rate": "1.2465474254742361",
+   "goal_attainment": "0.958283333333319",
+   "resource_exchanges": "34",
+   "reconfig_duration_ms": "83169",
+   "total_spend": "14920.47700000046",
+   "bankrupt": "True",
+   "budget_exhausted_tick": "5621",
+   "unpaid_node_ticks": "4",
+   "requests_total": "",
+   "requests_on_time": "",
+   "goal_attainment_windows": ""
+  }
+ ]
+}

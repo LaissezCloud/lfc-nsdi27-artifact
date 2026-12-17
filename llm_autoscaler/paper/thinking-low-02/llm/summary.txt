@@ -1,0 +1,33 @@
+LaissezCloud experiment run summary
+Scheduler: lfc
+Project path: $LLM_EVALS_ROOT/src/20260916T170058Z/llm-autoscaler-isolated
+Cluster config: $LLM_EVALS_ROOT/campaigns/thinking-low-02/snapshot/laissezcloud-evals/cluster_configs/cluster.micro.json
+Experiment config: $LLM_EVALS_ROOT/campaigns/thinking-low-02/inputs/llm_experiment_config.json
+Run plan config: $LLM_EVALS_ROOT/campaigns/thinking-low-02/inputs/llm_run_plan.json
+Logs directory: $LLM_EVALS_ROOT/campaigns/thinking-low-02/llm/logs
+Baselines: 0
+Colocated experiments: 1
+Apps:
+  batch-app: [1]
+  llm-infer-app: [1]
+  train-app: [1]
+
+--------------------------------------------------------------------------------
+Dry-run of commands executed / planned:
+cp $LLM_EVALS_ROOT/campaigns/thinking-low-02/snapshot/laissezcloud-evals/cluster_configs/cluster.micro.json $LLM_EVALS_ROOT/campaigns/thinking-low-02/workspace/lc-ws/mixed-thinking-low-02-3f3f92-llm/cluster.json
+make build SCHEDULER=lfc
+make clients-build APP_NAME=batch-app TARGET_APP=cmd/batch-app
+make clients-build APP_NAME=llm-infer-app TARGET_APP=cmd/llm-infer-app
+make clients-build APP_NAME=train-app TARGET_APP=cmd/train-app
+make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
+make clients-down APP_NAME=llm-infer-app TARGET_APP=cmd/llm-infer-app
+make clients-down APP_NAME=train-app TARGET_APP=cmd/train-app
+make down
+make up SCHEDULER=lfc
+LFC_APP_SEED_BASE=358957225 make clients-up NUM_CLIENTS=1 APP_NAME=batch-app TARGET_APP=cmd/batch-app
+LFC_APP_SEED_BASE=245182868 make clients-up NUM_CLIENTS=1 APP_NAME=train-app TARGET_APP=cmd/train-app
+LFC_APP_SEED_BASE=167300460 make clients-up NUM_CLIENTS=1 APP_NAME=llm-infer-app TARGET_APP=cmd/llm-infer-app
+make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
+make clients-down APP_NAME=train-app TARGET_APP=cmd/train-app
+make clients-down APP_NAME=llm-infer-app TARGET_APP=cmd/llm-infer-app
+make down

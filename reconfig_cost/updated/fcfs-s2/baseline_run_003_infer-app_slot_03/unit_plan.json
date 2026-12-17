@@ -1,0 +1,24 @@
+{
+  "baseline_runs": [
+    {
+      "unit_id": "baseline_run_003_infer-app_slot_03",
+      "kind": "baseline",
+      "name": "baseline_run_003_infer-app_slot_03",
+      "mapping": {
+        "infer-app": 1
+      },
+      "seed_bases": {
+        "infer-app": 2057664826
+      },
+      "metadata": {
+        "run_kind": "baseline",
+        "app": "infer-app",
+        "app_slot": 3,
+        "rep_run": 3,
+        "master_seed": 1649098044,
+        "kind": "baseline"
+      }
+    }
+  ],
+  "experiment_runs": []
+}

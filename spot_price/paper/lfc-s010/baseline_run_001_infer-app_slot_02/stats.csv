@@ -1,0 +1,2 @@
+app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend
+infer-app,1,2,751,107431,True,1,1,8,15055,2811.426000000003

@@ -1,0 +1,158 @@
+{
+  "lc_version": "1",
+  "experiment": "topology",
+  "experiment_json_sha256": "dacab000daf149d8416c49f062f2d88cf9b3ccf0ce144c005c6c4c848cdac468",
+  "variant": null,
+  "config": {
+    "id": "rdma-on/exp_ratio_frag_run_009_batch-app_4__infer-app_0__train-app_1",
+    "arm": "rdma-on",
+    "name": "exp_ratio_frag_run_009_batch-app_4__infer-app_0__train-app_1",
+    "kind": "experiment",
+    "scheduler": "lfc",
+    "cluster": "harness/cluster_configs/cluster.topo6.json",
+    "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
+    "preempt_file": null,
+    "non_preempt_price_factor": 1.0,
+    "master_seed": 20261219,
+    "timeout_seconds": 2400,
+    "pre_app_warmup_seconds": 0,
+    "mapping": {
+      "batch-app": 4,
+      "infer-app": 0,
+      "train-app": 1
+    },
+    "seed_bases": {
+      "batch-app": 1117278017,
+      "infer-app": 1297628867,
+      "train-app": 497997311
+    },
+    "metadata": {
+      "run_kind": "experiment",
+      "mapping": {
+        "batch-app": 4,
+        "infer-app": 0,
+        "train-app": 1
+      },
+      "ratio_key": "frag",
+      "ratio_label": "0.5",
+      "ratio_group": 1,
+      "ratio_nominal": 0.5,
+      "ratio_value": 0.5086,
+      "rep_run": 9,
+      "master_seed": 20261219,
+      "cluster_config": "harness/cluster_configs/cluster.topo6.json",
+      "demand_model": "demand_model.py v2 (per-app tput, slack 1.5, Lever A: counts @ native rate)",
+      "kind": "experiment"
+    },
+    "env": {
+      "BATCH_APP_MAX_NODES": "1",
+      "TRAIN_APP_MAX_NODES": "2",
+      "TRAIN_APP_WORK_PER_EPOCH": "15",
+      "BATCH_APP_WORK_TOTAL": "500",
+      "BATCH_APP_SPOT_BID_FRAC": "0.35",
+      "BATCH_APP_SPOT_SELL_MARGIN": "1",
+      "BATCH_APP_BUDGET": "892",
+      "BATCH_APP_DEADLINE": "820",
+      "TRAIN_APP_BUDGET": "34.6",
+      "TRAIN_APP_SLO_WINDOW_TICKS": "35",
+      "TRAIN_APP_MAX_TICKS": "230",
+      "TRAIN_APP_RUN_TO_COMPLETION": "true",
+      "TRAIN_APP_OUTBID_NEIGHBOR": "true",
+      "INFER_APP_TRACE_SEC_PER_TICK": "6",
+      "LFC_EA_TICK": "1s",
+      "LFC_TRAIN_TOPOLOGY_AWARE": "true",
+      "TRAIN_APP_SCALEOUT_FACTOR": "0.71",
+      "TRAIN_APP_START_TICK": "90"
+    },
+    "rep": 1,
+    "cluster_sha256": "938fadcd5f6c38a05a83d6d35d71e7b63df1d1352f3e6abfbe803fde3e22b82b"
+  },
+  "source": {
+    "laissezcloud_tree_digest": "f785c2ae769cf2e9789c744fd76744619111776d0e7faabeb4d60be753788d3d",
+    "harness_tree_digest": "ca4b10c8a6e853df78ea5ba780847691cbfbc1f8d30f95baa33282fbed31974d"
+  },
+  "images": {
+    "scheduler": {
+      "ref": "lcae-lfc:f785c2ae769c",
+      "id": "sha256:457925af05f0d4982075014ebe697cd9f13dba71fe13225bd18ceb590f0f9001"
+    },
+    "cloud-madcim": {
+      "ref": "lcae-cloud-madcim:f785c2ae769c",
+      "id": "sha256:05dcbd431ff25f001f65b32c0368717c421b936053ccf597c6114ba4f8106323"
+    },
+    "finance-dashboard": {
+      "ref": "lcae-finance-dashboard:f785c2ae769c",
+      "id": "sha256:e77654c818a817cc6f8fc3e6a22ae292fe4a7c52cd1dc8666e9feec85aa37f50"
+    },
+    "batch-app": {
+      "ref": "lcae-app-f785c2ae769c:batch-app",
+      "id": "sha256:0381ca1a5b4ec29894a215e0072d00a949261fb1d49b55b13db544ffd3d354f6"
+    },
+    "infer-app": {
+      "ref": "lcae-app-f785c2ae769c:infer-app",
+      "id": "sha256:180710c81289cb51ffa972926cb9c94a47332960f32b1731c6c8022fa44e0eac"
+    },
+    "train-app": {
+      "ref": "lcae-app-f785c2ae769c:train-app",
+      "id": "sha256:41e1eb437ac72ead6daa25d9598b68b91965f36b41b155c7d3049a9bfb27b1d0"
+    }
+  },
+  "infer_trace_sha256": "5fc223d97cd897c7f6e25df098dd4ac1f07cf287f9dd73b5ae868003b9bf3c4b",
+  "isolation": {
+    "namespace": "lcae-d690c52e",
+    "run_id": "lcae-d690c52e-topology"
+  },
+  "host": {
+    "os": "Linux-6.1.194.1.amd64-smp-x86_64-with-glibc2.31",
+    "python": "3.9.2",
+    "cpus": 48,
+    "cpu_model": "Intel(R) Xeon(R) Gold 6336Y CPU @ 2.40GHz",
+    "mem_total": "263559324 kB",
+    "docker_server": "29.8.0",
+    "docker_compose": "5.5.1"
+  },
+  "parallel_slots": 2,
+  "command": [
+    "/usr/bin/python3",
+    "harness/scripts/run_evals.py",
+    "--scheduler",
+    "lfc",
+    "--project-path",
+    "laissezcloud",
+    "--cluster-config",
+    "harness/cluster_configs/cluster.topo6.json",
+    "--experiment-config",
+    "harness/experiment_configs/eq1_2_exp_counts.json",
+    "--run-plan-config",
+    "<path>",
+    "--results-dir",
+    "<path>",
+    "--master-seed",
+    "20261219",
+    "--timeout-seconds",
+    "2400",
+    "--pre-app-warmup-seconds",
+    "0",
+    "--non-preempt-price-factor",
+    "1.0",
+    "--run-id",
+    "lcae-d690c52e-topology",
+    "--namespace",
+    "lcae-d690c52e",
+    "--compose-project",
+    "lcae-d690c52e",
+    "--net-name",
+    "lcae-d690c52e-net",
+    "--workspace-base",
+    "<path>",
+    "--no-host-ports"
+  ],
+  "started_at": "2026-12-17T10:48:51+00:00",
+  "finished_at": "2026-12-17T10:50:38+00:00",
+  "wall_seconds": 107.0,
+  "run_evals_rc": 0,
+  "stats_rows": 5,
+  "stats_rows_expected": 5,
+  "leftover_docker_objects_removed": [],
+  "verified": true
+}

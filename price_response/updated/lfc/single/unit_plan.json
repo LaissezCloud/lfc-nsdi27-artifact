@@ -1,0 +1,26 @@
+{
+  "baseline_runs": [],
+  "experiment_runs": [
+    {
+      "unit_id": "single",
+      "kind": "experiment",
+      "name": "single",
+      "mapping": {
+        "batch-app": 1
+      },
+      "seed_bases": {
+        "batch-app": 1008679914
+      },
+      "metadata": {
+        "figure": "eq2_1",
+        "machines": [
+          "H100_0001",
+          "H100_0002",
+          "A100_0001",
+          "A100_0002"
+        ],
+        "kind": "experiment"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+LaissezCloud experiment run summary
+Scheduler: lfc
+Project path: <path>
+Cluster config: <path>
+Experiment config: <path>
+Run plan config: <path>
+Logs directory: <path>
+Baselines: 0
+Colocated experiments: 1
+Apps:
+  batch-app: [4]
+
+--------------------------------------------------------------------------------
+Dry-run of commands executed / planned:
+cp <path> <path>
+make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
+make down
+make up SCHEDULER=lfc
+LC_SLOT_OFFSET=0 LFC_APP_SEED_BASE=1008679914 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-f5c5cbcb2516f181 make clients-up NUM_CLIENTS=4 APP_NAME=batch-app TARGET_APP=cmd/batch-app
+make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
+make down

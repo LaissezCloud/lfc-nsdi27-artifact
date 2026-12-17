@@ -1,0 +1,13 @@
+{
+  "autoscaler": "llm-otel",
+  "mapping": {
+    "batch-app": 1,
+    "llm-infer-app": 1,
+    "train-app": 1
+  },
+  "ratio_group": 1,
+  "ratio_label": "1.0",
+  "rep_run": 1,
+  "run_kind": "experiment",
+  "variant": "llm"
+}

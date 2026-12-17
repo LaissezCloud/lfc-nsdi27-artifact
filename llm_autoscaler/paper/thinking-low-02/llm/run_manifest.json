@@ -1,0 +1,27 @@
+{
+  "run_directory": "$LLM_EVALS_ROOT/campaigns/thinking-low-02/llm",
+  "scheduler": "lfc",
+  "project_path": "$LLM_EVALS_ROOT/src/20260916T170058Z/llm-autoscaler-isolated",
+  "cluster_config": "$LLM_EVALS_ROOT/campaigns/thinking-low-02/snapshot/laissezcloud-evals/cluster_configs/cluster.micro.json",
+  "experiment_config": "$LLM_EVALS_ROOT/campaigns/thinking-low-02/inputs/llm_experiment_config.json",
+  "run_plan_config": "$LLM_EVALS_ROOT/campaigns/thinking-low-02/inputs/llm_run_plan.json",
+  "preempt_file": "$LLM_EVALS_ROOT/campaigns/thinking-low-02/snapshot/laissezcloud-evals/preempt_lists/preempt.lst",
+  "non_preempt_price_factor": 1.0,
+  "master_seed": 20260316,
+  "num_reps": 1,
+  "timeout_seconds": 1800,
+  "no_teardown": false,
+  "dry_run": false,
+  "lc_run_id": "mixed-thinking-low-02-3f3f92-llm",
+  "lc_namespace": "de8a47d8",
+  "lc_port_base": 60000,
+  "lc_workspace": "$LLM_EVALS_ROOT/campaigns/thinking-low-02/workspace/lc-ws/mixed-thinking-low-02-3f3f92-llm",
+  "lc_compose_project": "lc-de8a47d8",
+  "lc_net": "lcnet-de8a47d8",
+  "image_identity": {
+    "mode": "legacy",
+    "digest24": null,
+    "scheduler_image": null,
+    "app_images": {}
+  }
+}

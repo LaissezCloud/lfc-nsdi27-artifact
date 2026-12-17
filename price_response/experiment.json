@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "name": "price_response",
+  "description": "Fig. 7: price response of batch tenants on LaissezCloud (lfc) on a 2xH100 + 2xA100 cluster. cluster.micro.json, no knobs: Go defaults. single = one batch tenant (the case the paper figure describes); batch4 = four batch tenants. arrival (arm lfc-arrival) = one single-node batch tenant (BATCH_APP_MAX_NODES=1), joined at its tick 150 by one training tenant that needs both H100s (TRAIN_APP_START_TICK=150; 20 epochs of 18 work, run horizon 230 ticks, epoch budget 76.7 scaled with the epoch work so its value per unit of work is the default; two H100s finish it, an H100 and an A100 cannot) and leaves when its horizon ends. Prices come only from the tenants' bids and the operator floor; the batch tenant knows nothing of the scenario.",
+  "cluster": "harness/cluster_configs/cluster.micro.json",
+  "experiment_config": "harness/experiment_configs/eq2_1_source_experiment_config.json",
+  "master_seed": 209196964,
+  "timeout_seconds": 1500,
+  "pre_app_warmup_seconds": 0,
+  "plan": {
+    "units": [
+      {
+        "name": "single",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1
+        },
+        "seed_bases": {
+          "batch-app": 1008679914
+        },
+        "metadata": {
+          "figure": "eq2_1",
+          "machines": [
+            "H100_0001",
+            "H100_0002",
+            "A100_0001",
+            "A100_0002"
+          ]
+        }
+      },
+      {
+        "name": "batch4",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 4
+        },
+        "seed_bases": {
+          "batch-app": 1008679914
+        },
+        "metadata": {
+          "figure": "eq2_1",
+          "machines": [
+            "H100_0001",
+            "H100_0002",
+            "A100_0001",
+            "A100_0002"
+          ]
+        }
+      },
+      {
+        "name": "arrival",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 1,
+          "train-app": 1
+        },
+        "seed_bases": {
+          "batch-app": 1008679914,
+          "train-app": 1668716656
+        },
+        "metadata": {
+          "figure": "eq2_1",
+          "machines": [
+            "H100_0001",
+            "H100_0002",
+            "A100_0001",
+            "A100_0002"
+          ]
+        }
+      }
+    ]
+  },
+  "env": {},
+  "arms": [
+    {
+      "name": "lfc",
+      "scheduler": "lfc",
+      "units": [
+        "single",
+        "batch4"
+      ]
+    },
+    {
+      "name": "lfc-arrival",
+      "scheduler": "lfc",
+      "units": [
+        "arrival"
+      ],
+      "env": {
+        "BATCH_APP_MAX_NODES": "1",
+        "TRAIN_APP_START_TICK": "150",
+        "TRAIN_APP_WORK_PER_EPOCH": "18",
+        "TRAIN_APP_BUDGET": "34.515",
+        "TRAIN_APP_MAX_TICKS": "230"
+      }
+    }
+  ]
+}

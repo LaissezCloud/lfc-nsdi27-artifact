@@ -1,0 +1,55 @@
+CPU Intel(R) Xeon(R) Gold 6152 CPU @ 2.10GHz x88 logical, 187.5 GB, kernel 6.1.175.1.amd64-smp, docker 20.10.5+dfsg1
+in container: python3-3.14.11-r0; wrk-4.2.0-r3; alpine 3.24.1
+load average at start: 0.66 2.40 5.08 1/1610 1504991; at end: 1.38 1.73 1.97 1/1396 2867367
+wrk: 80,5 connections, 5s per point
+failed points: 0
+points left out because more than 50% of requests got a non-2xx answer: 0
+throughput with 80 connections, latency with 5 connections
+buy:
+       1 nodes:    75135.7 req/s (min 75135.7, max 75135.7)  mean latency    0.240 ms  (1 rep)
+       2 nodes:    77584.2 req/s (min 77584.2, max 77584.2)  mean latency    0.235 ms  (1 rep)
+       4 nodes:    57847.1 req/s (min 57847.1, max 57847.1)  mean latency    0.250 ms  (1 rep)
+       8 nodes:    45941.9 req/s (min 45941.9, max 45941.9)  mean latency    0.373 ms  (1 rep)
+      16 nodes:    26098.1 req/s (min 26098.1, max 26098.1)  mean latency    0.489 ms  (1 rep)
+      32 nodes:    18542.9 req/s (min 18542.9, max 18542.9)  mean latency    0.612 ms  (1 rep)
+      64 nodes:     9445.6 req/s (min 9445.6, max 9445.6)  mean latency    1.120 ms  (1 rep)
+     128 nodes:     5794.4 req/s (min 5794.4, max 5794.4)  mean latency    1.730 ms  (1 rep)
+     256 nodes:     3592.8 req/s (min 3592.8, max 3592.8)  mean latency    2.120 ms  (1 rep)
+     512 nodes:     1860.6 req/s (min 1860.6, max 1860.6)  mean latency    5.930 ms  (1 rep)
+    1024 nodes:      836.8 req/s (min 836.8, max 836.8)  mean latency    9.840 ms  (1 rep)
+    2048 nodes:      525.1 req/s (min 525.1, max 525.1)  mean latency   21.170 ms  (1 rep)
+    4096 nodes:      270.6 req/s (min 270.6, max 270.6)  mean latency   48.820 ms  (1 rep)
+    8192 nodes:      137.1 req/s (min 137.1, max 137.1)  mean latency   69.180 ms  (1 rep)
+   16384 nodes:       55.2 req/s (min 55.2, max 55.2)  mean latency  107.590 ms  (1 rep)
+sell:
+       1 nodes:    71773.6 req/s (min 71773.6, max 71773.6)  mean latency    0.243 ms  (1 rep)
+       2 nodes:    64155.8 req/s (min 64155.8, max 64155.8)  mean latency    0.218 ms  (1 rep)
+       4 nodes:    61486.3 req/s (min 61486.3, max 61486.3)  mean latency    0.230 ms  (1 rep)
+       8 nodes:    69402.0 req/s (min 69402.0, max 69402.0)  mean latency    0.241 ms  (1 rep)
+      16 nodes:    54870.6 req/s (min 54870.6, max 54870.6)  mean latency    0.253 ms  (1 rep)
+      32 nodes:    56561.9 req/s (min 56561.9, max 56561.9)  mean latency    0.274 ms  (1 rep)
+      64 nodes:    46328.7 req/s (min 46328.7, max 46328.7)  mean latency    0.302 ms  (1 rep)
+     128 nodes:    29359.7 req/s (min 29359.7, max 29359.7)  mean latency    0.364 ms  (1 rep)
+     256 nodes:    17707.4 req/s (min 17707.4, max 17707.4)  mean latency    0.453 ms  (1 rep)
+     512 nodes:     9715.8 req/s (min 9715.8, max 9715.8)  mean latency    0.618 ms  (1 rep)
+    1024 nodes:     6067.2 req/s (min 6067.2, max 6067.2)  mean latency    0.839 ms  (1 rep)
+    2048 nodes:     3453.1 req/s (min 3453.1, max 3453.1)  mean latency    1.500 ms  (1 rep)
+    4096 nodes:     1860.0 req/s (min 1860.0, max 1860.0)  mean latency    2.710 ms  (1 rep)
+    8192 nodes:      928.0 req/s (min 928.0, max 928.0)  mean latency    5.210 ms  (1 rep)
+   16384 nodes:      440.7 req/s (min 440.7, max 440.7)  mean latency   11.320 ms  (1 rep)
+cancel:
+       1 nodes:    63408.2 req/s (min 63408.2, max 63408.2)  mean latency    0.152 ms  (1 rep)
+       2 nodes:    62467.8 req/s (min 62467.8, max 62467.8)  mean latency    0.168 ms  (1 rep)
+       4 nodes:    73254.8 req/s (min 73254.8, max 73254.8)  mean latency    0.163 ms  (1 rep)
+       8 nodes:    43201.5 req/s (min 43201.5, max 43201.5)  mean latency    0.265 ms  (1 rep)
+      16 nodes:    32644.7 req/s (min 32644.7, max 32644.7)  mean latency    0.361 ms  (1 rep)
+      32 nodes:    17149.8 req/s (min 17149.8, max 17149.8)  mean latency    0.451 ms  (1 rep)
+      64 nodes:     9902.9 req/s (min 9902.9, max 9902.9)  mean latency    0.704 ms  (1 rep)
+     128 nodes:     5968.0 req/s (min 5968.0, max 5968.0)  mean latency    1.100 ms  (1 rep)
+     256 nodes:     2860.2 req/s (min 2860.2, max 2860.2)  mean latency    1.710 ms  (1 rep)
+     512 nodes:     1577.6 req/s (min 1577.6, max 1577.6)  mean latency    3.240 ms  (1 rep)
+    1024 nodes:      785.0 req/s (min 785.0, max 785.0)  mean latency    6.420 ms  (1 rep)
+    2048 nodes:      356.8 req/s (min 356.8, max 356.8)  mean latency   13.550 ms  (1 rep)
+    4096 nodes:      137.0 req/s (min 137.0, max 137.0)  mean latency   35.510 ms  (1 rep)
+    8192 nodes:       38.8 req/s (min 38.8, max 38.8)  mean latency   69.200 ms  (1 rep)
+   16384 nodes:       24.4 req/s (min 24.4, max 24.4)  mean latency  206.750 ms  (1 rep)

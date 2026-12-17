@@ -1,0 +1,9 @@
+.idea
+.vscode
+node_modules
+package-lock.json
+appstate
+tmp
+.DS_Store
+*.swp
+__pycache__

@@ -1,0 +1,28 @@
+{
+  "baseline_runs": [],
+  "experiment_runs": [
+    {
+      "unit_id": "arrival",
+      "kind": "experiment",
+      "name": "arrival",
+      "mapping": {
+        "batch-app": 1,
+        "train-app": 1
+      },
+      "seed_bases": {
+        "batch-app": 1008679914,
+        "train-app": 1668716656
+      },
+      "metadata": {
+        "figure": "eq2_1",
+        "machines": [
+          "H100_0001",
+          "H100_0002",
+          "A100_0001",
+          "A100_0002"
+        ],
+        "kind": "experiment"
+      }
+    }
+  ]
+}

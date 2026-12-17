@@ -1,0 +1,49 @@
+# Collector config for the mixed/shadow experiment: identical to ../collector.yaml
+# plus a file exporter that writes every span (not only holding spans) to
+# /var/output/traces.jsonl, so both runs can be compared span by span.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  batch: {}
+  filter/get_spans:
+    traces:
+      span:
+        - 'not IsMatch(name, "get_H.*")'
+
+exporters:
+  debug: { verbosity: basic }
+  file/all_spans:
+    path: /var/output/traces.jsonl
+    format: json
+  file/get_spans:
+    path: /var/output/holding_spans.json
+    format: json
+  otlp/jaeger:
+    endpoint: "jaeg_ui:4317"
+    tls:
+      insecure: true
+  prometheus:
+    endpoint: "0.0.0.0:9464"
+
+service:
+  pipelines:
+    traces/to_file:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/all_spans]
+    traces/to_jaeger:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp/jaeger]
+    traces/to_holding:
+      receivers: [otlp]
+      processors: [filter/get_spans]
+      exporters: [file/get_spans]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [prometheus]

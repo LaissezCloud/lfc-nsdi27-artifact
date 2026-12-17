@@ -1,0 +1,6 @@
+app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
+batch-app,4,1,582,500,True,1,1,2,7984,290,False,,0,,,
+batch-app,3,3,662,500,True,1,1,4,15970,333.823,False,,0,,,
+batch-app,2,4,582,500,True,1,1,2,7978,290,False,,0,,,
+batch-app,1,0,582,500,True,1,1,2,7954,290,False,,0,,,
+train-app,1,2,232,299.99999999999983,True,1.2931034482758614,0.9999999999999994,4,4985,224,False,,0,,,

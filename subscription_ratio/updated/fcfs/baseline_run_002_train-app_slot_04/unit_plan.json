@@ -1,0 +1,24 @@
+{
+  "baseline_runs": [
+    {
+      "unit_id": "baseline_run_002_train-app_slot_04",
+      "kind": "baseline",
+      "name": "baseline_run_002_train-app_slot_04",
+      "mapping": {
+        "train-app": 1
+      },
+      "seed_bases": {
+        "train-app": 1407597248
+      },
+      "metadata": {
+        "run_kind": "baseline",
+        "app": "train-app",
+        "app_slot": 4,
+        "rep_run": 2,
+        "master_seed": 1649098044,
+        "kind": "baseline"
+      }
+    }
+  ],
+  "experiment_runs": []
+}

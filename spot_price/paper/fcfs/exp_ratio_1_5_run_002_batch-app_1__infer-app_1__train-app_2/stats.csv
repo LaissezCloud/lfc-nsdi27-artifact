@@ -1,0 +1,5 @@
+app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend
+batch-app,1,0,482,400,True,1,1,2,8093,686.3999999999883
+infer-app,1,1,751,107578,False,0.15512465373961215,0.15512465373961215,10,18396,2442.4399999999923
+train-app,2,2,751,0,False,0,0,0,0,0
+train-app,1,1,751,0,False,0,0,0,0,0

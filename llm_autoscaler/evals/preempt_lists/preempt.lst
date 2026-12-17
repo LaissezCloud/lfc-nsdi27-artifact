@@ -1,0 +1,9 @@
+# exact app IDs
+urgent-app
+analytics_qos
+
+# wildcard patterns
+infer-app_*
+batch-app_2?
+exp_???
+team[12]-worker

@@ -1,0 +1,24 @@
+== power (3 repeats)
+   r1: dearer-row share   8%  row changes  9  batch-app_1: spend 7501 goal 0.982  batch-app_2: spend 7492 goal 0.982  train-app_1: spend 14918 goal 0.890
+   r2: dearer-row share   8%  row changes  9  batch-app_1: spend 7492 goal 0.982  batch-app_2: spend 7485 goal 0.982  train-app_1: spend 14921 goal 0.876
+   r3: dearer-row share   7%  row changes  9  batch-app_1: spend 7501 goal 0.982  batch-app_2: spend 7492 goal 0.982  train-app_1: spend 14918 goal 0.790
+   plotted: r1 (median dearer-row share)
+== nopower (3 repeats)
+   r1: dearer-row share  53%  row changes  1  batch-app_1: spend 2040 goal 1.000  batch-app_2: spend 2040 goal 1.000  train-app_1: spend 6096 goal 1.000
+   r2: dearer-row share  64%  row changes  1  batch-app_1: spend 2040 goal 1.000  batch-app_2: spend 2040 goal 1.000  train-app_1: spend 4476 goal 1.000
+   r3: dearer-row share  50%  row changes  2  batch-app_1: spend 2040 goal 1.000  batch-app_2: spend 2040 goal 1.000  train-app_1: spend 6096 goal 1.000
+   plotted: r1 (median dearer-row share)
+== swapped (3 repeats)
+   r1: dearer-row share   9%  row changes 11  batch-app_1: spend 7555 goal 0.981  batch-app_2: spend 7524 goal 0.982  train-app_1: spend 14920 goal 0.958
+   r2: dearer-row share   8%  row changes  9  batch-app_1: spend 7515 goal 0.982  batch-app_2: spend 7506 goal 0.982  train-app_1: spend 14920 goal 0.789
+   r3: dearer-row share   8%  row changes 17  batch-app_1: spend 7503 goal 0.982  batch-app_2: spend 7494 goal 0.982  train-app_1: spend 14921 goal 0.892
+   plotted: r3 (median dearer-row share)
+== fcfs (3 repeats)
+   r1: dearer-row share  72%  row changes  0  batch-app_1: spend 5834 goal 1.000  batch-app_2: spend 5834 goal 1.000  train-app_1: spend 14919 goal 0.871
+   r2: dearer-row share  72%  row changes  0  batch-app_1: spend 5834 goal 1.000  batch-app_2: spend 5834 goal 1.000  train-app_1: spend 14919 goal 0.871
+   r3: dearer-row share  72%  row changes  0  batch-app_1: spend 5834 goal 1.000  batch-app_2: spend 5834 goal 1.000  train-app_1: spend 14919 goal 0.871
+   plotted: r2 (median dearer-row share)
+plot power power_steering_power_r1.json
+plot nopower power_steering_nopower_r1.json
+plot swapped power_steering_swapped_r3.json
+plot fcfs power_steering_fcfs_r2.json

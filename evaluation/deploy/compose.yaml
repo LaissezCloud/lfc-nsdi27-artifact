@@ -1,0 +1,116 @@
+name: ${LC_COMPOSE_PROJECT:-laissezcloud}
+
+networks:
+  lcnet:
+    external: true
+    name: ${LC_NET_NAME:-lcnet}
+
+services:
+  finance_dashboard:
+    container_name: ${LC_DASHBOARD_NAME:-finance_dashboard}
+    image: ${LC_DASHBOARD_IMAGE:-laissezcloud-finance-dashboard:latest}
+    build:
+      context: ../apps/finance-dashboard
+    ports:
+      - "${LC_DASHBOARD_HOST_PORT:-8088}:8088"
+    environment:
+      - LC_RUN_ID=${LC_RUN_ID:-unassigned}
+      - OTEL_RESOURCE_ATTRIBUTES=run.id=${LC_RUN_ID:-unassigned}
+      - LC_LEDGER_PATH=/var/output/run-ledger.sqlite3
+      - LC_RUN_ROOTS=/var/output:/run-archives
+      - PORT=8088
+    volumes:
+      - ${LC_OUTPUT_DIR:-../output}:/var/output
+      - ${LC_RUN_ARCHIVE_DIR:-../output}:/run-archives:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [lcnet]
+
+  otlp_col:
+    container_name: ${LC_OTLP_COL_NAME:-otlp_col}
+    image: otel/opentelemetry-collector-contrib:0.138.0@sha256:4a951ff0a9772f4fa8e9c7a326434370301b98b2b813933468dcb54aa6a6b5e5
+    ports:
+     - "${LC_OTLP_HOST_PORT:-9464}:9464"
+    command: ["--config", "/etc/otelcol/config.yaml"]
+    volumes:
+      - ../collector.yaml:/etc/otelcol/config.yaml:ro
+      - ${LC_OUTPUT_DIR:-../output}:/var/output/
+    networks: [lcnet]
+
+  jaeg_ui:
+    container_name: ${LC_JAEG_UI_NAME:-jaeg_ui}
+    image: jaegertracing/all-in-one:1.76.0@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
+    ports:
+     - "${LC_OTEL_GRPC_HOST_PORT:-4317}:4317"        # gRPC ingest from collector
+     - "${LC_JAEG_UI_HOST_PORT:-16686}:16686"        # UI
+    depends_on: [otlp_col]
+    networks: [lcnet]
+
+  prometheus:
+    container_name: ${LC_PROMETHEUS_NAME:-prom_ui}
+    image: prom/prometheus:v3.14.0@sha256:5ce7540c3c00ef4ab0c9d2c995c6a5b9c421f44b4a115d97a2c7af3b1c21cbb0
+    volumes:
+      - ../prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "${LC_PROM_HOST_PORT:-9090}:9090"
+    depends_on: [otlp_col]
+    networks: [lcnet]
+
+  exchange_app:
+    container_name: ${LC_EXCHANGE_APP_NAME:-exchange_app}
+    image: ${LC_EXCHANGE_IMAGE:-exchange_app:${SCHEDULER:-fcfs}}
+    build:
+      context: ../${SCHEDULER_DIR:-apps/${SCHEDULER}-scheduler}
+      dockerfile: Dockerfile
+    env_file:
+      - ../${SCHEDULER_DIR:-apps/${SCHEDULER}-scheduler}/pkg/docker.env
+    ports:
+      - "${LC_EXCHANGE_HOST_PORT:-${APP_PORT:-4000}}:4000"
+    volumes:
+      - ${LC_CLUSTER_JSON:-../cluster.json}:/cluster.json
+      - ${PREEMPT_FILE:-/dev/null}:/preempt.lst
+    environment:
+      - OTEL_SERVICE_NAME=exchange_app
+      - LC_RUN_ID=${LC_RUN_ID:-unassigned}
+      - LC_DASHBOARD_URL=http://finance_dashboard:8088
+      - OTEL_RESOURCE_ATTRIBUTES=run.id=${LC_RUN_ID:-unassigned}
+      # PREEMPT_FILE on the host is mounted above; the scheduler runs inside
+      # this container and must see the container path, not the host path.
+      - PREEMPT_FILE=/preempt.lst
+      # Price multiplier for non-preemptor (preemptible) callers under
+      # fcfs-preempt: the priority tenant pays the cluster's on-demand list and
+      # everyone else pays this fraction of it and can be preempted -- i.e. spot.
+      - NON_PREEMPT_PRICE_FACTOR=${NON_PREEMPT_PRICE_FACTOR:-1.0}
+      - LFC_MAX_BID_INCREASE=${LFC_MAX_BID_INCREASE:-}
+    depends_on: [jaeg_ui, finance_dashboard]
+    command: ["./app", "--clustconf", "cluster.json"]
+    networks: [lcnet]
+
+  cloud_madcim:
+    profiles: ["lfc"]
+    container_name: ${LC_CLOUD_MADCIM_NAME:-cloud_madcim}
+    image: ${LC_CLOUD_MADCIM_IMAGE:-laissezcloud-cloud-madcim:latest}
+    build:
+      # the repository root: the image needs ../laissezcloud/inframap too
+      context: ../..
+      dockerfile: evaluation/apps/cloud-madcim/Dockerfile
+    volumes:
+      - ${LC_MADCIM_CACHE_DIR:-../apps/cloud-madcim/appstate}:/cache
+    environment:
+      - OTEL_SERVICE_NAME=cloud_madcim
+      - LC_RUN_ID=${LC_RUN_ID:-unassigned}
+      - LC_DASHBOARD_URL=http://finance_dashboard:8088
+      - OTEL_RESOURCE_ATTRIBUTES=run.id=${LC_RUN_ID:-unassigned}
+      - MADCIM_POWER_CACHE_DIR=/cache/powerdata_2019
+      - MADCIM_POWER_START_OFFSET_SECONDS=${MADCIM_POWER_START_OFFSET_SECONDS:-0}
+      - MADCIM_POWER_PLAYBACK_RATE=${MADCIM_POWER_PLAYBACK_RATE:-1}
+      - MADCIM_POWER_PRICE_SCALE=${MADCIM_POWER_PRICE_SCALE:-0}
+      # Utilisation at and below which the power term adds nothing (0 = from zero).
+      - MADCIM_POWER_UTIL_REF=${MADCIM_POWER_UTIL_REF:-0}
+      # Operator floor rent = the spot price; keep it consistent with
+      # NON_PREEMPT_PRICE_FACTOR. Unset: the built-in 0.5.
+      - MADCIM_FLOOR_RATE=${MADCIM_FLOOR_RATE:-}
+      - MADCIM_ALIBABA_TRACE_PATH=/cache/job_info_df.csv
+    depends_on: [exchange_app, finance_dashboard]
+    networks: [lcnet]
+    command: ["-market","exchange_app:4000"]  # add other flags you use

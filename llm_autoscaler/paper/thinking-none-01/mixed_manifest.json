@@ -1,0 +1,41 @@
+{
+  "created": "2026-09-16T21:51:22Z",
+  "scheduler": "lfc",
+  "cluster_config": "$LLM_EVALS_ROOT/campaigns/thinking-none-01/snapshot/laissezcloud-evals/cluster_configs/cluster.micro.json",
+  "seeds": {
+    "batch-app": 358957225,
+    "infer-app": 167300460,
+    "train-app": 245182868
+  },
+  "variants": {
+    "llm": {
+      "batch-app": 1,
+      "train-app": 1,
+      "llm-infer-app": 1
+    }
+  },
+  "agent_args": "-decision-timeout 6s -log-windows -log-thinking -thinking off",
+  "sim_tick": "1s",
+  "shadow": false,
+  "project": {
+    "path": "$LLM_EVALS_ROOT/src/20260916T170058Z/llm-autoscaler-isolated",
+    "head": "81025725ebad904bf1801930c7383652e05a1d72",
+    "branch": "feature/llm-otel-eq1_2",
+    "status_sha256": "7fe2462c34a4c64abc83a01be5d291009f0de9cf290e4ea4c7755008438d82e0",
+    "diff_sha256": "4b3d5fe6b013984f26efda12f2c82c81ff8f6ac15cdf7b77d7a270128fb52257"
+  },
+  "evals": {
+    "path": "$LLM_EVALS_ROOT/src/20260916T170058Z/laissezcloud-evals",
+    "head": "",
+    "branch": "",
+    "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs": {
+    "llm": {
+      "run_id": "mixed-thinking-none-01-7d5047-llm",
+      "returncode": 0,
+      "results_dir": "$LLM_EVALS_ROOT/campaigns/thinking-none-01/llm"
+    }
+  }
+}

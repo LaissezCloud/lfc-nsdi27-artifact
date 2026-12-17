@@ -1,0 +1,512 @@
+{
+  "cluster_config": "cluster_configs/cluster.micro_v2.json",
+  "cluster_profile": "<site>",
+  "created_at": "2026-09-15T21:25:44+00:00",
+  "evals_root": "<site>/laissezcloud-evals",
+  "experiment_config": "experiment_configs/eq1_2_exp_counts.json",
+  "job_ids": {
+    "baseline_run_001_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860804",
+      "quick": false
+    },
+    "baseline_run_001_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860805",
+      "quick": false
+    },
+    "baseline_run_001_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860806",
+      "quick": false
+    },
+    "baseline_run_001_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860807",
+      "quick": false
+    },
+    "baseline_run_001_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860808",
+      "quick": false
+    },
+    "baseline_run_001_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860809",
+      "quick": false
+    },
+    "baseline_run_002_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860810",
+      "quick": false
+    },
+    "baseline_run_002_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860811",
+      "quick": false
+    },
+    "baseline_run_002_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860812",
+      "quick": false
+    },
+    "baseline_run_002_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860813",
+      "quick": false
+    },
+    "baseline_run_002_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860814",
+      "quick": false
+    },
+    "baseline_run_002_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860815",
+      "quick": false
+    },
+    "baseline_run_003_batch-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860816",
+      "quick": false
+    },
+    "baseline_run_003_batch-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860817",
+      "quick": false
+    },
+    "baseline_run_003_infer-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860818",
+      "quick": false
+    },
+    "baseline_run_003_infer-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860819",
+      "quick": false
+    },
+    "baseline_run_003_train-app_slot_01": {
+      "array_id": null,
+      "job_id": "5860820",
+      "quick": false
+    },
+    "baseline_run_003_train-app_slot_02": {
+      "array_id": null,
+      "job_id": "5860821",
+      "quick": false
+    }
+  },
+  "master_seed": 20260314,
+  "no_teardown": false,
+  "non_preempt_price_factor": 1.0,
+  "num_reps": 3,
+  "pre_app_warmup_seconds": 0,
+  "preempt_file": null,
+  "repos": {
+    "laissezcloud": {
+      "branch": "fix/train-promotion-and-startup-race",
+      "dirty": false,
+      "dirty_diff_file": null,
+      "dirty_diff_sha256": null,
+      "head_sha": "55e77df5178b8ecb9a293733b959dbd161b72a0e",
+      "path": "<site>/laissezcloud",
+      "repo": "laissezcloud",
+      "untracked_count": 0,
+      "worktree_digest": "sha256:8c24b12a30c3578b9c5f93c9c431fc6b2e0946282d826f05da408428c9b9f70d"
+    },
+    "laissezcloud-evals": {
+      "branch": "fix/infer-trace-cache-and-health-gate",
+      "dirty": true,
+      "dirty_diff_file": "dirty/laissezcloud-evals.diff",
+      "dirty_diff_sha256": "bc5f04183ccd3bc0d2fda89a35f7ce9c0cbd5d01b1a8adbb2fef71e1df5f8132",
+      "head_sha": "5d4ffcd0442a29e23fcd4e6bde724b1fbd2a8a5c",
+      "path": "<site>/laissezcloud-evals",
+      "repo": "laissezcloud-evals",
+      "untracked_count": 20,
+      "worktree_digest": "sha256:e3044bab05f8ee3fbc7d237e013a8933e8dbf751c8cbe61df682c83964a08b2d"
+    }
+  },
+  "results_root": "results",
+  "run_id": "lab_eq1_2_spot020b_20260915_232544_lfc",
+  "run_plan_config": "experiment_configs/v4b/lab_eq12_leverA.json",
+  "scheduler": "lfc",
+  "schema_version": 2,
+  "source_root": "<site>/snapshots/lab_eq1_2_spot020b_20260915_232544_lfc",
+  "source_snapshot": {
+    "branch": "fix/infer-trace-cache-and-health-gate",
+    "dirty": true,
+    "dirty_diff_file": "dirty/laissezcloud-evals.diff",
+    "dirty_diff_sha256": "bc5f04183ccd3bc0d2fda89a35f7ce9c0cbd5d01b1a8adbb2fef71e1df5f8132",
+    "head_sha": "5d4ffcd0442a29e23fcd4e6bde724b1fbd2a8a5c",
+    "path": "<site>/laissezcloud-evals",
+    "repo": "laissezcloud-evals",
+    "untracked_count": 20,
+    "worktree_digest": "sha256:e3044bab05f8ee3fbc7d237e013a8933e8dbf751c8cbe61df682c83964a08b2d"
+  },
+  "staged_at": "2026-09-15T21:26:31+00:00",
+  "staging_root": "<site>",
+  "submitted_at": "2026-09-15T21:26:36+00:00",
+  "timeout_seconds": 1500,
+  "units": [
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 358957225
+      },
+      "unit_id": "baseline_run_001_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 358957226
+      },
+      "unit_id": "baseline_run_001_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 167300460
+      },
+      "unit_id": "baseline_run_001_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 167300461
+      },
+      "unit_id": "baseline_run_001_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 245182868
+      },
+      "unit_id": "baseline_run_001_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 1,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_001_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 245182869
+      },
+      "unit_id": "baseline_run_001_train-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 10987972
+      },
+      "unit_id": "baseline_run_002_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 10987973
+      },
+      "unit_id": "baseline_run_002_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 2081853190
+      },
+      "unit_id": "baseline_run_002_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 2081853191
+      },
+      "unit_id": "baseline_run_002_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 1365459914
+      },
+      "unit_id": "baseline_run_002_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 2,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_002_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 1365459915
+      },
+      "unit_id": "baseline_run_002_train-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_batch-app_slot_01",
+      "seed_bases": {
+        "batch-app": 1515061083
+      },
+      "unit_id": "baseline_run_003_batch-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "batch-app": 1
+      },
+      "metadata": {
+        "app": "batch-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_batch-app_slot_02",
+      "seed_bases": {
+        "batch-app": 1515061084
+      },
+      "unit_id": "baseline_run_003_batch-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_infer-app_slot_01",
+      "seed_bases": {
+        "infer-app": 2039741062
+      },
+      "unit_id": "baseline_run_003_infer-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "infer-app": 1
+      },
+      "metadata": {
+        "app": "infer-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_infer-app_slot_02",
+      "seed_bases": {
+        "infer-app": 2039741063
+      },
+      "unit_id": "baseline_run_003_infer-app_slot_02"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 1,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_train-app_slot_01",
+      "seed_bases": {
+        "train-app": 2038356455
+      },
+      "unit_id": "baseline_run_003_train-app_slot_01"
+    },
+    {
+      "kind": "baseline",
+      "mapping": {
+        "train-app": 1
+      },
+      "metadata": {
+        "app": "train-app",
+        "app_slot": 2,
+        "cluster_config": "cluster_configs/cluster.micro_v2.json",
+        "kind": "baseline",
+        "master_seed": 20260314,
+        "rep_run": 3,
+        "run_kind": "baseline"
+      },
+      "name": "baseline_run_003_train-app_slot_02",
+      "seed_bases": {
+        "train-app": 2038356456
+      },
+      "unit_id": "baseline_run_003_train-app_slot_02"
+    }
+  ]
+}

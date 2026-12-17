@@ -1,0 +1,12 @@
+2026/09/16 21:48:34 [llm-agent] profile=infer app=de8a47d8_llm-infer-app_1 otlp=:4317 plans=http://de8a47d8_llm-infer-app_1:8080/managed-plan model=http://lc-llm-model-thinking-low-02--5862502-n0-g0:8080
+2026/09/16 21:48:44 [llm-agent] window=1 seq=1 phase=pending thinking=true tool=submit_market_plan outcome=applied latency_ms=8769 
+2026/09/16 21:48:54 [llm-agent] window=20 seq=4 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=9759 
+2026/09/16 21:49:10 [llm-agent] window=50 seq=5 phase=running thinking=true tool=hold outcome=held latency_ms=10347 
+2026/09/16 21:49:20 [llm-agent] window=70 seq=5 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=10363 
+2026/09/16 21:49:36 [llm-agent] window=102 seq=5 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=10488 
+2026/09/16 21:49:50 [llm-agent] window=129 seq=6 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=10580 
+2026/09/16 21:50:01 [llm-agent] window=152 seq=8 phase=running thinking=true tool=hold outcome=held latency_ms=10347 
+2026/09/16 21:50:12 [llm-agent] window=172 seq=8 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=10633 
+2026/09/16 21:50:27 [llm-agent] window=204 seq=8 phase=running thinking=true tool=submit_market_plan outcome=applied latency_ms=10845 
+2026/09/16 21:50:43 [llm-agent] window=236 seq=8 phase=running thinking=true tool=submit_market_plan outcome=rejected latency_ms=10798 workload phase draining no longer accepts market plans
+2026/09/16 21:51:19 [llm-agent] no telemetry for 30s after window 269 (phase complete); exiting

@@ -1,0 +1,4 @@
+[submodule "laissezcloud"]
+	path = laissezcloud
+	url = https://github.com/LaissezCloud/laissezcloud.git
+	branch = nsdi27-ae

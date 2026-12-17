@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "name": "misconfiguration",
+  "description": "Fig. 14: retention when the reconfiguration overhead used in bidding (LFC_RECONFIG_PRICING_SCALE = 1 + e) is misestimated by e = -20%..+20% (step 2%) while the true overhead stays fixed (LFC_RECONFIG_RUNTIME_SCALE = 1), LaissezCloud, the 1.5 point of subscription_ratio, 3 seeds. Arm fcfs runs the alone-runs that normalise every arm.",
+  "cluster": "subscription_ratio/cluster.json",
+  "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
+  "master_seed": 1649098044,
+  "timeout_seconds": 1500,
+  "pre_app_warmup_seconds": 0,
+  "plan": {
+    "generator": "subscription_ratio/make_plan.py",
+    "args": [
+      "--reps",
+      "3",
+      "--master-seed",
+      "1649098044"
+    ]
+  },
+  "env": {
+    "LFC_EA_TICK": "1s",
+    "LFC_RECONFIG_RUNTIME_SCALE": "1",
+    "LFC_RECONFIG_PRICING_SCALE": "1",
+    "BATCH_APP_MAX_NODES": "4",
+    "BATCH_APP_SPOT_BID_FRAC": "0.35",
+    "BATCH_APP_SPOT_SELL_MARGIN": "1",
+    "BATCH_APP_WORK_TOTAL": "600",
+    "BATCH_APP_DEADLINE": "1850",
+    "TRAIN_APP_WORK_PER_EPOCH": "20",
+    "TRAIN_APP_MAX_TICKS": "360",
+    "TRAIN_APP_MAX_NODES": "2",
+    "TRAIN_APP_TYPES": "H100",
+    "INFER_APP_MIN_NODES": "1",
+    "INFER_APP_MAX_TICKS": "750",
+    "INFER_APP_TPUT_H100": "13.05",
+    "INFER_APP_TPUT_A100": "4.67",
+    "INFER_APP_TRACE_SEC_PER_TICK": "6",
+    "INFER_APP_RATE_SCALE": "0.35",
+    "BATCH_APP_BUDGET": "3439",
+    "TRAIN_APP_BUDGET": "66.9",
+    "INFER_APP_BUDGET": "4183",
+    "LFC_APP_GROW": "fastest",
+    "BATCH_APP_SCALEOUT_FACTOR": "0.71"
+  },
+  "arms": [
+    {
+      "name": "lfc-p0.80",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.80"
+      }
+    },
+    {
+      "name": "lfc-p0.82",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.82"
+      }
+    },
+    {
+      "name": "lfc-p0.84",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.84"
+      }
+    },
+    {
+      "name": "lfc-p0.86",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.86"
+      }
+    },
+    {
+      "name": "lfc-p0.88",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.88"
+      }
+    },
+    {
+      "name": "lfc-p0.90",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.90"
+      }
+    },
+    {
+      "name": "lfc-p0.92",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.92"
+      }
+    },
+    {
+      "name": "lfc-p0.94",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.94"
+      }
+    },
+    {
+      "name": "lfc-p0.96",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.96"
+      }
+    },
+    {
+      "name": "lfc-p0.98",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "0.98"
+      }
+    },
+    {
+      "name": "lfc-p1.00",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-p1.02",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.02"
+      }
+    },
+    {
+      "name": "lfc-p1.04",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.04"
+      }
+    },
+    {
+      "name": "lfc-p1.06",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.06"
+      }
+    },
+    {
+      "name": "lfc-p1.08",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.08"
+      }
+    },
+    {
+      "name": "lfc-p1.10",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.10"
+      }
+    },
+    {
+      "name": "lfc-p1.12",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.12"
+      }
+    },
+    {
+      "name": "lfc-p1.14",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.14"
+      }
+    },
+    {
+      "name": "lfc-p1.16",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.16"
+      }
+    },
+    {
+      "name": "lfc-p1.18",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.18"
+      }
+    },
+    {
+      "name": "lfc-p1.20",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "LFC_RECONFIG_PRICING_SCALE": "1.20"
+      }
+    },
+    {
+      "name": "fcfs",
+      "scheduler": "fcfs",
+      "units": [
+        "baseline_*_batch-app_slot_0[1-9]",
+        "baseline_*_infer-app_slot_0[1-3]",
+        "baseline_*_train-app_slot_0[1-3]"
+      ]
+    }
+  ]
+}

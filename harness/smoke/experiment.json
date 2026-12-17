@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "smoke",
+  "description": "Smallest end-to-end check (./lc smoke): two alone-runs on 2 H100 and 2 A100 nodes, run in parallel. fcfs/batch-app exercises the FCFS scheduler and batch tenant; lfc/infer-app exercises the LaissezCloud market, cloud-madcim (with its traces) and the Azure trace.",
+  "cluster": "harness/cluster_configs/cluster.micro_v2.json",
+  "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
+  "master_seed": 20260314,
+  "timeout_seconds": 1500,
+  "pre_app_warmup_seconds": 0,
+  "env": {
+    "BATCH_APP_MAX_NODES": "2",
+    "INFER_APP_MIN_NODES": "1",
+    "TRAIN_APP_MAX_NODES": "2",
+    "TRAIN_APP_WORK_PER_EPOCH": "40",
+    "BATCH_APP_WORK_TOTAL": "400",
+    "BATCH_APP_SPOT_BID_FRAC": "0.35",
+    "BATCH_APP_SPOT_SELL_MARGIN": "1",
+    "BATCH_APP_BUDGET": "892",
+    "BATCH_APP_DEADLINE": "720",
+    "TRAIN_APP_BUDGET": "76.7",
+    "TRAIN_APP_SLO_WINDOW_TICKS": "98",
+    "TRAIN_APP_MAX_TICKS": "750",
+    "INFER_APP_BUDGET": "4183",
+    "INFER_APP_MAX_TICKS": "750",
+    "INFER_APP_TPUT_H100": "13.05",
+    "INFER_APP_TPUT_A100": "4.67",
+    "INFER_APP_RATE_SCALE": "1.0000",
+    "INFER_APP_TRACE_SEC_PER_TICK": "6",
+    "LFC_EA_TICK": "1s"
+  },
+  "arms": [
+    {
+      "name": "fcfs",
+      "scheduler": "fcfs",
+      "plan": {
+        "units": [
+          {
+            "name": "baseline_run_001_batch-app_slot_01",
+            "kind": "baseline",
+            "mapping": {
+              "batch-app": 1
+            },
+            "seed_bases": {
+              "batch-app": 358957225
+            },
+            "metadata": {
+              "app": "batch-app",
+              "app_slot": 1,
+              "cluster_config": "harness/cluster_configs/cluster.micro_v2.json",
+              "master_seed": 20260314,
+              "rep_run": 1,
+              "run_kind": "baseline"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lfc",
+      "scheduler": "lfc",
+      "plan": {
+        "units": [
+          {
+            "name": "baseline_run_001_infer-app_slot_01",
+            "kind": "baseline",
+            "mapping": {
+              "infer-app": 1
+            },
+            "seed_bases": {
+              "infer-app": 167300460
+            },
+            "metadata": {
+              "app": "infer-app",
+              "app_slot": 1,
+              "cluster_config": "harness/cluster_configs/cluster.micro_v2.json",
+              "master_seed": 20260314,
+              "rep_run": 1,
+              "run_kind": "baseline"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

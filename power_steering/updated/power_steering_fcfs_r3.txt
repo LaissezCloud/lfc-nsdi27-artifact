@@ -1,0 +1,17 @@
+unit fcfs/exp_eq3_1_run_001_batch-app_2__train-app_1 (cluster harness/cluster_configs/cluster.power_rows.json); times in s since first price snapshot
+  rows: row 7 = cellf_pdu17.csv.gz (H100_0001-0004), row 10 = cella_pdu6.csv.gz (H100_0005-0008)
+  price = 0.5 + 14.7 x max(0, util - 0.634); trace s = 1382700 + 10 x (t - c)
+  trace check: 0/0 operator prices above the floor equal the model at c = 0.0 s (+-1 s)
+  node-ticks per row, by which row the operator priced higher:
+    unpriced                   527 s: row 7 18660, row 10 0
+  batch-app_2 held H100_0001 (row 7) from 0.2 to 408.2 s
+  train-app_1 held H100_0002 (row 7) from 0.4 to 525.2 s
+  train-app_1 held H100_0003 (row 7) from 0.5 to 525.2 s
+  batch-app_1 held H100_0004 (row 7) from 2.2 to 410.2 s
+  row changes (next node in another row, direct or after a pause): 0
+  same-row re-acquisitions: 0
+  stats.csv:
+    app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
+    batch-app,2,1,4082,4000,True,1,1,2,7983,5834.400000000489,False,,0,,,
+    batch-app,1,3,4082,4000,True,1,1,2,7987,5834.400000000489,False,,0,,,
+    train-app,1,1,5220,6969.047619048232,False,1.133178474641989,0.871130952381029,4,4985,14919.190000000961,True,5219,2,,,

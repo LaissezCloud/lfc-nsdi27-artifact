@@ -1,0 +1,16 @@
+# outputs of ./lc
+/build-logs/
+/.lc-state/
+/*/out/
+/harness/smoke/out/
+/traces/cache/
+/scalability/scalability.dat
+/scalability/scalability.ops
+/scalability/scalability.pdf
+/scalability/scalability.txt
+__pycache__/
+*.pyc
+/scalability/scalability_parallel.dat
+/scalability/scalability_parallel.runs
+/scalability/scalability_parallel.pdf
+/scalability/scalability_parallel.txt

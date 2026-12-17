@@ -1,0 +1,10 @@
+{
+  "eq": "eq3_1",
+  "kind": "experiment",
+  "power_pdu_a": "cellf_pdu17",
+  "power_pdu_b": "cella_pdu6",
+  "reconfig_pricing_scale": 1.0,
+  "reconfig_runtime_scale": 1.0,
+  "rep_run": 1,
+  "scheduler": "lfc"
+}

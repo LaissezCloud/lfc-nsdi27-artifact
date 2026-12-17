@@ -1,0 +1,26 @@
+# Priority (preemptor) tenants for the FCFS-P baseline = "spot today": the
+# latency-critical inference tenant buys on-demand (it is billed the cluster's
+# list price) and may reclaim capacity from the preemptible tenants, who are
+# billed the spot price (--non-preempt-price-factor).
+#
+# MATCHING RULE -- read before editing. The scheduler matches these patterns
+# with Go's path.Match against the app id it actually sees at runtime, which is
+# NAMESPACED: "<namespace>_<app>_<slot>", e.g. 1a15031c_infer-app_1. path.Match
+# requires the WHOLE string to match, so a pattern must be wildcarded on both
+# sides: `infer-app_*` matches nothing, and FCFS-P then never preempts.
+*infer-app_*
+
+# Preemptible classes ("victim: <pattern>"). The paper's baseline: "FCFS-P lets
+# inference tenants preempt training tenants using a spot-style model"
+# (paper, Evaluation). Only training is preemptible and billed the spot price; batch is
+# neither priority nor preemptible: it pays list and keeps what it holds.
+# Without victim lines every non-priority tenant is preemptible (the behaviour
+# of the paper campaign, which preempted batch as well).
+victim: *train-app_*
+
+# Examples of other id shapes, kept for documentation. Each would also need
+# wildcards on both sides to match a namespaced runtime id:
+#   *urgent-app*        exact app name
+#   *analytics_qos*     named service
+#   *batch-app_2?*      one-character suffix wildcard
+#   *team[12]-worker*   character class

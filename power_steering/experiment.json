@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "name": "power_steering",
+  "description": "Operator power steering (paper Fig. 10). A constructed demonstration case. cloud-madcim replays Google PowerData 2019 for two rows of 4 H100 (row 7 = cellf_pdu17, row 10 = cella_pdu6) and sets each node's floor price to 0.5 + MADCIM_POWER_PRICE_SCALE x max(0, util - MADCIM_POWER_UTIL_REF): a row at the fleet's median power costs the on-demand list (1.43), a row at the fleet's 95th percentile 2 x list (power_steering/derive_settings.py). Replay: 10 trace seconds per wall second, so a 5-minute sample lasts 300 tenant ticks against an 80-tick batch restart. Trace window chosen by a rule on the trace alone (derive_settings.py): row 7 sits at the floor while tenants arrive, then its power jumps and it stays >= 0.5 dearer than row 10 for about 40 trace minutes. Tenants: 2 batch + 1 train with 10x the default work for ALL tenants (batch 4000 work, deadline 6120 ticks; train 400 work per epoch, horizon 6150 ticks) so that they live through the event; budgets by the comparable-budget rule (1.3 x solo cost at list, harness/scripts/eval/demand_model.py) for that work. Arms: power (the experiment); nopower (power price off: where tenants go without it); swapped (cluster.power_rows_swapped.json, the two rows read each other's PDU: moves must follow the price to the other row); fcfs (FCFS).",
+  "cluster": "harness/cluster_configs/cluster.power_rows.json",
+  "experiment_config": "harness/experiment_configs/eq3_1_experiment_config.json",
+  "master_seed": 209196964,
+  "timeout_seconds": 1800,
+  "pre_app_warmup_seconds": 3,
+  "plan": {
+    "units": [
+      {
+        "name": "exp_eq3_1_run_001_batch-app_2__train-app_1",
+        "kind": "experiment",
+        "mapping": {
+          "batch-app": 2,
+          "train-app": 1
+        },
+        "seed_bases": {
+          "batch-app": 762836164,
+          "train-app": 1841945183
+        },
+        "metadata": {
+          "eq": "eq3_1",
+          "scheduler": "lfc",
+          "rep_run": 1,
+          "power_pdu_a": "cellf_pdu17",
+          "power_pdu_b": "cella_pdu6",
+          "reconfig_runtime_scale": 1.0,
+          "reconfig_pricing_scale": 1.0
+        }
+      }
+    ]
+  },
+  "env": {
+    "MADCIM_POWER_START_OFFSET_SECONDS": "1382700",
+    "MADCIM_POWER_PLAYBACK_RATE": "10",
+    "MADCIM_POWER_PRICE_SCALE": "14.7",
+    "MADCIM_POWER_UTIL_REF": "0.634",
+    "BATCH_APP_WORK_TOTAL": "4000",
+    "BATCH_APP_DEADLINE": "6120",
+    "BATCH_APP_MAX_NODES": "2",
+    "BATCH_APP_BUDGET": "7585",
+    "TRAIN_APP_WORK_PER_EPOCH": "400",
+    "TRAIN_APP_SLO_WINDOW_TICKS": "638",
+    "TRAIN_APP_MAX_NODES": "2",
+    "TRAIN_APP_BUDGET": "745.9",
+    "TRAIN_APP_MAX_TICKS": "6150",
+    "LFC_EA_TICK": "1s",
+    "LFC_RECONFIG_RUNTIME_SCALE": "1.0",
+    "LFC_RECONFIG_PRICING_SCALE": "1.0"
+  },
+  "arms": [
+    {
+      "name": "power",
+      "scheduler": "lfc"
+    },
+    {
+      "name": "nopower",
+      "scheduler": "lfc",
+      "env": {
+        "MADCIM_POWER_PRICE_SCALE": "0"
+      }
+    },
+    {
+      "name": "swapped",
+      "scheduler": "lfc",
+      "cluster": "harness/cluster_configs/cluster.power_rows_swapped.json"
+    },
+    {
+      "name": "fcfs",
+      "scheduler": "fcfs"
+    }
+  ]
+}

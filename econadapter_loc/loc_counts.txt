@@ -1,0 +1,36 @@
+Per function (NCLOC / NCLOC without logging statements):
+    17   17  price             apps/client-econagent/cmd/dynamo-app/main.go:20-60 Price
+    41   36  profile           apps/client-econagent/autoscaling-fwks/dynamo-configurator/dynamo-configurator.go:91-137 Profiled_marginal_util_ttft
+    18   18  price             apps/client-econagent/cmd/sailor-app/main.go:20-63 Price
+    41   36  profile           apps/client-econagent/autoscaling-fwks/sailor-planner/sailor_planner.go:195-241 Profiled_marginal_util_tput
+    15    8  price             apps/cloud-madcim/main.go:141-158 Price
+     5    5  profile           apps/cloud-madcim/telemetry-fwks/fsms/telemetry_fsm.go:284-288 Get_watts
+    23   21  price             apps/client-econagent/cmd/batch-app/main.go:125-151 Price
+    17   17  profile           apps/client-econagent/autoscaling-fwks/fsms/batchslo_fsm.go:1126-1142 Profiled_marginal_util_tput
+     3    3  profile           apps/client-econagent/autoscaling-fwks/fsms/batchslo_fsm.go:1120-1122 Profiled_marginal_util_availability
+    12   12  profile           apps/client-econagent/autoscaling-fwks/fsms/batchslo_fsm.go:336-348 Profiled_marginal_utility
+     3    3  valuation helpers apps/client-econagent/autoscaling-fwks/fsms/batchslo_fsm.go:183-185 Value_per_work
+    32   32  valuation helpers apps/client-econagent/autoscaling-fwks/fsms/batchslo_fsm.go:196-229 Useful_rate
+    11    9  price             apps/client-econagent/cmd/infer-app/main.go:113-124 Price
+    17   17  profile           apps/client-econagent/autoscaling-fwks/fsms/llminfer_fsm.go:925-941 Profiled_marginal_util_tput
+     3    3  profile           apps/client-econagent/autoscaling-fwks/fsms/llminfer_fsm.go:919-921 Profiled_marginal_util_availability
+     7    7  valuation helpers apps/client-econagent/autoscaling-fwks/fsms/llminfer_fsm.go:813-821 Value_per_work
+    25   25  valuation helpers apps/client-econagent/autoscaling-fwks/fsms/llminfer_fsm.go:837-862 Useful_rate
+     3    3  price             apps/client-econagent/cmd/train-app/main.go:30-32 Price
+    20   18  price             apps/client-econagent/autoscaling-fwks/fsms/fttrain_fsm.go:2114-2144 CalcNodePrice
+    15   15  profile           apps/client-econagent/autoscaling-fwks/fsms/fttrain_fsm.go:1921-1935 Profiled_marginal_util_tput
+     3    3  profile           apps/client-econagent/autoscaling-fwks/fsms/fttrain_fsm.go:1915-1917 Profiled_marginal_util_availability
+    13   13  profile           apps/client-econagent/autoscaling-fwks/fsms/fttrain_fsm.go:1833-1845 Profiled_marginal_gap_reduction
+     9    9  valuation helpers apps/client-econagent/autoscaling-fwks/fsms/fttrain_fsm.go:1945-1953 Value_per_work
+    46   46  valuation helpers apps/client-econagent/autoscaling-fwks/fsms/fttrain_fsm.go:1963-2018 Useful_rate
+
+row                                              price   profile   helpers   paper price/profile
+------------------------------------------------------------------------------------------------
+Dynamo LLM inference (cmd/dynamo-app)            17/17     41/36         -   17/55  (Dynamo LLM inference)
+Sailor ML training (cmd/sailor-app)              18/18     41/36         -   23/34  (Sailor ML training)
+Power InfraMap (cloud-madcim)                     15/8       5/5         -   8/5  (InfraMaps: Power Traces)
+batch tenant (cmd/batch-app, evaluated)          23/21     32/32     35/35   12/17  (Parabricks Batch Genomics)
+inference tenant (cmd/infer-app, evaluated)       11/9     20/20     32/32   (not in the paper table)
+training tenant (cmd/train-app, evaluated)       23/21     31/31     55/55   (not in the paper table)
+
+price/profile/helpers cells: NCLOC/NCLOC-without-logging.

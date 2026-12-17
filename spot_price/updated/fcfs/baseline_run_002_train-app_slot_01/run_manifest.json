@@ -1,0 +1,27 @@
+{
+  "run_directory": "<path>",
+  "scheduler": "fcfs",
+  "project_path": "<path>",
+  "cluster_config": "<path>",
+  "experiment_config": "<path>",
+  "run_plan_config": "<path>",
+  "preempt_file": null,
+  "non_preempt_price_factor": 1.0,
+  "master_seed": 1649098044,
+  "num_reps": 1,
+  "timeout_seconds": 1500,
+  "no_teardown": false,
+  "dry_run": false,
+  "lc_run_id": "lcae-7b10d3fd-spot_price",
+  "lc_namespace": "lcae-7b10d3fd",
+  "lc_port_base": null,
+  "lc_workspace": "<path>",
+  "lc_compose_project": "lcae-7b10d3fd",
+  "lc_net": "lcae-7b10d3fd-net",
+  "image_identity": {
+    "mode": "prebuilt",
+    "digest24": null,
+    "scheduler_image": "lcae-fcfs:609954a26ca6",
+    "app_images": {}
+  }
+}

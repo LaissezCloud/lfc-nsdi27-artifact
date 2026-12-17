@@ -1,0 +1,5 @@
+# fcfs-spot: FCFS with two tiers, as a cloud sells them today. On-demand: list price,
+# priority in line, may preempt spot holders. Spot: list x non_preempt_price_factor,
+# preemptible. Every tenant chooses its own tier by rule 1 (tenant code, tier.go);
+# no tenant is named here.
+tiers: tenant

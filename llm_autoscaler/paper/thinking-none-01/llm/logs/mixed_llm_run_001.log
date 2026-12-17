@@ -1,0 +1,1992 @@
+Run kind: experiment
+Run name: mixed_llm_run_001
+Scheduler: lfc
+Mapping: batch-app=1, llm-infer-app=1, train-app=1
+Result directory: $LLM_EVALS_ROOT/campaigns/thinking-none-01/llm/mixed_llm_run_001
+Started at: 2026-09-16T23:48:02.200075
+
+===== run metadata =====
+{
+  "autoscaler": "llm-otel",
+  "mapping": {
+    "batch-app": 1,
+    "llm-infer-app": 1,
+    "train-app": 1
+  },
+  "ratio_group": 1,
+  "ratio_label": "1.0",
+  "rep_run": 1,
+  "run_kind": "experiment",
+  "variant": "llm"
+}
+===== end run metadata =====
+
+$ make up SCHEDULER=lfc
+[returncode] 0
+===== stdout =====
+9c8b21c95d4bac46107867b225e44c598cea96304274f980975e2be20b4ba326
+===== end stdout =====
+
+===== stderr =====
+ Image prom/prometheus:latest Pulling 
+ Image jaegertracing/all-in-one:latest Pulling 
+ Image otel/opentelemetry-collector-contrib:0.138.0 Pulling 
+ 8a2f01ad1e98 Pulling fs layer 0B
+ 7900e7d1b5ab Pulling fs layer 0B
+ 73a78452341b Pulling fs layer 0B
+ 7dbec0deab4e Pulling fs layer 0B
+ 1b88e4b47f1c Pulling fs layer 0B
+ bb428e799734 Pulling fs layer 0B
+ e52dc8c18e3f Pulling fs layer 0B
+ 2d35ebdb57d9 Pulling fs layer 0B
+ 8a2f01ad1e98 Download complete 0B
+ 7dbec0deab4e Download complete 0B
+ 73a78452341b Download complete 0B
+ 73a78452341b Pull complete 0B
+ 1b88e4b47f1c Download complete 0B
+ 7900e7d1b5ab Downloading 2.097MB
+ bb428e799734 Download complete 0B
+ 7900e7d1b5ab Downloading 8.389MB
+ e52dc8c18e3f Downloading 4.194MB
+ 2d35ebdb57d9 Downloading 1.049MB
+ 7900e7d1b5ab Downloading 13.63MB
+ e52dc8c18e3f Downloading 10.49MB
+ 2d35ebdb57d9 Download complete 0B
+ 7900e7d1b5ab Downloading 19.92MB
+ 2d35ebdb57d9 Extracting 1B
+ e52dc8c18e3f Downloading 16.78MB
+ 7900e7d1b5ab Downloading 26.21MB
+ 2d35ebdb57d9 Extracting 1B
+ e52dc8c18e3f Downloading 23.07MB
+ 7900e7d1b5ab Downloading 32.51MB
+ 2d35ebdb57d9 Extracting 1B
+ 200d6e325877 Pulling fs layer 0B
+ 7a5b1d5c3c45 Pulling fs layer 0B
+ eb7a272b9937 Pulling fs layer 0B
+ e80cad428b4d Pulling fs layer 0B
+ 487858d29734 Pulling fs layer 0B
+ da388505dad8 Pulling fs layer 0B
+ 8ee344dffb17 Pulling fs layer 0B
+ 0dc8fee0e5ee Pulling fs layer 0B
+ 49c226752edd Pulling fs layer 0B
+ e52dc8c18e3f Downloading 29.36MB
+ 7900e7d1b5ab Downloading 36.7MB
+ 2d35ebdb57d9 Extracting 1B
+ e52dc8c18e3f Downloading 33.43MB
+ 7900e7d1b5ab Downloading 42.99MB
+ 2d35ebdb57d9 Pull complete 0B
+ 7900e7d1b5ab Downloading 51.38MB
+ cfc70487bd04 Download complete 0B
+ e52dc8c18e3f Download complete 0B
+ 1b88e4b47f1c Extracting 1B
+ 200d6e325877 Download complete 0B
+ 7900e7d1b5ab Downloading 57.67MB
+ 1b88e4b47f1c Extracting 1B
+ 7900e7d1b5ab Downloading 62.91MB
+ eb7a272b9937 Download complete 0B
+ 1b88e4b47f1c Pull complete 0B
+ bb428e799734 Extracting 1B
+ 7900e7d1b5ab Downloading 68.16MB
+ e80cad428b4d Download complete 0B
+ bb428e799734 Pull complete 0B
+ e52dc8c18e3f Extracting 1B
+ 7a5b1d5c3c45 Downloading 2.097MB
+ 7900e7d1b5ab Downloading 74.45MB
+ e52dc8c18e3f Extracting 1B
+ 7a5b1d5c3c45 Downloading 7.34MB
+ 487858d29734 Download complete 0B
+ 7900e7d1b5ab Downloading 79.69MB
+ e52dc8c18e3f Extracting 1B
+ 487858d29734 Extracting 1B
+ 7a5b1d5c3c45 Downloading 11.53MB
+ da388505dad8 Download complete 0B
+ 7900e7d1b5ab Downloading 86.16MB
+ e52dc8c18e3f Extracting 1B
+ 487858d29734 Pull complete 0B
+ 7a5b1d5c3c45 Downloading 18.87MB
+ 7900e7d1b5ab Downloading 90.83MB
+ e52dc8c18e3f Extracting 1B
+ 8ee344dffb17 Downloading 5.243MB
+ 7a5b1d5c3c45 Downloading 25.17MB
+ 7900e7d1b5ab Download complete 0B
+ e52dc8c18e3f Extracting 1B
+ 7900e7d1b5ab Extracting 1B
+ 7a5b1d5c3c45 Downloading 33.55MB
+ 0dc8fee0e5ee Download complete 0B
+ 8ee344dffb17 Downloading 12.58MB
+ e52dc8c18e3f Extracting 1B
+ 7900e7d1b5ab Extracting 1B
+ 8ee344dffb17 Downloading 18.87MB
+ 49c226752edd Download complete 0B
+ 7a5b1d5c3c45 Downloading 39.85MB
+ e52dc8c18e3f Extracting 1B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Extracting 1B
+ 7a5b1d5c3c45 Downloading 46.14MB
+ 8ee344dffb17 Downloading 26.21MB
+ e52dc8c18e3f Extracting 1B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Extracting 1B
+ 8ee344dffb17 Downloading 33.55MB
+ 7a5b1d5c3c45 Downloading 48.82MB
+ 7900e7d1b5ab Extracting 1B
+ e52dc8c18e3f Extracting 1B
+ 49c226752edd Extracting 1B
+ 7a5b1d5c3c45 Downloading 48.82MB
+ 8ee344dffb17 Downloading 41.65MB
+ e52dc8c18e3f Extracting 1B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Extracting 1B
+ 8ee344dffb17 Downloading 48.17MB
+ 7a5b1d5c3c45 Download complete 0B
+ e52dc8c18e3f Extracting 2B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Extracting 1B
+ 8ee344dffb17 Downloading 56.62MB
+ e52dc8c18e3f Extracting 2B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Extracting 1B
+ e52dc8c18e3f Extracting 2B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Extracting 1B
+ 8ee344dffb17 Download complete 0B
+ 7dbec0deab4e Extracting 1B
+ e52dc8c18e3f Pull complete 0B
+ 7900e7d1b5ab Extracting 1B
+ 49c226752edd Pull complete 0B
+ 8ee344dffb17 Extracting 1B
+ 7dbec0deab4e Pull complete 0B
+ Image jaegertracing/all-in-one:latest Pulled 
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 1B
+ 7900e7d1b5ab Extracting 2B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 2B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 3B
+ 7900e7d1b5ab Extracting 3B
+ 8ee344dffb17 Extracting 3B
+ 7900e7d1b5ab Extracting 4B
+ 8ee344dffb17 Extracting 3B
+ 7900e7d1b5ab Extracting 4B
+ 8ee344dffb17 Extracting 3B
+ 7900e7d1b5ab Extracting 4B
+ 8ee344dffb17 Extracting 3B
+ 7900e7d1b5ab Extracting 4B
+ 8ee344dffb17 Extracting 3B
+ 7900e7d1b5ab Extracting 4B
+ 7a5b1d5c3c45 Extracting 1B
+ 8ee344dffb17 Pull complete 0B
+ 7900e7d1b5ab Extracting 4B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 4B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 4B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 4B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 4B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 1B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 5B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 2B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 3B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 3B
+ 7900e7d1b5ab Extracting 6B
+ 7a5b1d5c3c45 Extracting 3B
+ 8a2f01ad1e98 Pull complete 0B
+ eb7a272b9937 Pull complete 0B
+ 7900e7d1b5ab Pull complete 0B
+ 0dc8fee0e5ee Extracting 1B
+ 7a5b1d5c3c45 Pull complete 0B
+ Image otel/opentelemetry-collector-contrib:0.138.0 Pulled 
+ e80cad428b4d Pull complete 0B
+ da388505dad8 Extracting 1B
+ 0dc8fee0e5ee Pull complete 0B
+ 200d6e325877 Pull complete 0B
+ da388505dad8 Pull complete 0B
+ Image prom/prometheus:latest Pulled 
+ Container e3b29db8_finance_dashboard Creating 
+ Container e3b29db8_otlp_col Creating 
+ Container e3b29db8_finance_dashboard Created 
+ Container e3b29db8_otlp_col Created 
+ Container e3b29db8_prom_ui Creating 
+ Container e3b29db8_jaeg_ui Creating 
+ Container e3b29db8_prom_ui Created 
+ Container e3b29db8_jaeg_ui Created 
+ Container e3b29db8_exchange_app Creating 
+ Container e3b29db8_exchange_app Created 
+ Container e3b29db8_cloud_madcim Creating 
+ Container e3b29db8_cloud_madcim Created 
+ Container e3b29db8_otlp_col Starting 
+ Container e3b29db8_finance_dashboard Starting 
+ Container e3b29db8_otlp_col Started 
+ Container e3b29db8_prom_ui Starting 
+ Container e3b29db8_jaeg_ui Starting 
+ Container e3b29db8_finance_dashboard Started 
+ Container e3b29db8_prom_ui Started 
+ Container e3b29db8_jaeg_ui Started 
+ Container e3b29db8_exchange_app Starting 
+ Container e3b29db8_exchange_app Started 
+ Container e3b29db8_cloud_madcim Starting 
+ Container e3b29db8_cloud_madcim Started 
+===== end stderr =====
+
+$ LFC_APP_SEED_BASE=358957225 make clients-up NUM_CLIENTS=1 APP_NAME=batch-app TARGET_APP=cmd/batch-app
+[returncode] 0
+===== stdout =====
+./apps/client-econagent/scripts/run_agents.py up 1 batch-app "" cmd/batch-app
+3988ab7c64fc09e1cdb0f1eaf2fcb215cb342e07eec9f40d53e981b1845b9069
+e69b91829fa4e1b8d38a707a66cac110dad47b8cf48fc98859a8ccd7749ba8ba
++ docker network create e3b29db8_batch-app_1_lfc-deploy-net
++ docker run -d --name e3b29db8_batch-app_1 --network lcnet-e3b29db8 -v $LLM_EVALS_ROOT/campaigns/thinking-none-01/workspace/lc-ws/mixed-thinking-none-01-7d5047-llm/client-state:/src -e OTEL_SERVICE_NAME=e3b29db8_batch-app_1 -e LC_RUN_ID=mixed-thinking-none-01-7d5047-llm -e LC_DASHBOARD_URL=http://finance_dashboard:8088 -e OTEL_RESOURCE_ATTRIBUTES=run.id=mixed-thinking-none-01-7d5047-llm -e LFC_APP_IDX=1 -e LFC_APP_SEED=358957225 -e LFC_SIM_TICK=1s lc-llm-app/thinking-none-01-7d5047:batch-app -market exchange_app:4000 -app e3b29db8_batch-app_1 -state /src/batch-app1_ea_state.json
++ docker network connect e3b29db8_batch-app_1_lfc-deploy-net e3b29db8_batch-app_1
+===== end stdout =====
+
+===== stderr =====
+<empty>
+===== end stderr =====
+
+$ LFC_APP_SEED_BASE=245182868 make clients-up NUM_CLIENTS=1 APP_NAME=train-app TARGET_APP=cmd/train-app
+[returncode] 0
+===== stdout =====
+./apps/client-econagent/scripts/run_agents.py up 1 train-app "" cmd/train-app
+bef51685cb2d772a86fde39f3d9a1bf7d0075e46cb77e03169089ab6ac72565d
+d844c9ec1c67420fdf06d76be50297c6502642a797fbdd266cb85e5d7e172a6d
++ docker network create e3b29db8_train-app_1_lfc-deploy-net
++ docker run -d --name e3b29db8_train-app_1 --network lcnet-e3b29db8 -v $LLM_EVALS_ROOT/campaigns/thinking-none-01/workspace/lc-ws/mixed-thinking-none-01-7d5047-llm/client-state:/src -e OTEL_SERVICE_NAME=e3b29db8_train-app_1 -e LC_RUN_ID=mixed-thinking-none-01-7d5047-llm -e LC_DASHBOARD_URL=http://finance_dashboard:8088 -e OTEL_RESOURCE_ATTRIBUTES=run.id=mixed-thinking-none-01-7d5047-llm -e LFC_APP_IDX=1 -e LFC_APP_SEED=245182868 -e LFC_SIM_TICK=1s lc-llm-app/thinking-none-01-7d5047:train-app -market exchange_app:4000 -app e3b29db8_train-app_1 -state /src/train-app1_ea_state.json
++ docker network connect e3b29db8_train-app_1_lfc-deploy-net e3b29db8_train-app_1
+===== end stdout =====
+
+===== stderr =====
+<empty>
+===== end stderr =====
+
+$ LFC_APP_SEED_BASE=167300460 make clients-up NUM_CLIENTS=1 APP_NAME=llm-infer-app TARGET_APP=cmd/llm-infer-app
+[returncode] 0
+===== stdout =====
+./apps/client-econagent/scripts/run_agents.py up 1 llm-infer-app "" cmd/llm-infer-app
+[llm-agent-sidecar]+ docker rm -f e3b29db8_llmagent-llm-infer-app_1
+[llm-agent-sidecar]+ docker info --format {{.SecurityOptions}}
+[llm-agent-sidecar]+ docker run -d --name e3b29db8_llmagent-llm-infer-app_1 --network lcnet-e3b29db8 -v $LLM_EVALS_ROOT/campaigns/thinking-none-01/llm/decisions/mixed-thinking-none-01-7d5047-llm:/decisions --entrypoint /econagent lc-llm-app/thinking-none-01-7d5047:llm-otel-agent -profile infer -app e3b29db8_llm-infer-app_1 -model-endpoint http://lc-llm-model-thinking-none-01--5862499-n0-g0:8080 -out /decisions/e3b29db8_llmagent-llm-infer-app_1.1789595295.jsonl -decision-timeout 6s -log-windows -log-thinking -thinking off
+eacb1cd90fd11cf2ac5ecd26739eafe35cb7816e3d3ac542e0f020f88cb36084
+[llm-agent-sidecar]+ docker network connect lc-llm-model-net-thinking-none-01--5862499 e3b29db8_llmagent-llm-infer-app_1
+d8e22596dc6a1288ae625b2c1aa22c65535b6bb7054e1922f4a7882332d0794e
+54c0c265d9952d26b183d25e78c4997dd017e48bdd96e3daec35eec998dcbb69
++ docker network create e3b29db8_llm-infer-app_1_lfc-deploy-net
++ docker run -d --name e3b29db8_llm-infer-app_1 --network lcnet-e3b29db8 -v $LLM_EVALS_ROOT/campaigns/thinking-none-01/workspace/lc-ws/mixed-thinking-none-01-7d5047-llm/client-state:/src -e OTEL_SERVICE_NAME=e3b29db8_llm-infer-app_1 -e LC_RUN_ID=mixed-thinking-none-01-7d5047-llm -e LC_DASHBOARD_URL=http://finance_dashboard:8088 -e OTEL_RESOURCE_ATTRIBUTES=run.id=mixed-thinking-none-01-7d5047-llm -e LFC_APP_IDX=1 -e LFC_APP_SEED=167300460 -e LFC_INFER_TRACE_PATH=/src/AzureLLMInferenceTrace_code_1week.csv -e LFC_SIM_TICK=1s lc-llm-app/thinking-none-01-7d5047:llm-infer-app -market exchange_app:4000 -app e3b29db8_llm-infer-app_1 -state /src/llm-infer-app1_ea_state.json
++ docker network connect e3b29db8_llm-infer-app_1_lfc-deploy-net e3b29db8_llm-infer-app_1
+===== end stdout =====
+
+===== stderr =====
+<empty>
+===== end stderr =====
+
+Tracking 3 app containers: ['e3b29db8_batch-app_1', 'e3b29db8_train-app_1', 'e3b29db8_llm-infer-app_1']
+Waiting for containers: ['e3b29db8_batch-app_1', 'e3b29db8_llm-infer-app_1', 'e3b29db8_train-app_1']
+[00:00:00] Waiting for containers: 3 remaining
+[00:01:10] Waiting for containers: 2 remaining
+[00:02:16] Waiting for containers: 1 remaining
+[00:02:51] Waiting for containers: 0 remaining
+Container wait completed.
+
+Experiment containers finished (or timeout hit). Collecting logs...
+===== docker logs exchange_app =====
+names: 4
+types: 2
+type|so: 2
+type|so|su: 2
+type|so|su|sock: 2
+type|so|su|sock|numa: 4
+MASTER Account Created
+
+{"ts":1789595294,"util":{"A100":0,"H100":0},"bmap":"0000","prices":{"A100_0001":0,"A100_0002":0,"H100_0001":0,"H100_0002":1}}
+{"ts":1789595294,"util":{"A100":0,"H100":0},"bmap":"0000","prices":{"A100_0001":1,"A100_0002":0,"H100_0001":0,"H100_0002":1}}
+{"ts":1789595294,"util":{"A100":0,"H100":0},"bmap":"0000","prices":{"A100_0001":1,"A100_0002":1,"H100_0001":0,"H100_0002":1}}
+{"ts":1789595294,"util":{"A100":0,"H100":0},"bmap":"0000","prices":{"A100_0001":1,"A100_0002":1,"H100_0001":1,"H100_0002":1}}
+[DEBUG] New trade AppEntityID: e3b29db8_batch-app_1 Order: 157dd51c-dd36-47b0-9b17-c4683b29c7c5 grow 1.000 of H100: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 1f943179-b4a1-4a21-9cf4-dedc27a5818f shrink 1.000   @: 1.000 with H100_0002
+2026-09-16 21:48:14 TRACE | node: H100_0002 from: cloud_madcim to: e3b29db8_batch-app_1 
+{"ts":1789595295,"util":{"A100":0,"H100":0.5},"bmap":"0100","prices":{"A100_0001":1,"A100_0002":1,"H100_0001":1,"H100_0002":1}}
+{"ts":1789595297,"util":{"A100":0,"H100":0.5},"bmap":"0100","prices":{"A100_0001":1,"A100_0002":1,"H100_0001":1,"H100_0002":0.5}}
+{"ts":1789595297,"util":{"A100":0,"H100":0.5},"bmap":"0100","prices":{"A100_0001":0.5,"A100_0002":1,"H100_0001":1,"H100_0002":0.5}}
+{"ts":1789595297,"util":{"A100":0,"H100":0.5},"bmap":"0100","prices":{"A100_0001":0.5,"A100_0002":1,"H100_0001":0.5,"H100_0002":0.5}}
+{"ts":1789595297,"util":{"A100":0,"H100":0.5},"bmap":"0100","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_train-app_1 Order: d47fcb68-01b3-45c8-a1a0-d931a2812e85 grow 1.000 of H100: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 49cd95e4-7896-4485-a0e8-f0ec41964c32 shrink 1.000   @: 0.500 with H100_0001
+2026-09-16 21:48:18 TRACE | node: H100_0001 from: cloud_madcim to: e3b29db8_train-app_1 
+{"ts":1789595298,"util":{"A100":0,"H100":1},"bmap":"1100","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_train-app_1 Order: c7698069-2148-44da-9c8b-57e367552241 grow 1.000 of A100: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 24aa0334-146a-48b9-ac6f-892e4cbe30b2 shrink 1.000   @: 0.500 with A100_0001
+2026-09-16 21:48:18 TRACE | node: A100_0001 from: cloud_madcim to: e3b29db8_train-app_1 
+{"ts":1789595298,"util":{"A100":0.5,"H100":1},"bmap":"1110","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+{"ts":1789595300,"util":{"A100":0.5,"H100":1},"bmap":"1110","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_llm-infer-app_1 Order: 9c357344-a5c4-41dd-bddf-54d864782dbb grow 1.000 of A100: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 692718ea-b1de-4875-82ab-5974fddc3cc8 shrink 1.000   @: 0.500 with A100_0002
+2026-09-16 21:48:20 TRACE | node: A100_0002 from: cloud_madcim to: e3b29db8_llm-infer-app_1 
+{"ts":1789595300,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+{"ts":1789595300,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.501,"H100_0002":0.501}}
+{"ts":1789595359,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.501,"H100_0002":0.501}}
+[DEBUG] New trade AppEntityID: e3b29db8_batch-app_1 Order: 3ac12f07-86e0-43de-8890-575aca3ecefb shrink 1.000 of H100_0002: 
+[DEBUG] ---------- AppEntityID: e3b29db8_llm-infer-app_1 Order: b8c1b1a1-78c4-42bc-bfb3-44fafacabf45 grow 1.000   @: 0.501 with H100
+2026-09-16 21:49:20 TRACE | node: H100_0002 from: e3b29db8_batch-app_1 to: e3b29db8_llm-infer-app_1 
+{"ts":1789595360,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+{"ts":1789595365,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.501,"H100_0002":0.501}}
+{"ts":1789595375,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.501,"H100_0002":0.501}}
+{"ts":1789595426,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.501,"H100_0002":0.501}}
+{"ts":1789595426,"util":{"A100":1,"H100":1},"bmap":"1111","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_llm-infer-app_1 Order: 5f903327-5e2a-4d9e-a0cd-3db308216920 shrink 1.000 of A100_0002: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 692718ea-b1de-4875-82ab-5974fddc3cc8 grow 1.000   @: 0.500 with A100_0002
+2026-09-16 21:50:29 TRACE | node: A100_0002 from: e3b29db8_llm-infer-app_1 to: cloud_madcim 
+{"ts":1789595429,"util":{"A100":0.5,"H100":1},"bmap":"1110","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_llm-infer-app_1 Order: 421af24d-c1a0-462f-9cdc-506476b60f79 shrink 1.000 of H100_0002: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 1f943179-b4a1-4a21-9cf4-dedc27a5818f grow 1.000   @: 0.500 with H100_0002
+2026-09-16 21:50:29 TRACE | node: H100_0002 from: e3b29db8_llm-infer-app_1 to: cloud_madcim 
+{"ts":1789595429,"util":{"A100":0.5,"H100":0.5},"bmap":"1010","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_train-app_1 Order: d007cc9f-63a1-4f4e-89b7-5f99af99107a shrink 1.000 of H100_0001: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 49cd95e4-7896-4485-a0e8-f0ec41964c32 grow 1.000   @: 0.500 with H100_0001
+2026-09-16 21:51:03 TRACE | node: H100_0001 from: e3b29db8_train-app_1 to: cloud_madcim 
+{"ts":1789595463,"util":{"A100":0.5,"H100":0},"bmap":"0010","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+[DEBUG] New trade AppEntityID: e3b29db8_train-app_1 Order: 177f8e02-6495-4a3d-80d1-c6cb2797728f shrink 1.000 of A100_0001: 
+[DEBUG] ---------- AppEntityID: cloud_madcim Order: 24aa0334-146a-48b9-ac6f-892e4cbe30b2 grow 1.000   @: 0.500 with A100_0001
+2026-09-16 21:51:03 TRACE | node: A100_0001 from: e3b29db8_train-app_1 to: cloud_madcim 
+{"ts":1789595463,"util":{"A100":0,"H100":0},"bmap":"0000","prices":{"A100_0001":0.5,"A100_0002":0.5,"H100_0001":0.5,"H100_0002":0.5}}
+2026/09/16 21:48:14 API | POST /trade-orders/MASTER CreateTrade 221.815µs
+2026/09/16 21:48:14 API | POST /trade-orders/MASTER CreateTrade 134.949µs
+2026/09/16 21:48:14 API | POST /trade-orders/MASTER CreateTrade 114.474µs
+2026/09/16 21:48:14 API | POST /trade-orders/MASTER CreateTrade 369.959µs
+2026/09/16 21:48:14 API | POST /apps/create/e3b29db8_batch-app_1 CreateAppEntity 31.364µs
+2026/09/16 21:48:14 [TRACE] Processed order account=c447cf00-44be-453e-bbda-f867b9ae8570 order=157dd51c-dd36-47b0-9b17-c4683b29c7c5 job_book=H100 body_side=BUY price=351.017 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=1.000
+2026/09/16 21:48:14 [TRACE] Done trade[0] incoming_order=157dd51c-dd36-47b0-9b17-c4683b29c7c5 matched_order=157dd51c-dd36-47b0-9b17-c4683b29c7c5 owner=c447cf00-44be-453e-bbda-f867b9ae8570 side=BUY instrument=H100 qty=1.000 price=351.017
+2026/09/16 21:48:14 [TRACE] Done trade[1] incoming_order=157dd51c-dd36-47b0-9b17-c4683b29c7c5 matched_order=1f943179-b4a1-4a21-9cf4-dedc27a5818f owner=MASTER side=SELL instrument=H100_0002 qty=1.000 price=1.000
+2026/09/16 21:48:14 [TRACE] MASTER counterbid pre order=1f943179-b4a1-4a21-9cf4-dedc27a5818f instrument=H100_0002 maker_side=SELL counter_side=BUY trade_price=1.000 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:14 [TRACE] MASTER counterbid post order=1f943179-b4a1-4a21-9cf4-dedc27a5818f instrument=H100_0002 new_side=BUY trades=0 stored=true processed=0 left=0 bestBid=1.000 bestAsk=0.000
+2026/09/16 21:48:15 API | POST /trade-orders/c447cf00-44be-453e-bbda-f867b9ae8570 CreateTrade 9.446847ms
+2026/09/16 21:48:15 API | POST /apps/create/e3b29db8_train-app_1 CreateAppEntity 20.321µs
+2026/09/16 21:48:17 [TRACE] MREPLACE start order=1f943179-b4a1-4a21-9cf4-dedc27a5818f instrument=H100_0002 root_side=BUY req_side=BUY req_price=0.500 bestBid=1.000 bestAsk=0.000
+2026/09/16 21:48:17 [TRACE] MREPLACE end order=1f943179-b4a1-4a21-9cf4-dedc27a5818f instrument=H100_0002 root_side=BUY body_side=BUY body_price=0.500 bestBid=0.500 bestAsk=0.000
+2026/09/16 21:48:17 API | POST /trade-orders/MASTER/id/1f943179-b4a1-4a21-9cf4-dedc27a5818f ReplaceTradeOfId 558.124µs
+2026/09/16 21:48:17 [TRACE] MREPLACE start order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 instrument=A100_0001 root_side=SELL req_side=SELL req_price=0.500 bestBid=0.000 bestAsk=1.000
+2026/09/16 21:48:17 [TRACE] MREPLACE end order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 instrument=A100_0001 root_side=SELL body_side=SELL body_price=0.500 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:48:17 API | POST /trade-orders/MASTER/id/24aa0334-146a-48b9-ac6f-892e4cbe30b2 ReplaceTradeOfId 269.006µs
+2026/09/16 21:48:17 [TRACE] MREPLACE start order=49cd95e4-7896-4485-a0e8-f0ec41964c32 instrument=H100_0001 root_side=SELL req_side=SELL req_price=0.500 bestBid=0.000 bestAsk=1.000
+2026/09/16 21:48:17 [TRACE] MREPLACE end order=49cd95e4-7896-4485-a0e8-f0ec41964c32 instrument=H100_0001 root_side=SELL body_side=SELL body_price=0.500 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:48:17 API | POST /trade-orders/MASTER/id/49cd95e4-7896-4485-a0e8-f0ec41964c32 ReplaceTradeOfId 165.095µs
+2026/09/16 21:48:17 [TRACE] MREPLACE start order=692718ea-b1de-4875-82ab-5974fddc3cc8 instrument=A100_0002 root_side=SELL req_side=SELL req_price=0.500 bestBid=0.000 bestAsk=1.000
+2026/09/16 21:48:17 [TRACE] MREPLACE end order=692718ea-b1de-4875-82ab-5974fddc3cc8 instrument=A100_0002 root_side=SELL body_side=SELL body_price=0.500 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:48:17 API | POST /trade-orders/MASTER/id/692718ea-b1de-4875-82ab-5974fddc3cc8 ReplaceTradeOfId 142.478µs
+2026/09/16 21:48:17 API | POST /apps/create/e3b29db8_llm-infer-app_1 CreateAppEntity 26.07µs
+2026/09/16 21:48:18 [TRACE] Processed order account=5a2fc10d-5407-486b-84fb-f419f3056e08 order=d47fcb68-01b3-45c8-a1a0-d931a2812e85 job_book=H100 body_side=BUY price=19.975 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:18 [TRACE] Done trade[0] incoming_order=d47fcb68-01b3-45c8-a1a0-d931a2812e85 matched_order=d47fcb68-01b3-45c8-a1a0-d931a2812e85 owner=5a2fc10d-5407-486b-84fb-f419f3056e08 side=BUY instrument=H100 qty=1.000 price=19.975
+2026/09/16 21:48:18 [TRACE] Done trade[1] incoming_order=d47fcb68-01b3-45c8-a1a0-d931a2812e85 matched_order=49cd95e4-7896-4485-a0e8-f0ec41964c32 owner=MASTER side=SELL instrument=H100_0001 qty=1.000 price=0.500
+2026/09/16 21:48:18 [TRACE] MASTER counterbid pre order=49cd95e4-7896-4485-a0e8-f0ec41964c32 instrument=H100_0001 maker_side=SELL counter_side=BUY trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:18 [TRACE] MASTER counterbid post order=49cd95e4-7896-4485-a0e8-f0ec41964c32 instrument=H100_0001 new_side=BUY trades=0 stored=true processed=0 left=0 bestBid=0.500 bestAsk=0.000
+2026/09/16 21:48:18 API | POST /trade-orders/5a2fc10d-5407-486b-84fb-f419f3056e08 CreateTrade 3.379946ms
+2026/09/16 21:48:18 [TRACE] Processed order account=5a2fc10d-5407-486b-84fb-f419f3056e08 order=c7698069-2148-44da-9c8b-57e367552241 job_book=A100 body_side=BUY price=15.975 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:48:18 [TRACE] Done trade[0] incoming_order=c7698069-2148-44da-9c8b-57e367552241 matched_order=c7698069-2148-44da-9c8b-57e367552241 owner=5a2fc10d-5407-486b-84fb-f419f3056e08 side=BUY instrument=A100 qty=1.000 price=15.975
+2026/09/16 21:48:18 [TRACE] Done trade[1] incoming_order=c7698069-2148-44da-9c8b-57e367552241 matched_order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 owner=MASTER side=SELL instrument=A100_0001 qty=1.000 price=0.500
+2026/09/16 21:48:18 [TRACE] MASTER counterbid pre order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 instrument=A100_0001 maker_side=SELL counter_side=BUY trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:18 [TRACE] MASTER counterbid post order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 instrument=A100_0001 new_side=BUY trades=0 stored=true processed=0 left=0 bestBid=0.500 bestAsk=0.000
+2026/09/16 21:48:18 API | POST /trade-orders/5a2fc10d-5407-486b-84fb-f419f3056e08 CreateTrade 1.217484ms
+2026/09/16 21:48:20 API | POST /trade-orders/c447cf00-44be-453e-bbda-f867b9ae8570 CreateTrade 260.946µs
+2026/09/16 21:48:20 [TRACE] Processed order account=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 order=9c357344-a5c4-41dd-bddf-54d864782dbb job_book=A100 body_side=BUY price=0.501 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:20 [TRACE] Done trade[0] incoming_order=9c357344-a5c4-41dd-bddf-54d864782dbb matched_order=9c357344-a5c4-41dd-bddf-54d864782dbb owner=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 side=BUY instrument=A100 qty=1.000 price=0.501
+2026/09/16 21:48:20 [TRACE] Done trade[1] incoming_order=9c357344-a5c4-41dd-bddf-54d864782dbb matched_order=692718ea-b1de-4875-82ab-5974fddc3cc8 owner=MASTER side=SELL instrument=A100_0002 qty=1.000 price=0.500
+2026/09/16 21:48:20 [TRACE] MASTER counterbid pre order=692718ea-b1de-4875-82ab-5974fddc3cc8 instrument=A100_0002 maker_side=SELL counter_side=BUY trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:20 [TRACE] MASTER counterbid post order=692718ea-b1de-4875-82ab-5974fddc3cc8 instrument=A100_0002 new_side=BUY trades=0 stored=true processed=0 left=0 bestBid=0.500 bestAsk=0.000
+2026/09/16 21:48:20 API | POST /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 CreateTrade 3.914926ms
+2026/09/16 21:48:20 API | POST /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 CreateTrade 175.01µs
+2026/09/16 21:49:19 API | DELETE /trade-orders/c447cf00-44be-453e-bbda-f867b9ae8570/id/3fa9faa8-a842-4505-ae4a-7065b665f912 DeleteTradeOrderById 166.147µs
+2026/09/16 21:49:20 [TRACE] Processed order account=c447cf00-44be-453e-bbda-f867b9ae8570 order=3ac12f07-86e0-43de-8890-575aca3ecefb job_book=H100_0002 body_side=SELL price=0 trades=2 stored=false processed=1.000 left=0 bestBid=0.500 bestAsk=0.000
+2026/09/16 21:49:20 [TRACE] Done trade[0] incoming_order=3ac12f07-86e0-43de-8890-575aca3ecefb matched_order=3ac12f07-86e0-43de-8890-575aca3ecefb owner=c447cf00-44be-453e-bbda-f867b9ae8570 side=SELL instrument=H100_0002 qty=1.000 price=0
+2026/09/16 21:49:20 [TRACE] Done trade[1] incoming_order=3ac12f07-86e0-43de-8890-575aca3ecefb matched_order=b8c1b1a1-78c4-42bc-bfb3-44fafacabf45 owner=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 side=BUY instrument=H100 qty=1.000 price=0.501
+2026/09/16 21:49:20 API | POST /trade-orders/c447cf00-44be-453e-bbda-f867b9ae8570 CreateTrade 3.573585ms
+2026/09/16 21:49:25 API | POST /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 CreateTrade 105.603µs
+2026/09/16 21:49:35 API | POST /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 CreateTrade 251.875µs
+2026/09/16 21:50:26 API | DELETE /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2/id/5cdfc29d-0b8a-497f-9369-cdbba414b5cf DeleteTradeOrderById 114.544µs
+2026/09/16 21:50:26 API | DELETE /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2/id/dc747639-8eda-4e13-8ebc-92afa79f0ef4 DeleteTradeOrderById 99.817µs
+2026/09/16 21:50:29 [TRACE] Processed order account=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 order=5f903327-5e2a-4d9e-a0cd-3db308216920 job_book=A100_0002 body_side=SELL price=0 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:50:29 [TRACE] Done trade[0] incoming_order=5f903327-5e2a-4d9e-a0cd-3db308216920 matched_order=5f903327-5e2a-4d9e-a0cd-3db308216920 owner=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 side=SELL instrument=A100_0002 qty=1.000 price=0
+2026/09/16 21:50:29 [TRACE] Done trade[1] incoming_order=5f903327-5e2a-4d9e-a0cd-3db308216920 matched_order=692718ea-b1de-4875-82ab-5974fddc3cc8 owner=MASTER side=BUY instrument=A100_0002 qty=1.000 price=0.500
+2026/09/16 21:50:29 [TRACE] MASTER counterbid pre order=692718ea-b1de-4875-82ab-5974fddc3cc8 instrument=A100_0002 maker_side=BUY counter_side=SELL trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:50:29 [TRACE] MASTER counterbid post order=692718ea-b1de-4875-82ab-5974fddc3cc8 instrument=A100_0002 new_side=SELL trades=0 stored=true processed=0 left=0 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:50:29 API | POST /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 CreateTrade 4.862404ms
+2026/09/16 21:50:29 [TRACE] Processed order account=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 order=421af24d-c1a0-462f-9cdc-506476b60f79 job_book=H100_0002 body_side=SELL price=0 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:50:29 [TRACE] Done trade[0] incoming_order=421af24d-c1a0-462f-9cdc-506476b60f79 matched_order=421af24d-c1a0-462f-9cdc-506476b60f79 owner=3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 side=SELL instrument=H100_0002 qty=1.000 price=0
+2026/09/16 21:50:29 [TRACE] Done trade[1] incoming_order=421af24d-c1a0-462f-9cdc-506476b60f79 matched_order=1f943179-b4a1-4a21-9cf4-dedc27a5818f owner=MASTER side=BUY instrument=H100_0002 qty=1.000 price=0.500
+2026/09/16 21:50:29 [TRACE] MASTER counterbid pre order=1f943179-b4a1-4a21-9cf4-dedc27a5818f instrument=H100_0002 maker_side=BUY counter_side=SELL trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:50:29 [TRACE] MASTER counterbid post order=1f943179-b4a1-4a21-9cf4-dedc27a5818f instrument=H100_0002 new_side=SELL trades=0 stored=true processed=0 left=0 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:50:29 API | POST /trade-orders/3fb3691a-6dde-40c0-a26a-3b3f14aa8ed2 CreateTrade 2.120322ms
+2026/09/16 21:51:03 [TRACE] Processed order account=5a2fc10d-5407-486b-84fb-f419f3056e08 order=d007cc9f-63a1-4f4e-89b7-5f99af99107a job_book=H100_0001 body_side=SELL price=0 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:51:03 [TRACE] Done trade[0] incoming_order=d007cc9f-63a1-4f4e-89b7-5f99af99107a matched_order=d007cc9f-63a1-4f4e-89b7-5f99af99107a owner=5a2fc10d-5407-486b-84fb-f419f3056e08 side=SELL instrument=H100_0001 qty=1.000 price=0
+2026/09/16 21:51:03 [TRACE] Done trade[1] incoming_order=d007cc9f-63a1-4f4e-89b7-5f99af99107a matched_order=49cd95e4-7896-4485-a0e8-f0ec41964c32 owner=MASTER side=BUY instrument=H100_0001 qty=1.000 price=0.500
+2026/09/16 21:51:03 [TRACE] MASTER counterbid pre order=49cd95e4-7896-4485-a0e8-f0ec41964c32 instrument=H100_0001 maker_side=BUY counter_side=SELL trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:51:03 [TRACE] MASTER counterbid post order=49cd95e4-7896-4485-a0e8-f0ec41964c32 instrument=H100_0001 new_side=SELL trades=0 stored=true processed=0 left=0 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:51:03 API | POST /trade-orders/5a2fc10d-5407-486b-84fb-f419f3056e08 CreateTrade 4.515438ms
+2026/09/16 21:51:03 [TRACE] Processed order account=5a2fc10d-5407-486b-84fb-f419f3056e08 order=177f8e02-6495-4a3d-80d1-c6cb2797728f job_book=A100_0001 body_side=SELL price=0 trades=2 stored=false processed=1.000 left=0 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:51:03 [TRACE] Done trade[0] incoming_order=177f8e02-6495-4a3d-80d1-c6cb2797728f matched_order=177f8e02-6495-4a3d-80d1-c6cb2797728f owner=5a2fc10d-5407-486b-84fb-f419f3056e08 side=SELL instrument=A100_0001 qty=1.000 price=0
+2026/09/16 21:51:03 [TRACE] Done trade[1] incoming_order=177f8e02-6495-4a3d-80d1-c6cb2797728f matched_order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 owner=MASTER side=BUY instrument=A100_0001 qty=1.000 price=0.500
+2026/09/16 21:51:03 [TRACE] MASTER counterbid pre order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 instrument=A100_0001 maker_side=BUY counter_side=SELL trade_price=0.500 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:51:03 [TRACE] MASTER counterbid post order=24aa0334-146a-48b9-ac6f-892e4cbe30b2 instrument=A100_0001 new_side=SELL trades=0 stored=true processed=0 left=0 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:51:03 API | POST /trade-orders/5a2fc10d-5407-486b-84fb-f419f3056e08 CreateTrade 1.600359ms
+===== end docker logs exchange_app =====
+
+===== docker logs e3b29db8_batch-app_1 =====
+[BatchSLOSimulator]
+Start Time : 2
+Interval : 1
+Tick     : 0
+State    : 0
+closeSim : false
+ea_is_up : false
+legacy   : true
+work2dof : 59.000000
+deadline : 109
+penalty  : 0.878256
+missPenaltyCoeff : 0.200000
+runtimeReconfigScale : 1.000000
+pricingReconfigScale : 1.000000
+budget   : 1506.000000
+[Check 4 event]
+[Scan event]
+{"ts":1789595295006,"event":"add","machine":"H100_0002"}
+Adding Node H100_0002 with Locality:  relative to 
+{"ts":1789595296997,"event":"reconfig_start","machine":"H100_0002","reason":"node_added"}
+added: H100_0002, scale_out: 0, scale_up: 0, socket: 0, numa: 0
+{"ts":1789595298999,"event":"reconfig_end","machine":"H100_0002","reason":"completed"}
+{"ts":1789595360897,"event":"remove","machine":"H100_0002"}
+removed:  H100_0002
+{"completed_fraction":1,"exec_time":63,"slo_pass":true,"slo_rate":1,"start_time":2,"total_work_required":59,"work_done":59}
+2026/09/16 21:48:14 trace=1ed7a16ffa4311666789ab4e1b7eb8a3 span=fa55c85ed8c4765b remote=false valid=true
+2026/09/16 21:48:14 [EA enqueue] app=e3b29db8_batch-app_1 node=H100 locality=Anywhere relto=
+2026/09/16 21:48:14 [EA processGrow] app=e3b29db8_batch-app_1 items=1
+2026/09/16 21:48:14 [EA processGrow] node=H100 locality=Anywhere relto=
+2026/09/16 21:48:14 [batch-app pricing] gs=GROW node=H100 market=1.000 gap=59.000 marginal=59.000 value=353.017 reconf=2.000 price=351.017
+2026/09/16 21:48:14 [EA processGrow] computed price node=H100 price=351.017 bestBid=0.000 bestAsk=1.000
+2026/09/16 21:48:14 [TRACE] Submitting Buy for H100 locality: Anywhere, relto: , at price 351.017110
+2026/09/16 21:48:15 [DEBUG] Added H100_0002 to holdings with 
+2026/09/16 21:48:15 [ea state] app=e3b29db8_batch-app_1 reason=grow_success holdings=[H100_0002{bid=1.000,ask=0.000,shrk=false,prot_ms=999}]
+2026/09/16 21:48:16 In state 0 with tick at 0 and cluster size at 0
+2026/09/16 21:48:16 [2026-09-16 21:48:16] TRACE | CurrClustTput:0.000 CurrClustSpend:1.000
+2026/09/16 21:48:16 [batchslo_fsm state] reason=node_added tick=0 state=1 nodes=[H100_0002] grow_blk=false reconfig=[H100_0002] work2do=59.000 deadline=108 budget=1505.000 completed=0.000
+2026/09/16 21:48:17 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:17 In state 1 with tick at 1 and cluster size at 1
+2026/09/16 21:48:17 [2026-09-16 21:48:17] TRACE | CurrClustTput:0.000 CurrClustSpend:0.500
+2026/09/16 21:48:18 In state 1 with tick at 2 and cluster size at 1
+2026/09/16 21:48:18 [2026-09-16 21:48:18] TRACE | CurrClustTput:0.000 CurrClustSpend:0.500
+2026/09/16 21:48:20 [EA enqueue] app=e3b29db8_batch-app_1 node=H100 locality=Anywhere relto=
+2026/09/16 21:48:20 [EA processGrow] app=e3b29db8_batch-app_1 items=1
+2026/09/16 21:48:20 [EA processGrow] node=H100 locality=Anywhere relto=
+2026/09/16 21:48:20 In state 1 with tick at 3 and cluster size at 1
+2026/09/16 21:48:20 [2026-09-16 21:48:20] TRACE | CurrClustTput:1.000 CurrClustSpend:0.500
+2026/09/16 21:48:20 [batch-app pricing] gs=GROW node=H100 market=1.000 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:20 [EA processGrow] computed price node=H100 price=0.010 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:20 [TRACE] Submitting Buy for H100 locality: Anywhere, relto: , at price 0.010000
+2026/09/16 21:48:20 [batch-app pricing] gs=GROW node=H100 market=0.010 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:20 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.500 gap=0.000 marginal=58.000 value=352.139 reconf=2.000 price=351.139
+2026/09/16 21:48:20 [DEBUG] Considering 351.138853 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:20 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:20 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=58.000 value=352.139 reconf=2.000 price=351.137
+2026/09/16 21:48:20 [DEBUG] Considering 351.136853 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:21 In state 1 with tick at 4 and cluster size at 1
+2026/09/16 21:48:21 [2026-09-16 21:48:21] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:22 In state 1 with tick at 5 and cluster size at 1
+2026/09/16 21:48:22 [2026-09-16 21:48:22] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:23 In state 1 with tick at 6 and cluster size at 1
+2026/09/16 21:48:23 [2026-09-16 21:48:23] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:23 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:23 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=55.000 value=349.504 reconf=2.000 price=348.502
+2026/09/16 21:48:23 [DEBUG] Considering 348.502085 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:24 In state 1 with tick at 7 and cluster size at 1
+2026/09/16 21:48:24 [2026-09-16 21:48:24] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:25 In state 1 with tick at 8 and cluster size at 1
+2026/09/16 21:48:25 [2026-09-16 21:48:25] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:26 In state 1 with tick at 9 and cluster size at 1
+2026/09/16 21:48:26 [2026-09-16 21:48:26] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:26 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:26 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=52.000 value=346.869 reconf=2.000 price=345.867
+2026/09/16 21:48:26 [DEBUG] Considering 345.867317 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:27 In state 1 with tick at 10 and cluster size at 1
+2026/09/16 21:48:27 [2026-09-16 21:48:27] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:28 In state 1 with tick at 11 and cluster size at 1
+2026/09/16 21:48:28 [2026-09-16 21:48:28] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:29 In state 1 with tick at 12 and cluster size at 1
+2026/09/16 21:48:29 [2026-09-16 21:48:29] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:29 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:29 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=49.000 value=344.235 reconf=2.000 price=343.233
+2026/09/16 21:48:29 [DEBUG] Considering 343.232549 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:30 In state 1 with tick at 13 and cluster size at 1
+2026/09/16 21:48:30 [2026-09-16 21:48:30] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:31 In state 1 with tick at 14 and cluster size at 1
+2026/09/16 21:48:31 [2026-09-16 21:48:31] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:32 In state 1 with tick at 15 and cluster size at 1
+2026/09/16 21:48:32 [2026-09-16 21:48:32] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:32 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:32 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=46.000 value=341.600 reconf=2.000 price=340.598
+2026/09/16 21:48:32 [DEBUG] Considering 340.597780 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:33 In state 1 with tick at 16 and cluster size at 1
+2026/09/16 21:48:33 [2026-09-16 21:48:33] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:34 In state 1 with tick at 17 and cluster size at 1
+2026/09/16 21:48:34 [2026-09-16 21:48:34] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:35 In state 1 with tick at 18 and cluster size at 1
+2026/09/16 21:48:35 [2026-09-16 21:48:35] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:35 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:35 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=43.000 value=338.965 reconf=2.000 price=337.963
+2026/09/16 21:48:35 [DEBUG] Considering 337.963012 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:36 In state 1 with tick at 19 and cluster size at 1
+2026/09/16 21:48:36 [2026-09-16 21:48:36] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:37 In state 1 with tick at 20 and cluster size at 1
+2026/09/16 21:48:37 [2026-09-16 21:48:37] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:38 In state 1 with tick at 21 and cluster size at 1
+2026/09/16 21:48:38 [2026-09-16 21:48:38] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:38 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:38 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=40.000 value=336.330 reconf=2.000 price=335.328
+2026/09/16 21:48:38 [DEBUG] Considering 335.328244 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:39 In state 1 with tick at 22 and cluster size at 1
+2026/09/16 21:48:39 [2026-09-16 21:48:39] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:40 In state 1 with tick at 23 and cluster size at 1
+2026/09/16 21:48:40 [2026-09-16 21:48:40] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:41 In state 1 with tick at 24 and cluster size at 1
+2026/09/16 21:48:41 [2026-09-16 21:48:41] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:41 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:41 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=37.000 value=333.695 reconf=2.000 price=332.693
+2026/09/16 21:48:41 [DEBUG] Considering 332.693475 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:42 In state 1 with tick at 25 and cluster size at 1
+2026/09/16 21:48:42 [2026-09-16 21:48:42] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:43 In state 1 with tick at 26 and cluster size at 1
+2026/09/16 21:48:43 [2026-09-16 21:48:43] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:44 In state 1 with tick at 27 and cluster size at 1
+2026/09/16 21:48:44 [2026-09-16 21:48:44] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:44 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:44 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=34.000 value=331.061 reconf=2.000 price=330.059
+2026/09/16 21:48:44 [DEBUG] Considering 330.058707 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:45 In state 1 with tick at 28 and cluster size at 1
+2026/09/16 21:48:45 [2026-09-16 21:48:45] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:46 In state 1 with tick at 29 and cluster size at 1
+2026/09/16 21:48:46 [2026-09-16 21:48:46] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:47 In state 1 with tick at 30 and cluster size at 1
+2026/09/16 21:48:47 [2026-09-16 21:48:47] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:47 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:47 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=31.000 value=328.426 reconf=2.000 price=327.424
+2026/09/16 21:48:47 [DEBUG] Considering 327.423939 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:48 In state 1 with tick at 31 and cluster size at 1
+2026/09/16 21:48:48 [2026-09-16 21:48:48] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:49 In state 1 with tick at 32 and cluster size at 1
+2026/09/16 21:48:49 [2026-09-16 21:48:49] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:50 In state 1 with tick at 33 and cluster size at 1
+2026/09/16 21:48:50 [2026-09-16 21:48:50] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:50 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:50 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=28.000 value=325.791 reconf=2.000 price=324.789
+2026/09/16 21:48:50 [DEBUG] Considering 324.789171 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:51 In state 1 with tick at 34 and cluster size at 1
+2026/09/16 21:48:51 [2026-09-16 21:48:51] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:52 In state 1 with tick at 35 and cluster size at 1
+2026/09/16 21:48:52 [2026-09-16 21:48:52] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:53 In state 1 with tick at 36 and cluster size at 1
+2026/09/16 21:48:53 [2026-09-16 21:48:53] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:53 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:53 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=25.000 value=323.156 reconf=2.000 price=322.154
+2026/09/16 21:48:53 [DEBUG] Considering 322.154402 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:54 In state 1 with tick at 37 and cluster size at 1
+2026/09/16 21:48:54 [2026-09-16 21:48:54] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:55 In state 1 with tick at 38 and cluster size at 1
+2026/09/16 21:48:55 [2026-09-16 21:48:55] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:56 In state 1 with tick at 39 and cluster size at 1
+2026/09/16 21:48:56 [2026-09-16 21:48:56] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:56 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:56 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=22.000 value=320.522 reconf=2.000 price=319.520
+2026/09/16 21:48:56 [DEBUG] Considering 319.519634 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:48:57 In state 1 with tick at 40 and cluster size at 1
+2026/09/16 21:48:57 [2026-09-16 21:48:57] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:58 In state 1 with tick at 41 and cluster size at 1
+2026/09/16 21:48:58 [2026-09-16 21:48:58] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:59 In state 1 with tick at 42 and cluster size at 1
+2026/09/16 21:48:59 [2026-09-16 21:48:59] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:48:59 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:48:59 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=19.000 value=317.887 reconf=2.000 price=316.885
+2026/09/16 21:48:59 [DEBUG] Considering 316.884866 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:00 In state 1 with tick at 43 and cluster size at 1
+2026/09/16 21:49:00 [2026-09-16 21:49:00] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:01 In state 1 with tick at 44 and cluster size at 1
+2026/09/16 21:49:01 [2026-09-16 21:49:01] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:02 In state 1 with tick at 45 and cluster size at 1
+2026/09/16 21:49:02 [2026-09-16 21:49:02] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:02 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:02 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=16.000 value=315.252 reconf=2.000 price=314.250
+2026/09/16 21:49:02 [DEBUG] Considering 314.250097 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:03 In state 1 with tick at 46 and cluster size at 1
+2026/09/16 21:49:03 [2026-09-16 21:49:03] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:04 In state 1 with tick at 47 and cluster size at 1
+2026/09/16 21:49:04 [2026-09-16 21:49:04] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:05 In state 1 with tick at 48 and cluster size at 1
+2026/09/16 21:49:05 [2026-09-16 21:49:05] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:05 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:05 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=13.000 value=312.617 reconf=2.000 price=311.615
+2026/09/16 21:49:05 [DEBUG] Considering 311.615329 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:06 In state 1 with tick at 49 and cluster size at 1
+2026/09/16 21:49:06 [2026-09-16 21:49:06] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:07 In state 1 with tick at 50 and cluster size at 1
+2026/09/16 21:49:07 [2026-09-16 21:49:07] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:08 In state 1 with tick at 51 and cluster size at 1
+2026/09/16 21:49:08 [2026-09-16 21:49:08] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:08 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:08 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=10.000 value=309.983 reconf=2.000 price=308.981
+2026/09/16 21:49:08 [DEBUG] Considering 308.980561 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:09 In state 1 with tick at 52 and cluster size at 1
+2026/09/16 21:49:09 [2026-09-16 21:49:09] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:10 In state 1 with tick at 53 and cluster size at 1
+2026/09/16 21:49:10 [2026-09-16 21:49:10] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:11 In state 1 with tick at 54 and cluster size at 1
+2026/09/16 21:49:11 [2026-09-16 21:49:11] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:11 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:11 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=7.000 value=307.348 reconf=2.000 price=306.346
+2026/09/16 21:49:11 [DEBUG] Considering 306.345793 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:12 In state 1 with tick at 55 and cluster size at 1
+2026/09/16 21:49:12 [2026-09-16 21:49:12] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:13 In state 1 with tick at 56 and cluster size at 1
+2026/09/16 21:49:13 [2026-09-16 21:49:13] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:14 In state 1 with tick at 57 and cluster size at 1
+2026/09/16 21:49:14 [2026-09-16 21:49:14] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:14 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:14 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=4.000 value=304.713 reconf=2.000 price=303.711
+2026/09/16 21:49:14 [DEBUG] Considering 303.711024 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:15 In state 1 with tick at 58 and cluster size at 1
+2026/09/16 21:49:15 [2026-09-16 21:49:15] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:16 In state 1 with tick at 59 and cluster size at 1
+2026/09/16 21:49:16 [2026-09-16 21:49:16] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:17 In state 1 with tick at 60 and cluster size at 1
+2026/09/16 21:49:17 [2026-09-16 21:49:17] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:17 [batch-app pricing] gs=GROW node=H100 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:17 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=1.000 value=302.078 reconf=2.000 price=301.076
+2026/09/16 21:49:17 [DEBUG] Considering 301.076256 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:18 In state 1 with tick at 61 and cluster size at 1
+2026/09/16 21:49:18 [2026-09-16 21:49:18] TRACE | CurrClustTput:1.000 CurrClustSpend:0.501
+2026/09/16 21:49:19 [batchslo_fsm state] reason=done_before_shrink tick=62 state=2 nodes=[H100_0002] grow_blk=true reconfig=[] work2do=0.000 deadline=47 budget=1474.442 completed=59.000
+2026/09/16 21:49:19 [simulator] cancelling open orders:
+2026/09/16 21:49:19 [TRACE] Cancelling oldPrice: 0.010000, node: H100, pubid: 3fa9faa8-a842-4505-ae4a-7065b665f912
+2026/09/16 21:49:20 [batch-app pricing] gs=SHRINK node=H100_0002 market=0.501 gap=0.000 marginal=0.000 value=0.000 reconf=2.000 price=0.010
+2026/09/16 21:49:20 [DEBUG] Considering 0.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0002
+2026/09/16 21:49:20 [ea state] app=e3b29db8_batch-app_1 reason=auto_shrink_marked holdings=[H100_0002{bid=0.501,ask=0.000,shrk=true,prot_ms=0}]
+2026/09/16 21:49:20 [DEBUG] Submitting MARKET SELL for H100_0002
+2026/09/16 21:49:20 [DEBUG] Removed H100_0002 from holdings
+2026/09/16 21:49:20 [ea state] app=e3b29db8_batch-app_1 reason=shrink_success holdings=[]
+2026/09/16 21:49:22 [batchslo_fsm] shrinking node: H100_0002
+2026/09/16 21:49:22 [simulator] shrinking node: H100_0002
+2026/09/16 21:49:22 [EA enqueue] app=e3b29db8_batch-app_1 node=H100_0002 locality= relto=
+2026/09/16 21:49:22 [EA processShrink] skipping H100_0002: no longer in holdings
+2026/09/16 21:49:22 In state 2 with tick at 62 and cluster size at 1
+2026/09/16 21:49:22 [2026-09-16 21:49:22] TRACE | CurrClustTput:1.000 CurrClustSpend:0.000
+2026/09/16 21:49:22 [batchslo_fsm state] reason=node_removed tick=62 state=5 nodes=[] grow_blk=true reconfig=[] work2do=0.000 deadline=46 budget=1474.442 completed=59.000
+2026/09/16 21:49:23 In state 5 with tick at 63 and cluster size at 0
+2026/09/16 21:49:23 [2026-09-16 21:49:23] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000
+===== end docker logs e3b29db8_batch-app_1 =====
+
+===== docker logs e3b29db8_llm-infer-app_1 =====
+[LLMInferSimulator]
+Start Time : 3
+Interval : 1
+Tick     : 0
+State    : 0
+closeSim : false
+ea_is_up : false
+legacy   : false
+work2do  : 0.000000
+deadline : 14
+penalty  : 0.502265
+latency  : 29.897034
+latencyTarget : 30.000000
+runtimeReconfigScale : 1.000000
+pricingReconfigScale : 1.000000
+budget   : 1001.000000
+[Check 4 event]
+[Scan event]
+{"ts":1789595300470,"event":"add","machine":"A100_0002"}
+Adding Node A100_0002 with Locality:  relative to 
+{"ts":1789595300471,"event":"reconfig_start","machine":"A100_0002","reason":"node_added"}
+added: A100_0002, scale_out: 0, scale_up: 0, socket: 0, numa: 0
+{"ts":1789595301714,"event":"reconfig_end","machine":"A100_0002","reason":"completed"}
+{"ts":1789595360896,"event":"add","machine":"H100_0002"}
+Adding Node H100_0002 with Locality:  relative to 
+{"ts":1789595360897,"event":"reconfig_start","machine":"H100_0002","reason":"node_added"}
+added: H100_0002, scale_out: 1, scale_up: 1, socket: 1, numa: 1
+{"ts":1789595361814,"event":"reconfig_end","machine":"H100_0002","reason":"completed"}
+processing shrink for A100_0002 whos sip is :false
+{"exec_time":101,"latency_target":30,"slo_pass":true,"slo_rate":1,"slo_windows_total":72,"slo_windows_within_target":72,"start_time":3,"within_target_fraction":1,"work_done":99612}
+{"ts":1789595429698,"event":"remove","machine":"A100_0002"}
+removed:  A100_0002
+processing shrink for H100_0002 whos sip is :false
+{"ts":1789595429701,"event":"remove","machine":"H100_0002"}
+removed:  H100_0002
+2026/09/16 21:48:17 Loading infer trace from local cache: /src/AzureLLMInferenceTrace_code_1week.csv
+2026/09/16 21:48:17 row 4800 (rand+0) ContextTokens 7683, Generated Tokens 11
+2026/09/16 21:48:17 row 4803 (rand+3) ContextTokens 4298, Generated Tokens 1
+2026/09/16 21:48:20 In state 0 with tick at 0 and cluster size at 0
+2026/09/16 21:48:20 [2026-09-16 21:48:20] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000 Work2Do:0.769
+2026/09/16 21:48:20 [llm-telemetry] frame refresh failed: market book A100: Get "http://exchange_app:4000/order-books/A100": context deadline exceeded
+2026/09/16 21:48:20 [TRACE] Submitting Buy for A100 locality: Anywhere, relto: , at price 0.501000
+2026/09/16 21:48:20 [DEBUG] Added A100_0002 to holdings with 
+2026/09/16 21:48:20 [ea state] app=e3b29db8_llm-infer-app_1 reason=grow_success holdings=[A100_0002{bid=0.500,ask=0.000,shrk=false,prot_ms=999}]
+2026/09/16 21:48:20 [TRACE] Submitting Buy for H100 locality: Anywhere, relto: , at price 0.501000
+2026/09/16 21:48:21 In state 1 with tick at 1 and cluster size at 1
+2026/09/16 21:48:21 [2026-09-16 21:48:21] TRACE | CurrClustTput:0.000 CurrClustSpend:0.500 Work2Do:7.058
+2026/09/16 21:48:22 In state 1 with tick at 2 and cluster size at 1
+2026/09/16 21:48:22 [2026-09-16 21:48:22] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:7.416
+2026/09/16 21:48:24 In state 1 with tick at 3 and cluster size at 1
+2026/09/16 21:48:24 [2026-09-16 21:48:24] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:16.158
+2026/09/16 21:48:25 In state 1 with tick at 4 and cluster size at 1
+2026/09/16 21:48:25 [2026-09-16 21:48:25] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:29.374
+2026/09/16 21:48:26 In state 1 with tick at 5 and cluster size at 1
+2026/09/16 21:48:26 [2026-09-16 21:48:26] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:30.700
+2026/09/16 21:48:27 In state 1 with tick at 6 and cluster size at 1
+2026/09/16 21:48:27 [2026-09-16 21:48:27] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:32.953
+2026/09/16 21:48:29 In state 1 with tick at 7 and cluster size at 1
+2026/09/16 21:48:29 [2026-09-16 21:48:29] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:40.729
+2026/09/16 21:48:30 In state 1 with tick at 8 and cluster size at 1
+2026/09/16 21:48:30 [2026-09-16 21:48:30] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:60.355
+2026/09/16 21:48:31 In state 1 with tick at 9 and cluster size at 1
+2026/09/16 21:48:31 [2026-09-16 21:48:31] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:64.475
+2026/09/16 21:48:32 In state 1 with tick at 10 and cluster size at 1
+2026/09/16 21:48:32 [2026-09-16 21:48:32] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:59.175
+2026/09/16 21:48:34 In state 1 with tick at 11 and cluster size at 1
+2026/09/16 21:48:34 [2026-09-16 21:48:34] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:81.525
+2026/09/16 21:48:35 In state 1 with tick at 12 and cluster size at 1
+2026/09/16 21:48:35 [2026-09-16 21:48:35] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:65.903
+2026/09/16 21:48:36 In state 1 with tick at 13 and cluster size at 1
+2026/09/16 21:48:36 [2026-09-16 21:48:36] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:72.745
+2026/09/16 21:48:37 In state 1 with tick at 14 and cluster size at 1
+2026/09/16 21:48:37 [2026-09-16 21:48:37] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:68.215
+2026/09/16 21:48:39 In state 1 with tick at 15 and cluster size at 1
+2026/09/16 21:48:39 [2026-09-16 21:48:39] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:88.949
+2026/09/16 21:48:40 In state 1 with tick at 16 and cluster size at 1
+2026/09/16 21:48:40 [2026-09-16 21:48:40] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:110.460
+2026/09/16 21:48:41 In state 1 with tick at 17 and cluster size at 1
+2026/09/16 21:48:41 [2026-09-16 21:48:41] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:127.815
+2026/09/16 21:48:42 In state 1 with tick at 18 and cluster size at 1
+2026/09/16 21:48:42 [2026-09-16 21:48:42] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:157.394
+2026/09/16 21:48:44 In state 1 with tick at 19 and cluster size at 1
+2026/09/16 21:48:44 [2026-09-16 21:48:44] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:160.637
+2026/09/16 21:48:45 In state 1 with tick at 20 and cluster size at 1
+2026/09/16 21:48:45 [2026-09-16 21:48:45] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:190.823
+2026/09/16 21:48:46 In state 1 with tick at 21 and cluster size at 1
+2026/09/16 21:48:46 [2026-09-16 21:48:46] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:236.280
+2026/09/16 21:48:48 In state 1 with tick at 22 and cluster size at 1
+2026/09/16 21:48:48 [2026-09-16 21:48:48] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:251.509
+2026/09/16 21:48:49 In state 1 with tick at 23 and cluster size at 1
+2026/09/16 21:48:49 [2026-09-16 21:48:49] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:272.503
+2026/09/16 21:48:50 In state 1 with tick at 24 and cluster size at 1
+2026/09/16 21:48:50 [2026-09-16 21:48:50] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:330.517
+2026/09/16 21:48:51 In state 1 with tick at 25 and cluster size at 1
+2026/09/16 21:48:51 [2026-09-16 21:48:51] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:354.758
+2026/09/16 21:48:53 In state 1 with tick at 26 and cluster size at 1
+2026/09/16 21:48:53 [2026-09-16 21:48:53] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:376.068
+2026/09/16 21:48:54 In state 1 with tick at 27 and cluster size at 1
+2026/09/16 21:48:54 [2026-09-16 21:48:54] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:431.514
+2026/09/16 21:48:55 In state 1 with tick at 28 and cluster size at 1
+2026/09/16 21:48:55 [2026-09-16 21:48:55] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:486.437
+2026/09/16 21:48:56 In state 1 with tick at 29 and cluster size at 1
+2026/09/16 21:48:56 [2026-09-16 21:48:56] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:430.173
+2026/09/16 21:48:58 In state 1 with tick at 30 and cluster size at 1
+2026/09/16 21:48:58 [2026-09-16 21:48:58] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:330.173
+2026/09/16 21:48:59 In state 1 with tick at 31 and cluster size at 1
+2026/09/16 21:48:59 [2026-09-16 21:48:59] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:413.207
+2026/09/16 21:49:00 In state 1 with tick at 32 and cluster size at 1
+2026/09/16 21:49:00 [2026-09-16 21:49:00] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:541.471
+2026/09/16 21:49:01 In state 1 with tick at 33 and cluster size at 1
+2026/09/16 21:49:01 [2026-09-16 21:49:01] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:631.503
+2026/09/16 21:49:03 In state 1 with tick at 34 and cluster size at 1
+2026/09/16 21:49:03 [2026-09-16 21:49:03] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:720.892
+2026/09/16 21:49:04 In state 1 with tick at 35 and cluster size at 1
+2026/09/16 21:49:04 [2026-09-16 21:49:04] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:860.263
+2026/09/16 21:49:05 In state 1 with tick at 36 and cluster size at 1
+2026/09/16 21:49:05 [2026-09-16 21:49:05] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:993.182
+2026/09/16 21:49:06 In state 1 with tick at 37 and cluster size at 1
+2026/09/16 21:49:06 [2026-09-16 21:49:06] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1129.625
+2026/09/16 21:49:08 In state 1 with tick at 38 and cluster size at 1
+2026/09/16 21:49:08 [2026-09-16 21:49:08] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1227.636
+2026/09/16 21:49:09 In state 1 with tick at 39 and cluster size at 1
+2026/09/16 21:49:09 [2026-09-16 21:49:09] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1362.735
+2026/09/16 21:49:10 In state 1 with tick at 40 and cluster size at 1
+2026/09/16 21:49:10 [2026-09-16 21:49:10] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1462.279
+2026/09/16 21:49:11 In state 1 with tick at 41 and cluster size at 1
+2026/09/16 21:49:11 [2026-09-16 21:49:11] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1585.517
+2026/09/16 21:49:13 In state 1 with tick at 42 and cluster size at 1
+2026/09/16 21:49:13 [2026-09-16 21:49:13] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1585.305
+2026/09/16 21:49:14 In state 1 with tick at 43 and cluster size at 1
+2026/09/16 21:49:14 [2026-09-16 21:49:14] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1485.305
+2026/09/16 21:49:15 In state 1 with tick at 44 and cluster size at 1
+2026/09/16 21:49:15 [2026-09-16 21:49:15] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1665.159
+2026/09/16 21:49:16 In state 1 with tick at 45 and cluster size at 1
+2026/09/16 21:49:16 [2026-09-16 21:49:16] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:1841.323
+2026/09/16 21:49:18 In state 1 with tick at 46 and cluster size at 1
+2026/09/16 21:49:18 [2026-09-16 21:49:18] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:2010.556
+2026/09/16 21:49:19 In state 1 with tick at 47 and cluster size at 1
+2026/09/16 21:49:19 [2026-09-16 21:49:19] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:2231.471
+2026/09/16 21:49:20 In state 1 with tick at 48 and cluster size at 1
+2026/09/16 21:49:20 [2026-09-16 21:49:20] TRACE | CurrClustTput:100.000 CurrClustSpend:0.500 Work2Do:2440.598
+2026/09/16 21:49:20 [DEBUG] Added H100_0002 to holdings with Anywhere
+2026/09/16 21:49:20 [ea state] app=e3b29db8_llm-infer-app_1 reason=grow_success holdings=[A100_0002{bid=0.500,ask=0.000,shrk=false,prot_ms=0} H100_0002{bid=0.500,ask=0.000,shrk=false,prot_ms=999}]
+2026/09/16 21:49:21 In state 1 with tick at 49 and cluster size at 2
+2026/09/16 21:49:21 [2026-09-16 21:49:21] TRACE | CurrClustTput:0.000 CurrClustSpend:1.000 Work2Do:2698.797
+2026/09/16 21:49:23 In state 1 with tick at 50 and cluster size at 2
+2026/09/16 21:49:23 [2026-09-16 21:49:23] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2736.084
+2026/09/16 21:49:24 In state 1 with tick at 51 and cluster size at 2
+2026/09/16 21:49:24 [2026-09-16 21:49:24] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2748.326
+2026/09/16 21:49:25 [TRACE] Submitting Buy for H100 locality: Anywhere, relto: , at price 0.501000
+2026/09/16 21:49:25 In state 1 with tick at 52 and cluster size at 2
+2026/09/16 21:49:25 [2026-09-16 21:49:25] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2690.437
+2026/09/16 21:49:26 In state 1 with tick at 53 and cluster size at 2
+2026/09/16 21:49:26 [2026-09-16 21:49:26] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2440.437
+2026/09/16 21:49:28 In state 1 with tick at 54 and cluster size at 2
+2026/09/16 21:49:28 [2026-09-16 21:49:28] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2531.871
+2026/09/16 21:49:29 In state 1 with tick at 55 and cluster size at 2
+2026/09/16 21:49:29 [2026-09-16 21:49:29] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2597.628
+2026/09/16 21:49:30 In state 1 with tick at 56 and cluster size at 2
+2026/09/16 21:49:30 [2026-09-16 21:49:30] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2720.528
+2026/09/16 21:49:31 In state 1 with tick at 57 and cluster size at 2
+2026/09/16 21:49:31 [2026-09-16 21:49:31] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2833.102
+2026/09/16 21:49:33 In state 1 with tick at 58 and cluster size at 2
+2026/09/16 21:49:33 [2026-09-16 21:49:33] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2910.390
+2026/09/16 21:49:34 In state 1 with tick at 59 and cluster size at 2
+2026/09/16 21:49:34 [2026-09-16 21:49:34] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2982.295
+2026/09/16 21:49:35 [TRACE] Submitting Buy for H100 locality: Anywhere, relto: , at price 0.501000
+2026/09/16 21:49:35 In state 1 with tick at 60 and cluster size at 2
+2026/09/16 21:49:35 [2026-09-16 21:49:35] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3062.275
+2026/09/16 21:49:36 In state 1 with tick at 61 and cluster size at 2
+2026/09/16 21:49:36 [2026-09-16 21:49:36] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2895.570
+2026/09/16 21:49:38 In state 1 with tick at 62 and cluster size at 2
+2026/09/16 21:49:38 [2026-09-16 21:49:38] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2645.570
+2026/09/16 21:49:39 In state 1 with tick at 63 and cluster size at 2
+2026/09/16 21:49:39 [2026-09-16 21:49:39] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2806.867
+2026/09/16 21:49:40 In state 1 with tick at 64 and cluster size at 2
+2026/09/16 21:49:40 [2026-09-16 21:49:40] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:2914.786
+2026/09/16 21:49:41 In state 1 with tick at 65 and cluster size at 2
+2026/09/16 21:49:41 [2026-09-16 21:49:41] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3089.859
+2026/09/16 21:49:43 In state 1 with tick at 66 and cluster size at 2
+2026/09/16 21:49:43 [2026-09-16 21:49:43] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3245.597
+2026/09/16 21:49:44 In state 1 with tick at 67 and cluster size at 2
+2026/09/16 21:49:44 [2026-09-16 21:49:44] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3375.287
+2026/09/16 21:49:45 In state 1 with tick at 68 and cluster size at 2
+2026/09/16 21:49:45 [2026-09-16 21:49:45] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3483.364
+2026/09/16 21:49:46 In state 1 with tick at 69 and cluster size at 2
+2026/09/16 21:49:46 [2026-09-16 21:49:46] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3350.702
+2026/09/16 21:49:48 In state 1 with tick at 70 and cluster size at 2
+2026/09/16 21:49:48 [2026-09-16 21:49:48] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3100.702
+2026/09/16 21:49:49 In state 1 with tick at 71 and cluster size at 2
+2026/09/16 21:49:49 [2026-09-16 21:49:49] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3306.661
+2026/09/16 21:49:50 In state 1 with tick at 72 and cluster size at 2
+2026/09/16 21:49:50 [2026-09-16 21:49:50] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3482.180
+2026/09/16 21:49:51 In state 1 with tick at 73 and cluster size at 2
+2026/09/16 21:49:51 [2026-09-16 21:49:51] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3704.218
+2026/09/16 21:49:53 In state 1 with tick at 74 and cluster size at 2
+2026/09/16 21:49:53 [2026-09-16 21:49:53] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3878.656
+2026/09/16 21:49:54 In state 1 with tick at 75 and cluster size at 2
+2026/09/16 21:49:54 [2026-09-16 21:49:54] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4047.442
+2026/09/16 21:49:55 In state 1 with tick at 76 and cluster size at 2
+2026/09/16 21:49:55 [2026-09-16 21:49:55] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4055.834
+2026/09/16 21:49:56 In state 1 with tick at 77 and cluster size at 2
+2026/09/16 21:49:56 [2026-09-16 21:49:56] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:3805.834
+2026/09/16 21:49:58 In state 1 with tick at 78 and cluster size at 2
+2026/09/16 21:49:58 [2026-09-16 21:49:58] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4050.883
+2026/09/16 21:49:59 In state 1 with tick at 79 and cluster size at 2
+2026/09/16 21:49:59 [2026-09-16 21:49:59] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4275.824
+2026/09/16 21:50:00 In state 1 with tick at 80 and cluster size at 2
+2026/09/16 21:50:00 [2026-09-16 21:50:00] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4551.517
+2026/09/16 21:50:01 In state 1 with tick at 81 and cluster size at 2
+2026/09/16 21:50:01 [2026-09-16 21:50:01] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4751.503
+2026/09/16 21:50:03 In state 1 with tick at 82 and cluster size at 2
+2026/09/16 21:50:03 [2026-09-16 21:50:03] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4934.348
+2026/09/16 21:50:04 In state 1 with tick at 83 and cluster size at 2
+2026/09/16 21:50:04 [2026-09-16 21:50:04] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4760.966
+2026/09/16 21:50:05 In state 1 with tick at 84 and cluster size at 2
+2026/09/16 21:50:05 [2026-09-16 21:50:05] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4510.966
+2026/09/16 21:50:06 In state 1 with tick at 85 and cluster size at 2
+2026/09/16 21:50:06 [2026-09-16 21:50:06] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:4789.648
+2026/09/16 21:50:08 In state 1 with tick at 86 and cluster size at 2
+2026/09/16 21:50:08 [2026-09-16 21:50:08] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:5093.318
+2026/09/16 21:50:09 In state 1 with tick at 87 and cluster size at 2
+2026/09/16 21:50:09 [2026-09-16 21:50:09] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:5360.993
+2026/09/16 21:50:10 In state 1 with tick at 88 and cluster size at 2
+2026/09/16 21:50:10 [2026-09-16 21:50:10] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:5585.152
+2026/09/16 21:50:11 In state 1 with tick at 89 and cluster size at 2
+2026/09/16 21:50:11 [2026-09-16 21:50:11] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:5716.098
+2026/09/16 21:50:13 In state 1 with tick at 90 and cluster size at 2
+2026/09/16 21:50:13 [2026-09-16 21:50:13] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:5466.098
+2026/09/16 21:50:14 In state 1 with tick at 91 and cluster size at 2
+2026/09/16 21:50:14 [2026-09-16 21:50:14] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:5783.893
+2026/09/16 21:50:15 In state 1 with tick at 92 and cluster size at 2
+2026/09/16 21:50:15 [2026-09-16 21:50:15] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:6117.326
+2026/09/16 21:50:16 In state 1 with tick at 93 and cluster size at 2
+2026/09/16 21:50:16 [2026-09-16 21:50:16] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:6413.560
+2026/09/16 21:50:18 In state 1 with tick at 94 and cluster size at 2
+2026/09/16 21:50:18 [2026-09-16 21:50:18] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:6686.592
+2026/09/16 21:50:19 In state 1 with tick at 95 and cluster size at 2
+2026/09/16 21:50:19 [2026-09-16 21:50:19] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:6671.230
+2026/09/16 21:50:20 In state 1 with tick at 96 and cluster size at 2
+2026/09/16 21:50:20 [2026-09-16 21:50:20] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:6421.230
+2026/09/16 21:50:21 In state 1 with tick at 97 and cluster size at 2
+2026/09/16 21:50:21 [2026-09-16 21:50:21] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:6775.616
+2026/09/16 21:50:23 In state 1 with tick at 98 and cluster size at 2
+2026/09/16 21:50:23 [2026-09-16 21:50:23] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:7136.204
+2026/09/16 21:50:24 In state 1 with tick at 99 and cluster size at 2
+2026/09/16 21:50:24 [2026-09-16 21:50:24] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:7472.737
+2026/09/16 21:50:25 In state 1 with tick at 100 and cluster size at 2
+2026/09/16 21:50:25 [2026-09-16 21:50:25] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:7766.340
+2026/09/16 21:50:26 [simulator] cancelling open orders:
+2026/09/16 21:50:26 [TRACE] Cancelling oldPrice: 0.501000, node: H100, pubid: 5cdfc29d-0b8a-497f-9369-cdbba414b5cf
+2026/09/16 21:50:26 [TRACE] Cancelling oldPrice: 0.501000, node: H100, pubid: dc747639-8eda-4e13-8ebc-92afa79f0ef4
+2026/09/16 21:50:29 [llminfer_fsm] shrinking node: A100_0002
+2026/09/16 21:50:29 [simulator] shrinking node: A100_0002
+2026/09/16 21:50:29 [EA enqueue] app=e3b29db8_llm-infer-app_1 node=A100_0002 locality= relto=
+2026/09/16 21:50:29 [ea state] app=e3b29db8_llm-infer-app_1 reason=process_shrink_marked holdings=[A100_0002{bid=0.500,ask=0.000,shrk=true,prot_ms=0} H100_0002{bid=0.500,ask=0.000,shrk=false,prot_ms=0}]
+2026/09/16 21:50:29 [DEBUG] Submitting MARKET SELL for A100_0002
+2026/09/16 21:50:29 [llminfer_fsm] shrinking node: H100_0002
+2026/09/16 21:50:29 [simulator] shrinking node: H100_0002
+2026/09/16 21:50:29 [EA enqueue] app=e3b29db8_llm-infer-app_1 node=H100_0002 locality= relto=
+2026/09/16 21:50:29 In state 2 with tick at 101 and cluster size at 2
+2026/09/16 21:50:29 [2026-09-16 21:50:29] TRACE | CurrClustTput:250.000 CurrClustSpend:1.000 Work2Do:7876.362
+2026/09/16 21:50:29 [llm-telemetry] frame refresh failed: market book A100: Get "http://exchange_app:4000/order-books/A100": context deadline exceeded
+2026/09/16 21:50:29 [DEBUG] Removed A100_0002 from holdings
+2026/09/16 21:50:29 [ea state] app=e3b29db8_llm-infer-app_1 reason=shrink_success holdings=[H100_0002{bid=0.500,ask=0.000,shrk=false,prot_ms=0}]
+2026/09/16 21:50:29 [ea state] app=e3b29db8_llm-infer-app_1 reason=process_shrink_marked holdings=[H100_0002{bid=0.500,ask=0.000,shrk=true,prot_ms=0}]
+2026/09/16 21:50:29 [DEBUG] Submitting MARKET SELL for H100_0002
+2026/09/16 21:50:29 [DEBUG] Removed H100_0002 from holdings
+2026/09/16 21:50:29 [ea state] app=e3b29db8_llm-infer-app_1 reason=shrink_success holdings=[]
+2026/09/16 21:50:30 In state 3 with tick at 102 and cluster size at 0
+2026/09/16 21:50:30 [2026-09-16 21:50:30] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000 Work2Do:7876.362
+===== end docker logs e3b29db8_llm-infer-app_1 =====
+
+===== docker logs e3b29db8_train-app_1 =====
+[FTTrainSimulator]
+Start Time : 1
+Interval      : 1
+Tick          : 0
+State         : 0
+closeSim      : false
+ea_is_up      : false
+reconfigInProg: false
+runtimeReconfigScale: 1.000000
+pricingReconfigScale: 1.000000
+topologyAware : false
+workPepo      : 10.000000
+work2do       : 0.000000
+totalWork     : 0.000000
+epochProgress : 0.000000
+budget        : 0.000000
+budgPepo      : 200.000000
+epochs        : 20
+chkpFreq      : 1
+targetTput    : 5.000000
+[Check 4 event]
+[Check 4 event]
+[Scan event]
+Got machbook: {0 0}
+Got machbook: {0 0}
+Got targClust: [H100 A100] with tput: 1.800000
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [H100 A100] and toShrink is []
+CALLING GROW IN ADJUST for H100
+CALLING GROW IN ADJUST for A100
+{"ts":1789595298764,"event":"add","machine":"H100_0001"}
+Adding Node H100_0001 with Locality:  relative to 
+{"ts":1789595298764,"event":"reconfig_start","machine":"H100_0001","reason":"node_added"}
+added: H100_0001, scale_out: 0, scale_up: 0, socket: 0, numa: 0
+{"ts":1789595298766,"event":"add","machine":"A100_0001"}
+Adding Node A100_0001 with Locality:  relative to 
+{"ts":1789595298766,"event":"reconfig_start","machine":"A100_0001","reason":"node_added"}
+added: A100_0001, scale_out: 1, scale_up: 1, socket: 1, numa: 1
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595299764,"event":"reconfig_end","machine":"A100_0001","reason":"completed"}
+{"ts":1789595299764,"event":"reconfig_end","machine":"H100_0001","reason":"completed"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595300764,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595308777,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595316791,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595324806,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595332818,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595340830,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595348843,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595356856,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595364868,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595372880,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595380894,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595388906,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595396919,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595404931,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595412943,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595420955,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595428967,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595436982,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595444994,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+Got chkpt machbook: {0 0}
+Got chkpt machbook: {0 0}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"ts":1789595453013,"event":"train_replan","reason":"checkpoint_complete"}
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+START ADJ b4 check where targClust is : [H100 A100] and toShrink is []
+IN ADJUST b4 check where targClust is : [] and toShrink is []
+{"achieved_throughput":1.2269938650306766,"exec_time":163,"slo_pass":true,"slo_rate":1.2269938650306766,"start_time":1,"work_done":200.00000000000028}
+processing shrink for H100_0001 whos sip is :false
+{"ts":1789595463041,"event":"remove","machine":"H100_0001"}
+removed:  H100_0001
+processing shrink for A100_0001 whos sip is :false
+{"ts":1789595463045,"event":"remove","machine":"A100_0001"}
+removed:  A100_0001
+2026/09/16 21:48:15 listener error: Get "http://localhost:8080/events": dial tcp 127.0.0.1:8080: connect: connection refused
+2026/09/16 21:48:16 In state 0 with tick at 0 and cluster size at 0
+2026/09/16 21:48:16 [2026-09-16 21:48:16] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000
+2026/09/16 21:48:17 In state 2 with tick at 1 and cluster size at 0
+2026/09/16 21:48:17 [2026-09-16 21:48:17] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000
+2026/09/16 21:48:18 [train-app pricing] gs=GROW node=H100 locality=Anywhere relTo= bestBid=0.000 bestAsk=0.000 going=1.000 marginal_tput=1.000 remain_budget=200.000 remain_work=10.000 price=19.950
+2026/09/16 21:48:18 [fttrain_fsm] selected grow spec nodeType=H100 locality=Anywhere relTo= price=19.950 market=0.000 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:18 [EA enqueue] app=e3b29db8_train-app_1 node=H100 locality=Anywhere relto=
+2026/09/16 21:48:18 [EA processGrow] app=e3b29db8_train-app_1 items=1
+2026/09/16 21:48:18 [EA processGrow] node=H100 locality=Anywhere relto=
+2026/09/16 21:48:18 [train-app pricing] gs=GROW node=H100 locality=Anywhere relTo= bestBid=0.000 bestAsk=0.500 going=0.500 marginal_tput=1.000 remain_budget=200.000 remain_work=10.000 price=19.975
+2026/09/16 21:48:18 [train-app pricing] gs=GROW node=A100 locality=Anywhere relTo= bestBid=0.000 bestAsk=0.000 going=1.000 marginal_tput=0.800 remain_budget=200.000 remain_work=10.000 price=15.950
+2026/09/16 21:48:18 [fttrain_fsm] selected grow spec nodeType=A100 locality=Anywhere relTo= price=15.950 market=0.000 bestBid=0.000 bestAsk=0.000
+2026/09/16 21:48:18 [EA processGrow] computed price node=H100 price=19.975 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:48:18 [TRACE] Submitting Buy for H100 locality: Anywhere, relto: , at price 19.975000
+2026/09/16 21:48:18 [EA enqueue] app=e3b29db8_train-app_1 node=A100 locality=Anywhere relto=
+2026/09/16 21:48:18 In state 3 with tick at 2 and cluster size at 0
+2026/09/16 21:48:18 [2026-09-16 21:48:18] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000
+2026/09/16 21:48:18 [DEBUG] Added H100_0001 to holdings with 
+2026/09/16 21:48:18 [ea state] app=e3b29db8_train-app_1 reason=grow_success holdings=[H100_0001{bid=0.500,ask=0.000,shrk=false,prot_ms=999}]
+2026/09/16 21:48:18 [fttrain_fsm state] reason=node_added tick=2 state=3 cluster=[H100_0001] deployed=[] pending=[] reconfig=[H100_0001] grow_blk=1 shrk_blk=false epochs=20 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:18 [EA processGrow] app=e3b29db8_train-app_1 items=1
+2026/09/16 21:48:18 [EA processGrow] node=A100 locality=Anywhere relto=
+2026/09/16 21:48:18 [train-app pricing] gs=GROW node=A100 locality=Anywhere relTo= bestBid=0.000 bestAsk=0.500 going=0.500 marginal_tput=0.800 remain_budget=200.000 remain_work=10.000 price=15.975
+2026/09/16 21:48:18 [EA processGrow] computed price node=A100 price=15.975 bestBid=0.000 bestAsk=0.500
+2026/09/16 21:48:18 [TRACE] Submitting Buy for A100 locality: Anywhere, relto: , at price 15.975000
+2026/09/16 21:48:18 [DEBUG] Added A100_0001 to holdings with 
+2026/09/16 21:48:18 [ea state] app=e3b29db8_train-app_1 reason=grow_success holdings=[A100_0001{bid=0.500,ask=0.000,shrk=false,prot_ms=999} H100_0001{bid=0.500,ask=0.000,shrk=false,prot_ms=997}]
+2026/09/16 21:48:18 [fttrain_fsm state] reason=node_added tick=2 state=3 cluster=[A100_0001 H100_0001] deployed=[] pending=[] reconfig=[A100_0001 H100_0001] grow_blk=0 shrk_blk=false epochs=20 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:19 In state 3 with tick at 3 and cluster size at 2
+2026/09/16 21:48:19 [2026-09-16 21:48:19] TRACE | CurrClustTput:0.000 CurrClustSpend:1.000
+2026/09/16 21:48:20 [fttrain_fsm state] reason=promote_current_cluster tick=4 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=20 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:20 In state 3 with tick at 4 and cluster size at 2
+2026/09/16 21:48:20 [2026-09-16 21:48:20] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:48:21 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:21 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:21 In state 1 with tick at 5 and cluster size at 2
+2026/09/16 21:48:21 [2026-09-16 21:48:21] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:22 In state 1 with tick at 6 and cluster size at 2
+2026/09/16 21:48:22 [2026-09-16 21:48:22] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:23 In state 1 with tick at 7 and cluster size at 2
+2026/09/16 21:48:23 [2026-09-16 21:48:23] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:24 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:24 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:24 In state 1 with tick at 8 and cluster size at 2
+2026/09/16 21:48:24 [2026-09-16 21:48:24] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:25 In state 1 with tick at 9 and cluster size at 2
+2026/09/16 21:48:25 [2026-09-16 21:48:25] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:26 In state 1 with tick at 10 and cluster size at 2
+2026/09/16 21:48:26 [2026-09-16 21:48:26] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:27 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:27 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:27 In state 2 with tick at 11 and cluster size at 2
+2026/09/16 21:48:27 [2026-09-16 21:48:27] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:28 [fttrain_fsm state] reason=promote_current_cluster tick=12 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=19 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:28 In state 3 with tick at 12 and cluster size at 2
+2026/09/16 21:48:28 [2026-09-16 21:48:28] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:29 In state 1 with tick at 13 and cluster size at 2
+2026/09/16 21:48:29 [2026-09-16 21:48:29] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:30 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:30 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:30 In state 1 with tick at 14 and cluster size at 2
+2026/09/16 21:48:30 [2026-09-16 21:48:30] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:31 In state 1 with tick at 15 and cluster size at 2
+2026/09/16 21:48:31 [2026-09-16 21:48:31] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:32 In state 1 with tick at 16 and cluster size at 2
+2026/09/16 21:48:32 [2026-09-16 21:48:32] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:33 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:33 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:33 In state 1 with tick at 17 and cluster size at 2
+2026/09/16 21:48:33 [2026-09-16 21:48:33] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:34 In state 1 with tick at 18 and cluster size at 2
+2026/09/16 21:48:34 [2026-09-16 21:48:34] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:35 In state 2 with tick at 19 and cluster size at 2
+2026/09/16 21:48:35 [2026-09-16 21:48:35] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:36 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:36 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:36 [fttrain_fsm state] reason=promote_current_cluster tick=20 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=18 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:36 In state 3 with tick at 20 and cluster size at 2
+2026/09/16 21:48:36 [2026-09-16 21:48:36] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:37 In state 1 with tick at 21 and cluster size at 2
+2026/09/16 21:48:37 [2026-09-16 21:48:37] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:38 In state 1 with tick at 22 and cluster size at 2
+2026/09/16 21:48:38 [2026-09-16 21:48:38] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:39 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:39 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:39 In state 1 with tick at 23 and cluster size at 2
+2026/09/16 21:48:39 [2026-09-16 21:48:39] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:40 In state 1 with tick at 24 and cluster size at 2
+2026/09/16 21:48:40 [2026-09-16 21:48:40] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:41 In state 1 with tick at 25 and cluster size at 2
+2026/09/16 21:48:41 [2026-09-16 21:48:41] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:42 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:42 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:42 In state 1 with tick at 26 and cluster size at 2
+2026/09/16 21:48:42 [2026-09-16 21:48:42] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:43 In state 2 with tick at 27 and cluster size at 2
+2026/09/16 21:48:43 [2026-09-16 21:48:43] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:44 [fttrain_fsm state] reason=promote_current_cluster tick=28 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=17 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:44 In state 3 with tick at 28 and cluster size at 2
+2026/09/16 21:48:44 [2026-09-16 21:48:44] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:45 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:45 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:45 In state 1 with tick at 29 and cluster size at 2
+2026/09/16 21:48:45 [2026-09-16 21:48:45] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:46 In state 1 with tick at 30 and cluster size at 2
+2026/09/16 21:48:46 [2026-09-16 21:48:46] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:47 In state 1 with tick at 31 and cluster size at 2
+2026/09/16 21:48:47 [2026-09-16 21:48:47] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:48 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:48 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:48 In state 1 with tick at 32 and cluster size at 2
+2026/09/16 21:48:48 [2026-09-16 21:48:48] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:49 In state 1 with tick at 33 and cluster size at 2
+2026/09/16 21:48:49 [2026-09-16 21:48:49] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:50 In state 1 with tick at 34 and cluster size at 2
+2026/09/16 21:48:50 [2026-09-16 21:48:50] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:51 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:51 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:51 In state 2 with tick at 35 and cluster size at 2
+2026/09/16 21:48:51 [2026-09-16 21:48:51] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:52 [fttrain_fsm state] reason=promote_current_cluster tick=36 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=16 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:48:52 In state 3 with tick at 36 and cluster size at 2
+2026/09/16 21:48:52 [2026-09-16 21:48:52] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:53 In state 1 with tick at 37 and cluster size at 2
+2026/09/16 21:48:53 [2026-09-16 21:48:53] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:54 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:54 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:54 In state 1 with tick at 38 and cluster size at 2
+2026/09/16 21:48:54 [2026-09-16 21:48:54] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:55 In state 1 with tick at 39 and cluster size at 2
+2026/09/16 21:48:55 [2026-09-16 21:48:55] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:56 In state 1 with tick at 40 and cluster size at 2
+2026/09/16 21:48:56 [2026-09-16 21:48:56] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:57 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:48:57 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:48:57 In state 1 with tick at 41 and cluster size at 2
+2026/09/16 21:48:57 [2026-09-16 21:48:57] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:58 In state 1 with tick at 42 and cluster size at 2
+2026/09/16 21:48:58 [2026-09-16 21:48:58] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:48:59 In state 2 with tick at 43 and cluster size at 2
+2026/09/16 21:48:59 [2026-09-16 21:48:59] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:00 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:00 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:00 [fttrain_fsm state] reason=promote_current_cluster tick=44 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=15 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:00 In state 3 with tick at 44 and cluster size at 2
+2026/09/16 21:49:00 [2026-09-16 21:49:00] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:01 In state 1 with tick at 45 and cluster size at 2
+2026/09/16 21:49:01 [2026-09-16 21:49:01] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:02 In state 1 with tick at 46 and cluster size at 2
+2026/09/16 21:49:02 [2026-09-16 21:49:02] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:03 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:03 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:03 In state 1 with tick at 47 and cluster size at 2
+2026/09/16 21:49:03 [2026-09-16 21:49:03] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:04 In state 1 with tick at 48 and cluster size at 2
+2026/09/16 21:49:04 [2026-09-16 21:49:04] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:05 In state 1 with tick at 49 and cluster size at 2
+2026/09/16 21:49:05 [2026-09-16 21:49:05] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:06 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:06 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:06 In state 1 with tick at 50 and cluster size at 2
+2026/09/16 21:49:06 [2026-09-16 21:49:06] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:07 In state 2 with tick at 51 and cluster size at 2
+2026/09/16 21:49:07 [2026-09-16 21:49:07] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:08 [fttrain_fsm state] reason=promote_current_cluster tick=52 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=14 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:08 In state 3 with tick at 52 and cluster size at 2
+2026/09/16 21:49:08 [2026-09-16 21:49:08] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:09 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:09 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:09 In state 1 with tick at 53 and cluster size at 2
+2026/09/16 21:49:09 [2026-09-16 21:49:09] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:10 In state 1 with tick at 54 and cluster size at 2
+2026/09/16 21:49:10 [2026-09-16 21:49:10] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:11 In state 1 with tick at 55 and cluster size at 2
+2026/09/16 21:49:11 [2026-09-16 21:49:11] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:12 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:12 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:12 In state 1 with tick at 56 and cluster size at 2
+2026/09/16 21:49:12 [2026-09-16 21:49:12] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:13 In state 1 with tick at 57 and cluster size at 2
+2026/09/16 21:49:13 [2026-09-16 21:49:13] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:14 In state 1 with tick at 58 and cluster size at 2
+2026/09/16 21:49:14 [2026-09-16 21:49:14] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:15 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:15 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:15 In state 2 with tick at 59 and cluster size at 2
+2026/09/16 21:49:15 [2026-09-16 21:49:15] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:16 [fttrain_fsm state] reason=promote_current_cluster tick=60 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=13 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:16 In state 3 with tick at 60 and cluster size at 2
+2026/09/16 21:49:16 [2026-09-16 21:49:16] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:17 In state 1 with tick at 61 and cluster size at 2
+2026/09/16 21:49:17 [2026-09-16 21:49:17] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:18 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:18 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:18 In state 1 with tick at 62 and cluster size at 2
+2026/09/16 21:49:18 [2026-09-16 21:49:18] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:19 In state 1 with tick at 63 and cluster size at 2
+2026/09/16 21:49:19 [2026-09-16 21:49:19] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:20 In state 1 with tick at 64 and cluster size at 2
+2026/09/16 21:49:20 [2026-09-16 21:49:20] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:21 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:21 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:21 In state 1 with tick at 65 and cluster size at 2
+2026/09/16 21:49:21 [2026-09-16 21:49:21] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:49:22 In state 1 with tick at 66 and cluster size at 2
+2026/09/16 21:49:22 [2026-09-16 21:49:22] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:49:23 In state 2 with tick at 67 and cluster size at 2
+2026/09/16 21:49:23 [2026-09-16 21:49:23] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:49:24 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:24 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:24 [fttrain_fsm state] reason=promote_current_cluster tick=68 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=12 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:24 In state 3 with tick at 68 and cluster size at 2
+2026/09/16 21:49:24 [2026-09-16 21:49:24] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:49:25 In state 1 with tick at 69 and cluster size at 2
+2026/09/16 21:49:25 [2026-09-16 21:49:25] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:49:26 In state 1 with tick at 70 and cluster size at 2
+2026/09/16 21:49:26 [2026-09-16 21:49:26] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:49:27 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:27 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:27 In state 1 with tick at 71 and cluster size at 2
+2026/09/16 21:49:27 [2026-09-16 21:49:27] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:28 In state 1 with tick at 72 and cluster size at 2
+2026/09/16 21:49:28 [2026-09-16 21:49:28] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:29 In state 1 with tick at 73 and cluster size at 2
+2026/09/16 21:49:29 [2026-09-16 21:49:29] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:30 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:30 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:30 In state 1 with tick at 74 and cluster size at 2
+2026/09/16 21:49:30 [2026-09-16 21:49:30] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:31 In state 2 with tick at 75 and cluster size at 2
+2026/09/16 21:49:31 [2026-09-16 21:49:31] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:32 [fttrain_fsm state] reason=promote_current_cluster tick=76 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=11 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:32 In state 3 with tick at 76 and cluster size at 2
+2026/09/16 21:49:32 [2026-09-16 21:49:32] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:33 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:33 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:33 In state 1 with tick at 77 and cluster size at 2
+2026/09/16 21:49:33 [2026-09-16 21:49:33] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:34 In state 1 with tick at 78 and cluster size at 2
+2026/09/16 21:49:34 [2026-09-16 21:49:34] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:35 In state 1 with tick at 79 and cluster size at 2
+2026/09/16 21:49:35 [2026-09-16 21:49:35] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:36 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:36 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:36 In state 1 with tick at 80 and cluster size at 2
+2026/09/16 21:49:36 [2026-09-16 21:49:36] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:37 In state 1 with tick at 81 and cluster size at 2
+2026/09/16 21:49:37 [2026-09-16 21:49:37] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:38 In state 1 with tick at 82 and cluster size at 2
+2026/09/16 21:49:38 [2026-09-16 21:49:38] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:39 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:39 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:39 In state 2 with tick at 83 and cluster size at 2
+2026/09/16 21:49:39 [2026-09-16 21:49:39] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:40 [fttrain_fsm state] reason=promote_current_cluster tick=84 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=10 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:40 In state 3 with tick at 84 and cluster size at 2
+2026/09/16 21:49:40 [2026-09-16 21:49:40] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:41 In state 1 with tick at 85 and cluster size at 2
+2026/09/16 21:49:41 [2026-09-16 21:49:41] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:42 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:42 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:42 In state 1 with tick at 86 and cluster size at 2
+2026/09/16 21:49:42 [2026-09-16 21:49:42] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:43 In state 1 with tick at 87 and cluster size at 2
+2026/09/16 21:49:43 [2026-09-16 21:49:43] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:44 In state 1 with tick at 88 and cluster size at 2
+2026/09/16 21:49:44 [2026-09-16 21:49:44] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:45 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:45 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:45 In state 1 with tick at 89 and cluster size at 2
+2026/09/16 21:49:45 [2026-09-16 21:49:45] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:46 In state 1 with tick at 90 and cluster size at 2
+2026/09/16 21:49:46 [2026-09-16 21:49:46] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:47 In state 2 with tick at 91 and cluster size at 2
+2026/09/16 21:49:47 [2026-09-16 21:49:47] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:48 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:48 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:48 [fttrain_fsm state] reason=promote_current_cluster tick=92 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=9 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:48 In state 3 with tick at 92 and cluster size at 2
+2026/09/16 21:49:48 [2026-09-16 21:49:48] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:49 In state 1 with tick at 93 and cluster size at 2
+2026/09/16 21:49:49 [2026-09-16 21:49:49] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:50 In state 1 with tick at 94 and cluster size at 2
+2026/09/16 21:49:50 [2026-09-16 21:49:50] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:51 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:51 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:51 In state 1 with tick at 95 and cluster size at 2
+2026/09/16 21:49:51 [2026-09-16 21:49:51] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:52 In state 1 with tick at 96 and cluster size at 2
+2026/09/16 21:49:52 [2026-09-16 21:49:52] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:53 In state 1 with tick at 97 and cluster size at 2
+2026/09/16 21:49:53 [2026-09-16 21:49:53] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:54 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:54 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:54 In state 1 with tick at 98 and cluster size at 2
+2026/09/16 21:49:54 [2026-09-16 21:49:54] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:55 In state 2 with tick at 99 and cluster size at 2
+2026/09/16 21:49:55 [2026-09-16 21:49:55] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:56 [fttrain_fsm state] reason=promote_current_cluster tick=100 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=8 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:49:56 In state 3 with tick at 100 and cluster size at 2
+2026/09/16 21:49:56 [2026-09-16 21:49:56] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:57 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:49:57 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:49:57 In state 1 with tick at 101 and cluster size at 2
+2026/09/16 21:49:57 [2026-09-16 21:49:57] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:58 In state 1 with tick at 102 and cluster size at 2
+2026/09/16 21:49:58 [2026-09-16 21:49:58] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:49:59 In state 1 with tick at 103 and cluster size at 2
+2026/09/16 21:49:59 [2026-09-16 21:49:59] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:00 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:00 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:00 In state 1 with tick at 104 and cluster size at 2
+2026/09/16 21:50:00 [2026-09-16 21:50:00] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:01 In state 1 with tick at 105 and cluster size at 2
+2026/09/16 21:50:01 [2026-09-16 21:50:01] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:02 In state 1 with tick at 106 and cluster size at 2
+2026/09/16 21:50:02 [2026-09-16 21:50:02] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:03 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:03 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:03 In state 2 with tick at 107 and cluster size at 2
+2026/09/16 21:50:03 [2026-09-16 21:50:03] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:04 [fttrain_fsm state] reason=promote_current_cluster tick=108 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=7 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:04 In state 3 with tick at 108 and cluster size at 2
+2026/09/16 21:50:04 [2026-09-16 21:50:04] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:05 In state 1 with tick at 109 and cluster size at 2
+2026/09/16 21:50:05 [2026-09-16 21:50:05] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:06 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:06 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:06 In state 1 with tick at 110 and cluster size at 2
+2026/09/16 21:50:06 [2026-09-16 21:50:06] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:07 In state 1 with tick at 111 and cluster size at 2
+2026/09/16 21:50:07 [2026-09-16 21:50:07] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:08 In state 1 with tick at 112 and cluster size at 2
+2026/09/16 21:50:08 [2026-09-16 21:50:08] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:09 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:09 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:09 In state 1 with tick at 113 and cluster size at 2
+2026/09/16 21:50:09 [2026-09-16 21:50:09] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:10 In state 1 with tick at 114 and cluster size at 2
+2026/09/16 21:50:10 [2026-09-16 21:50:10] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:11 In state 2 with tick at 115 and cluster size at 2
+2026/09/16 21:50:11 [2026-09-16 21:50:11] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:12 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:12 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:12 [fttrain_fsm state] reason=promote_current_cluster tick=116 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=6 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:12 In state 3 with tick at 116 and cluster size at 2
+2026/09/16 21:50:12 [2026-09-16 21:50:12] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:13 In state 1 with tick at 117 and cluster size at 2
+2026/09/16 21:50:13 [2026-09-16 21:50:13] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:14 In state 1 with tick at 118 and cluster size at 2
+2026/09/16 21:50:14 [2026-09-16 21:50:14] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:15 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:15 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:15 In state 1 with tick at 119 and cluster size at 2
+2026/09/16 21:50:15 [2026-09-16 21:50:15] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:16 In state 1 with tick at 120 and cluster size at 2
+2026/09/16 21:50:16 [2026-09-16 21:50:16] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:17 In state 1 with tick at 121 and cluster size at 2
+2026/09/16 21:50:17 [2026-09-16 21:50:17] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:18 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:18 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:18 In state 1 with tick at 122 and cluster size at 2
+2026/09/16 21:50:18 [2026-09-16 21:50:18] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:19 In state 2 with tick at 123 and cluster size at 2
+2026/09/16 21:50:19 [2026-09-16 21:50:19] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:20 [fttrain_fsm state] reason=promote_current_cluster tick=124 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=5 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:20 In state 3 with tick at 124 and cluster size at 2
+2026/09/16 21:50:20 [2026-09-16 21:50:20] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:21 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:21 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:21 In state 1 with tick at 125 and cluster size at 2
+2026/09/16 21:50:21 [2026-09-16 21:50:21] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:22 In state 1 with tick at 126 and cluster size at 2
+2026/09/16 21:50:22 [2026-09-16 21:50:22] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:23 In state 1 with tick at 127 and cluster size at 2
+2026/09/16 21:50:23 [2026-09-16 21:50:23] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:24 [DEBUG] Considering 1.010000 (price) vs 0.501 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:24 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:24 In state 1 with tick at 128 and cluster size at 2
+2026/09/16 21:50:24 [2026-09-16 21:50:24] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:25 In state 1 with tick at 129 and cluster size at 2
+2026/09/16 21:50:25 [2026-09-16 21:50:25] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:26 In state 1 with tick at 130 and cluster size at 2
+2026/09/16 21:50:26 [2026-09-16 21:50:26] TRACE | CurrClustTput:1.800 CurrClustSpend:1.001
+2026/09/16 21:50:27 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:27 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:27 In state 2 with tick at 131 and cluster size at 2
+2026/09/16 21:50:27 [2026-09-16 21:50:27] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:28 [fttrain_fsm state] reason=promote_current_cluster tick=132 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=4 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:28 In state 3 with tick at 132 and cluster size at 2
+2026/09/16 21:50:28 [2026-09-16 21:50:28] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:29 In state 1 with tick at 133 and cluster size at 2
+2026/09/16 21:50:29 [2026-09-16 21:50:29] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:30 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:30 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:30 In state 1 with tick at 134 and cluster size at 2
+2026/09/16 21:50:30 [2026-09-16 21:50:30] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:31 In state 1 with tick at 135 and cluster size at 2
+2026/09/16 21:50:31 [2026-09-16 21:50:31] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:32 In state 1 with tick at 136 and cluster size at 2
+2026/09/16 21:50:32 [2026-09-16 21:50:32] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:33 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:33 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:33 In state 1 with tick at 137 and cluster size at 2
+2026/09/16 21:50:33 [2026-09-16 21:50:33] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:34 In state 1 with tick at 138 and cluster size at 2
+2026/09/16 21:50:34 [2026-09-16 21:50:34] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:35 In state 2 with tick at 139 and cluster size at 2
+2026/09/16 21:50:35 [2026-09-16 21:50:35] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:36 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:36 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:36 [fttrain_fsm state] reason=promote_current_cluster tick=140 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=3 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:36 In state 3 with tick at 140 and cluster size at 2
+2026/09/16 21:50:36 [2026-09-16 21:50:36] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:37 In state 1 with tick at 141 and cluster size at 2
+2026/09/16 21:50:37 [2026-09-16 21:50:37] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:38 In state 1 with tick at 142 and cluster size at 2
+2026/09/16 21:50:38 [2026-09-16 21:50:38] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:39 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:39 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:39 In state 1 with tick at 143 and cluster size at 2
+2026/09/16 21:50:39 [2026-09-16 21:50:39] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:40 In state 1 with tick at 144 and cluster size at 2
+2026/09/16 21:50:40 [2026-09-16 21:50:40] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:41 In state 1 with tick at 145 and cluster size at 2
+2026/09/16 21:50:41 [2026-09-16 21:50:41] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:42 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:42 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:42 In state 1 with tick at 146 and cluster size at 2
+2026/09/16 21:50:42 [2026-09-16 21:50:42] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:43 In state 2 with tick at 147 and cluster size at 2
+2026/09/16 21:50:43 [2026-09-16 21:50:43] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:44 [fttrain_fsm state] reason=promote_current_cluster tick=148 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=2 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:44 In state 3 with tick at 148 and cluster size at 2
+2026/09/16 21:50:44 [2026-09-16 21:50:44] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:45 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:45 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:45 In state 1 with tick at 149 and cluster size at 2
+2026/09/16 21:50:45 [2026-09-16 21:50:45] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:46 In state 1 with tick at 150 and cluster size at 2
+2026/09/16 21:50:46 [2026-09-16 21:50:46] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:48 In state 1 with tick at 151 and cluster size at 2
+2026/09/16 21:50:48 [2026-09-16 21:50:48] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:48 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:48 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:49 In state 1 with tick at 152 and cluster size at 2
+2026/09/16 21:50:49 [2026-09-16 21:50:49] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:50 In state 1 with tick at 153 and cluster size at 2
+2026/09/16 21:50:50 [2026-09-16 21:50:50] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:51 In state 1 with tick at 154 and cluster size at 2
+2026/09/16 21:50:51 [2026-09-16 21:50:51] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:51 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:51 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:52 In state 2 with tick at 155 and cluster size at 2
+2026/09/16 21:50:52 [2026-09-16 21:50:52] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:53 [fttrain_fsm state] reason=promote_current_cluster tick=156 state=3 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=1 work2do=10.000 epochProgress=0.000 checkpointDue=false restartRequested=false
+2026/09/16 21:50:53 In state 3 with tick at 156 and cluster size at 2
+2026/09/16 21:50:53 [2026-09-16 21:50:53] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:54 In state 1 with tick at 157 and cluster size at 2
+2026/09/16 21:50:54 [2026-09-16 21:50:54] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:54 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:54 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:55 In state 1 with tick at 158 and cluster size at 2
+2026/09/16 21:50:55 [2026-09-16 21:50:55] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:56 In state 1 with tick at 159 and cluster size at 2
+2026/09/16 21:50:56 [2026-09-16 21:50:56] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:57 In state 1 with tick at 160 and cluster size at 2
+2026/09/16 21:50:57 [2026-09-16 21:50:57] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:57 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:50:57 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:50:58 In state 1 with tick at 161 and cluster size at 2
+2026/09/16 21:50:58 [2026-09-16 21:50:58] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:50:59 In state 1 with tick at 162 and cluster size at 2
+2026/09/16 21:50:59 [2026-09-16 21:50:59] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:51:00 [fttrain_fsm state] reason=done_before_shrink tick=163 state=4 cluster=[A100_0001 H100_0001] deployed=[A100_0001 H100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=0 work2do=10.000 epochProgress=0.000 checkpointDue=true restartRequested=false
+2026/09/16 21:51:00 [simulator] cancelling open orders:
+2026/09/16 21:51:00 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for H100_0001
+2026/09/16 21:51:00 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:51:03 [fttrain_fsm] shrinking node: H100_0001
+2026/09/16 21:51:03 [simulator] shrinking node: H100_0001
+2026/09/16 21:51:03 [EA enqueue] app=e3b29db8_train-app_1 node=H100_0001 locality= relto=
+2026/09/16 21:51:03 [ea state] app=e3b29db8_train-app_1 reason=process_shrink_marked holdings=[A100_0001{bid=0.500,ask=0.000,shrk=false,prot_ms=0} H100_0001{bid=0.500,ask=0.000,shrk=true,prot_ms=0}]
+2026/09/16 21:51:03 [DEBUG] Submitting MARKET SELL for H100_0001
+2026/09/16 21:51:03 [fttrain_fsm] shrinking node: A100_0001
+2026/09/16 21:51:03 [simulator] shrinking node: A100_0001
+2026/09/16 21:51:03 [EA enqueue] app=e3b29db8_train-app_1 node=A100_0001 locality= relto=
+2026/09/16 21:51:03 In state 4 with tick at 163 and cluster size at 2
+2026/09/16 21:51:03 [2026-09-16 21:51:03] TRACE | CurrClustTput:1.800 CurrClustSpend:1.000
+2026/09/16 21:51:03 [DEBUG] Removed H100_0001 from holdings
+2026/09/16 21:51:03 [ea state] app=e3b29db8_train-app_1 reason=shrink_success holdings=[A100_0001{bid=0.500,ask=0.000,shrk=false,prot_ms=0}]
+2026/09/16 21:51:03 [fttrain_fsm state] reason=node_removed tick=163 state=6 cluster=[A100_0001] deployed=[A100_0001] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=0 work2do=10.000 epochProgress=0.000 checkpointDue=true restartRequested=false
+2026/09/16 21:51:03 [DEBUG] Considering 1.010000 (price) vs 0.500 (newbook.BestBid) and 0.000 (newbook.BestAsk) for A100_0001
+2026/09/16 21:51:03 [ea state] app=e3b29db8_train-app_1 reason=process_shrink_marked holdings=[A100_0001{bid=0.500,ask=0.000,shrk=true,prot_ms=0}]
+2026/09/16 21:51:03 [DEBUG] Submitting MARKET SELL for A100_0001
+2026/09/16 21:51:03 [DEBUG] Removed A100_0001 from holdings
+2026/09/16 21:51:03 [ea state] app=e3b29db8_train-app_1 reason=shrink_success holdings=[]
+2026/09/16 21:51:03 [fttrain_fsm state] reason=node_removed tick=163 state=6 cluster=[] deployed=[] pending=[] reconfig=[] grow_blk=0 shrk_blk=false epochs=0 work2do=10.000 epochProgress=0.000 checkpointDue=true restartRequested=false
+2026/09/16 21:51:04 In state 6 with tick at 164 and cluster size at 0
+2026/09/16 21:51:04 [2026-09-16 21:51:04] TRACE | CurrClustTput:0.000 CurrClustSpend:0.000
+===== end docker logs e3b29db8_train-app_1 =====
+
+$ make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
+[returncode] 0
+===== stdout =====
+./apps/client-econagent/scripts/run_agents.py down 0 batch-app "" cmd/batch-app
+e3b29db8_batch-app_1
+3988ab7c64fc
+d8e22596dc6a
+bef51685cb2d
+Force removing containers: e3b29db8_batch-app_1
++ docker rm -f e3b29db8_batch-app_1
+Force removing networks: 3988ab7c64fc d8e22596dc6a bef51685cb2d
++ docker network rm 3988ab7c64fc d8e22596dc6a bef51685cb2d
+===== end stdout =====
+
+===== stderr =====
+<empty>
+===== end stderr =====
+
+$ make clients-down APP_NAME=train-app TARGET_APP=cmd/train-app
+[returncode] 0
+===== stdout =====
+./apps/client-econagent/scripts/run_agents.py down 0 train-app "" cmd/train-app
+e3b29db8_train-app_1
+Force removing containers: e3b29db8_train-app_1
++ docker rm -f e3b29db8_train-app_1
+===== end stdout =====
+
+===== stderr =====
+<empty>
+===== end stderr =====
+
+$ make clients-down APP_NAME=llm-infer-app TARGET_APP=cmd/llm-infer-app
+[returncode] 0
+===== stdout =====
+./apps/client-econagent/scripts/run_agents.py down 0 llm-infer-app "" cmd/llm-infer-app
+e3b29db8_llm-infer-app_1
+Force removing containers: e3b29db8_llm-infer-app_1
++ docker rm -f e3b29db8_llm-infer-app_1
+[INFO] Stopping sidecars for app=llm-infer-app
+[llm-agent-sidecar]+ docker ps -a --format {{.Names}}
+[llm-agent-sidecar]+ docker logs e3b29db8_llmagent-llm-infer-app_1
+[llm-agent-sidecar]+ docker rm -f e3b29db8_llmagent-llm-infer-app_1
+e3b29db8_llmagent-llm-infer-app_1
+===== end stdout =====
+
+===== stderr =====
+<empty>
+===== end stderr =====
+
+$ make down
+[returncode] 0
+===== stdout =====
+docker network rm "lcnet-e3b29db8" 2>/dev/null || true
+lcnet-e3b29db8
+===== end stdout =====
+
+===== stderr =====
+ Container e3b29db8_prom_ui Stopping 
+ Container e3b29db8_cloud_madcim Stopping 
+ Container e3b29db8_prom_ui Stopped 
+ Container e3b29db8_prom_ui Removing 
+ Container e3b29db8_cloud_madcim Stopped 
+ Container e3b29db8_cloud_madcim Removing 
+ Container e3b29db8_prom_ui Removed 
+ Container e3b29db8_cloud_madcim Removed 
+ Container e3b29db8_exchange_app Stopping 
+ Container e3b29db8_exchange_app Stopped 
+ Container e3b29db8_exchange_app Removing 
+ Container e3b29db8_exchange_app Removed 
+ Container e3b29db8_finance_dashboard Stopping 
+ Container e3b29db8_jaeg_ui Stopping 
+ Container e3b29db8_jaeg_ui Stopped 
+ Container e3b29db8_jaeg_ui Removing 
+ Container e3b29db8_jaeg_ui Removed 
+ Container e3b29db8_otlp_col Stopping 
+ Container e3b29db8_otlp_col Stopped 
+ Container e3b29db8_otlp_col Removing 
+ Container e3b29db8_otlp_col Removed 
+ Container e3b29db8_finance_dashboard Stopped 
+ Container e3b29db8_finance_dashboard Removing 
+ Container e3b29db8_finance_dashboard Removed 
+===== end stderr =====
+

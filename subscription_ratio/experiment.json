@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "subscription_ratio",
+  "description": "Fig. 6: retention vs. what the tenants need / what the cluster supplies (1.0, 1.5, 2.0) for LaissezCloud (lfc), FCFS, FCFS-P, and FCFS with spot (1.0 only). 3 seeds: 60 alone-runs + 30 shared runs = 90 units.",
+  "cluster": "subscription_ratio/cluster.json",
+  "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
+  "master_seed": 1649098044,
+  "timeout_seconds": 1500,
+  "pre_app_warmup_seconds": 0,
+  "plan": {
+    "generator": "subscription_ratio/make_plan.py",
+    "args": [
+      "--reps",
+      "3",
+      "--master-seed",
+      "1649098044"
+    ]
+  },
+  "env": {
+    "LFC_EA_TICK": "1s",
+    "LFC_RECONFIG_RUNTIME_SCALE": "1",
+    "LFC_RECONFIG_PRICING_SCALE": "1",
+    "BATCH_APP_MAX_NODES": "4",
+    "BATCH_APP_SPOT_BID_FRAC": "0.35",
+    "BATCH_APP_SPOT_SELL_MARGIN": "1",
+    "BATCH_APP_WORK_TOTAL": "600",
+    "BATCH_APP_DEADLINE": "1850",
+    "TRAIN_APP_WORK_PER_EPOCH": "20",
+    "TRAIN_APP_MAX_TICKS": "360",
+    "TRAIN_APP_MAX_NODES": "2",
+    "TRAIN_APP_TYPES": "H100",
+    "INFER_APP_MIN_NODES": "1",
+    "INFER_APP_MAX_TICKS": "750",
+    "INFER_APP_TPUT_H100": "13.05",
+    "INFER_APP_TPUT_A100": "4.67",
+    "INFER_APP_TRACE_SEC_PER_TICK": "6",
+    "INFER_APP_RATE_SCALE": "0.35",
+    "BATCH_APP_BUDGET": "3439",
+    "TRAIN_APP_BUDGET": "66.9",
+    "INFER_APP_BUDGET": "4183",
+    "LFC_APP_GROW": "fastest",
+    "BATCH_APP_SCALEOUT_FACTOR": "0.71"
+  },
+  "arms": [
+    {
+      "name": "lfc",
+      "scheduler": "lfc",
+      "units": [
+        "exp_*"
+      ]
+    },
+    {
+      "name": "fcfs",
+      "scheduler": "fcfs",
+      "units": [
+        "exp_*",
+        "baseline_*"
+      ]
+    },
+    {
+      "name": "fcfs-preempt",
+      "scheduler": "fcfs-preempt",
+      "units": [
+        "exp_*"
+      ],
+      "preempt_file": "harness/preempt_lists/preempt.lst",
+      "non_preempt_price_factor": 0.35
+    },
+    {
+      "name": "fcfs-spot",
+      "scheduler": "fcfs-preempt",
+      "units": [
+        "exp_ratio_1_0_*"
+      ],
+      "preempt_file": "harness/preempt_lists/preempt_spot.lst",
+      "non_preempt_price_factor": 0.35
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+# price_response timeline of single; t = s since first price snapshot (epoch 1797446947)
+# legend 1 Batch App
+# index 0: P node y t price   (step series per node, $ per node per tick)
+P A100_0001 1 0 0.600
+P A100_0001 1 3 0.300
+P A100_0001 1 6 0.300
+P A100_0001 1 54 0.300
+P A100_0001 1 54.45 0.300
+
+P A100_0002 2 0 0.600
+P A100_0002 2 3 0.300
+P A100_0002 2 6 0.300
+P A100_0002 2 54 0.300
+P A100_0002 2 54.45 0.300
+
+P H100_0001 3 0 1.000
+P H100_0001 3 3 0.500
+P H100_0001 3 6 0.500
+P H100_0001 3 54 0.500
+P H100_0001 3 54.45 0.500
+
+P H100_0002 4 0 1.000
+P H100_0002 4 3 0.500
+P H100_0002 4 6 0.500
+P H100_0002 4 54 0.500
+P H100_0002 4 54.45 0.500
+
+
+# index 1: node y t_start t_end tenant_id tenant
+H100_0001 3 6.464 54.453 1 batch-app_1
+
+
+# index 2: node y t_start t_end tenant_id (reconfiguration)
+H100_0001 3 6.464 14.445 1
+
+
+# index 3: node y t_start t_end price   (heat map: price from one snapshot to the next)
+A100_0001 1 0.000 3.000 0.600
+A100_0001 1 3.000 6.000 0.300
+A100_0001 1 6.000 54.000 0.300
+A100_0001 1 54.000 54.453 0.300
+A100_0002 2 0.000 3.000 0.600
+A100_0002 2 3.000 6.000 0.300
+A100_0002 2 6.000 54.000 0.300
+A100_0002 2 54.000 54.453 0.300
+H100_0001 3 0.000 3.000 1.000
+H100_0001 3 3.000 6.000 0.500
+H100_0001 3 6.000 54.000 0.500
+H100_0001 3 54.000 54.453 0.500
+H100_0002 4 0.000 3.000 1.000
+H100_0002 4 3.000 6.000 0.500
+H100_0002 4 6.000 54.000 0.500
+H100_0002 4 54.000 54.453 0.500
+
+
+# index 4: tenant_id t y   (a move: from the end of one holding to the start of the next)
+1 -1 -1

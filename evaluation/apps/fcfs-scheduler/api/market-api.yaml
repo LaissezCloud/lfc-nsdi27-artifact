@@ -1,0 +1,353 @@
+openapi: 3.0.3
+info:
+  title: LaissezCloud market API
+  version: "2.0"
+  license:
+    name: MIT
+  description: |
+    HTTP interface of the FCFS baseline market (fcfs-scheduler), which
+    serves the same routes as the LaissezCloud market (lfc-scheduler) so
+    that the same clients run against both. Nodes are rented at a posted
+    price and waiting requests are served first come, first served. Tenants
+    (econagents), the cloud operator (cloud-madcim, trading account MASTER)
+    and the scalability harness use it to register, read order books and
+    place, reprice and cancel orders for nodes.
+
+    Every answer is JSON (`application/json; charset=UTF-8`). When a request
+    fails, the body is a JSON string that says why. The server is written by
+    hand (pkg/rest/api/router.go); this file documents it and is not used to
+    generate code.
+
+    Request bodies are decoded with Go's encoding/json: field names match
+    without regard to case (clients send `timeinforce` and `Instrument`), and
+    a field that is not listed here is refused with 400.
+servers:
+  - url: http://exchange_app:4000
+tags:
+  - name: accounts
+  - name: market
+  - name: orders
+
+paths:
+  /apps/create/{app}:
+    post:
+      tags: [accounts]
+      operationId: RegisterApp
+      summary: Open a trading account for an app
+      description: No body. The answer is the id of the new trading account.
+      parameters:
+        - $ref: "#/components/parameters/App"
+      responses:
+        "200":
+          description: account opened
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AccountId" }
+        "400":
+          $ref: "#/components/responses/Failure"
+
+  /apps/{app}:
+    get:
+      tags: [accounts]
+      operationId: FindApp
+      summary: Trading account of a registered app
+      description: Used by the scalability harness when the app already exists.
+      parameters:
+        - $ref: "#/components/parameters/App"
+      responses:
+        "200":
+          description: the account of the app
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AccountId" }
+        "404":
+          $ref: "#/components/responses/Failure"
+
+  /apps:
+    get:
+      tags: [accounts]
+      operationId: ListApps
+      summary: Every app with its account and number of open orders
+      description: For inspection by hand; no shipped client calls it.
+      responses:
+        "200":
+          description: all apps
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AppSummary" }
+
+  /instruments:
+    get:
+      tags: [market]
+      operationId: ListNodes
+      summary: The nodes of the cluster
+      responses:
+        "200":
+          description: one entry per node
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Node" }
+
+  /order-books/{book}:
+    get:
+      tags: [market]
+      operationId: BookDepth
+      summary: Price levels of a book
+      description: |
+        Free nodes show as asks at the posted price for the caller
+        (callerAppId), waiting requests as bids at their limit.
+        Without a body or with an empty `locality`, `book` names one node and
+        the answer is that node's book. With a locality, `book` names a node
+        type and the answer is the book of all nodes of that type in the
+        scope of `relTo` (see Locality). The body travels with a GET.
+      parameters:
+        - name: book
+          in: path
+          required: true
+          schema: { type: string }
+          example: H100_0001
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BookQuery" }
+      responses:
+        "200":
+          description: the book
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Depth" }
+        "400":
+          $ref: "#/components/responses/Failure"
+
+  /trade-orders/{account}:
+    parameters:
+      - $ref: "#/components/parameters/Account"
+    get:
+      tags: [orders]
+      operationId: ListOrders
+      summary: Open orders of an account
+      responses:
+        "200":
+          description: order ids
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OpenOrders" }
+        "404":
+          $ref: "#/components/responses/Failure"
+    post:
+      tags: [orders]
+      operationId: PlaceOrders
+      summary: Place orders
+      description: |
+        The orders are handled one after the other before the answer is
+        sent. A BUY whose limit is below the posted price for the caller is
+        refused: its place in the answer holds REFUSED instead of an id. A
+        SELL releases a held node and is only possible for an exact node
+        (empty locality).
+      requestBody:
+        $ref: "#/components/requestBodies/Orders"
+      responses:
+        "200":
+          description: one new order id (or REFUSED) per order, in order
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderIds" }
+        "400":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+        "500":
+          $ref: "#/components/responses/Failure"
+        "503":
+          $ref: "#/components/responses/Failure"
+
+  /trade-orders/{account}/id/{order}:
+    parameters:
+      - $ref: "#/components/parameters/Account"
+      - name: order
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [orders]
+      operationId: FindOrder
+      summary: Whether an order is still open
+      description: For inspection by hand; no shipped client calls it.
+      responses:
+        "200":
+          description: the order is open (empty object)
+          content:
+            application/json:
+              schema: { type: object }
+        "404":
+          $ref: "#/components/responses/Failure"
+    post:
+      tags: [orders]
+      operationId: ReplaceOrder
+      summary: Change the limit of a waiting request
+      description: |
+        FCFS has no repricing: holders pay the posted price. A body with one
+        BUY order only updates the limit shown for a waiting request; if the
+        new limit is below the posted price the request is withdrawn and the
+        answer is [REFUSED]. Any other body changes nothing and the answer is
+        the order id.
+      requestBody:
+        $ref: "#/components/requestBodies/Orders"
+      responses:
+        "200":
+          description: the order id, or REFUSED
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderIds" }
+        "400":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+        "500":
+          $ref: "#/components/responses/Failure"
+        "503":
+          $ref: "#/components/responses/Failure"
+    delete:
+      tags: [orders]
+      operationId: CancelOrder
+      summary: Cancel an order
+      responses:
+        "200":
+          description: cancelled (no body)
+        "404":
+          $ref: "#/components/responses/Failure"
+        "500":
+          $ref: "#/components/responses/Failure"
+        "503":
+          $ref: "#/components/responses/Failure"
+
+components:
+  parameters:
+    App:
+      name: app
+      in: path
+      required: true
+      description: the app's own name, e.g. a_batch-app_1
+      schema: { type: string }
+    Account:
+      name: account
+      in: path
+      required: true
+      description: trading account id from RegisterApp, or MASTER for the operator
+      schema: { type: string }
+
+  requestBodies:
+    Orders:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: array
+            items: { $ref: "#/components/schemas/Order" }
+
+  responses:
+    Failure:
+      description: the request was refused; the body says why
+      content:
+        application/json:
+          schema: { type: string }
+
+  schemas:
+    AccountId:
+      type: string
+      description: trading account id (a UUID)
+
+    AppSummary:
+      type: object
+      properties:
+        AppId: { type: string }
+        TradId: { type: string, description: trading account id }
+        NumOrd: { type: integer, description: open orders }
+
+    Node:
+      type: object
+      properties:
+        NodeName: { type: string }
+        Type: { type: string, description: node type, e.g. H100 }
+        Geo: { type: integer }
+        Row: { type: integer }
+        Rack: { type: integer }
+        Slot: { type: integer }
+
+    Locality:
+      type: string
+      description: |
+        LaissezCloud extension: the placement scope of a bid, relative to the
+        node in relTo. Empty: the exact node named by instrument. Anywhere:
+        any node of the type. ScaleOut, ScaleUp, SameSocket, SameNUMA: a node
+        of the type in the same scale-out domain, scale-up domain, socket or
+        NUMA node as relTo. Any other value is refused with 400.
+      enum: ["", Anywhere, ScaleOut, ScaleUp, SameSocket, SameNUMA]
+
+    Order:
+      type: object
+      required: [instrument, side, type, timeInForce, amount]
+      description: A field in required that is empty or zero is refused with 422.
+      properties:
+        instrument:
+          type: string
+          description: node name (empty locality) or node type
+        locality: { $ref: "#/components/schemas/Locality" }
+        relTo:
+          type: string
+          description: reference node of a scoped bid
+        side: { type: string, enum: [BUY, SELL] }
+        type:
+          type: string
+          enum: [LIMIT, MARKET]
+          description: LIMIT rests at price; MARKET takes the best price
+        timeInForce:
+          type: string
+          description: clients send GTC; every order stays until filled or cancelled
+        amount:
+          type: number
+          description: nodes; clients send 1
+        price:
+          type: number
+          description: limit price per node and step
+
+    BookQuery:
+      type: object
+      properties:
+        locality: { $ref: "#/components/schemas/Locality" }
+        relTo: { type: string }
+        callerAppId:
+          type: string
+          description: asking app; the posted price may depend on it (spot for preemptible tenants)
+
+    Depth:
+      type: object
+      description: price level (decimal string) to volume (decimal string)
+      properties:
+        ask:
+          type: object
+          additionalProperties: { type: string }
+        bid:
+          type: object
+          additionalProperties: { type: string }
+        rent:
+          type: string
+          description: posted price for the caller (absent when the book is empty)
+
+    OpenOrders:
+      type: object
+      description: open order ids as keys; every value is an empty object
+      additionalProperties: { type: object }
+
+    OrderIds:
+      type: array
+      items: { type: string }

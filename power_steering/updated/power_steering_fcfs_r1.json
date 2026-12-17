@@ -1,0 +1,134 @@
+{
+ "unit": "fcfs/exp_eq3_1_run_001_batch-app_2__train-app_1",
+ "cluster": "harness/cluster_configs/cluster.power_rows.json",
+ "row_pdu": {
+  "7": "cellf_pdu17.csv.gz",
+  "10": "cella_pdu6.csv.gz"
+ },
+ "settings": {
+  "offset_s": 1382700.0,
+  "rate": 10.0,
+  "scale": 14.7,
+  "ref": 0.634
+ },
+ "trace_fit": {
+  "tick0_offset_s": 0.0,
+  "matched": 0,
+  "operator_prices_above_floor": 0
+ },
+ "node_ticks_by_period": {
+  "unpriced": {
+   "seconds": 527,
+   "row 7": 18660,
+   "row 10": 0
+  }
+ },
+ "node_ticks_by_power_period": {
+  "row 10 >= row 7 + 0.5": {
+   "seconds": 120,
+   "row 7": 4740,
+   "row 10": 0
+  },
+  "within 0.5": {
+   "seconds": 47,
+   "row 7": 1520,
+   "row 10": 0
+  },
+  "row 7 >= row 10 + 0.5": {
+   "seconds": 360,
+   "row 7": 12400,
+   "row 10": 0
+  }
+ },
+ "moves": [],
+ "same_row_reacquisitions": {},
+ "holdings": [
+  {
+   "tenant": "batch-app_2",
+   "node": "H100_0001",
+   "row": 7,
+   "from": 0.4,
+   "to": 408.4
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0002",
+   "row": 7,
+   "from": 0.6,
+   "to": 525.4
+  },
+  {
+   "tenant": "train-app_1",
+   "node": "H100_0003",
+   "row": 7,
+   "from": 0.7,
+   "to": 525.4
+  },
+  {
+   "tenant": "batch-app_1",
+   "node": "H100_0004",
+   "row": 7,
+   "from": 2.4,
+   "to": 410.4
+  }
+ ],
+ "stats": [
+  {
+   "app": "batch-app",
+   "app_id": "2",
+   "start_time": "1",
+   "exec_time": "4082",
+   "work_done": "4000",
+   "slo_pass": "True",
+   "slo_rate": "1",
+   "goal_attainment": "1",
+   "resource_exchanges": "2",
+   "reconfig_duration_ms": "7985",
+   "total_spend": "5834.400000000489",
+   "bankrupt": "False",
+   "budget_exhausted_tick": "",
+   "unpaid_node_ticks": "0",
+   "requests_total": "",
+   "requests_on_time": "",
+   "goal_attainment_windows": ""
+  },
+  {
+   "app": "batch-app",
+   "app_id": "1",
+   "start_time": "3",
+   "exec_time": "4082",
+   "work_done": "4000",
+   "slo_pass": "True",
+   "slo_rate": "1",
+   "goal_attainment": "1",
+   "resource_exchanges": "2",
+   "reconfig_duration_ms": "7985",
+   "total_spend": "5834.400000000489",
+   "bankrupt": "False",
+   "budget_exhausted_tick": "",
+   "unpaid_node_ticks": "0",
+   "requests_total": "",
+   "requests_on_time": "",
+   "goal_attainment_windows": ""
+  },
+  {
+   "app": "train-app",
+   "app_id": "1",
+   "start_time": "1",
+   "exec_time": "5220",
+   "work_done": "6969.047619048232",
+   "slo_pass": "False",
+   "slo_rate": "1.133178474641989",
+   "goal_attainment": "0.871130952381029",
+   "resource_exchanges": "4",
+   "reconfig_duration_ms": "4985",
+   "total_spend": "14919.190000000961",
+   "bankrupt": "True",
+   "budget_exhausted_tick": "5219",
+   "unpaid_node_ticks": "4",
+   "requests_total": "",
+   "requests_on_time": "",
+   "goal_attainment_windows": ""
+  }
+ ]
+}

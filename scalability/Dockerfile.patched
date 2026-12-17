@@ -1,0 +1,13 @@
+# The scalability image with a patched market, for run.py --trees only.
+# The market is laissezcloud/apps/lfc-scheduler with parallel_trees.patch
+# applied here, at build time; laissezcloud/ itself and every other
+# image stay without them.
+ARG SCALE_IMAGE
+FROM golang:1.25@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80 AS build
+WORKDIR /temp
+COPY lfc-scheduler/ .
+COPY market.patch /tmp/market.patch
+RUN git apply /tmp/market.patch && go mod download && CGO_ENABLED=0 GOOS=linux go build -o app
+
+FROM ${SCALE_IMAGE}
+COPY --from=build /temp/app /app
