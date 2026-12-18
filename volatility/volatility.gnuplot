@@ -13,14 +13,17 @@ set tics textcolor rgb "#000000"
 purp_cb = "#33159e"; blue_cb = "#6d8ef7"; gree_cb = "#61d19b"; oran_cb = "#f0c46b"
 SYSX = "ours"
 
-# the paper's x range, widened only if a clip lies outside it
+# log x range 0.01-1.0, widened only if a clip lies outside it
 if (!exists("XS")) XS = ""
-XHI = 9
-if (words(XS) > 0) { do for [s in XS] { if (s+0 > XHI) { XHI = ceil(s+0) } } }
-set xrange [0.2:XHI]
+XLO = 0.01
+XHI = 1.0
+if (words(XS) > 0) { do for [s in XS] { if (s+0 > XHI) { XHI = s+0 }; if (s+0 > 0 && s+0 < XLO) { XLO = s+0 } } }
+set logscale x 10
+set xrange [XLO:XHI]
 set yrange [0:1.0]
 
-set xtics 1
+set xtics ("0.01" 0.01, "0.02" 0.02, "0.05" 0.05, "0.1" 0.1, "0.2" 0.2, "0.5" 0.5, "1" 1)
+set mxtics 10
 set xlabel "Allowed Bid Increase ($) Per Update"
 set ylabel "Norm Perf Retention"
 set tics out nomirror
@@ -41,13 +44,13 @@ set style fill solid 1.0 noborder
 
 # Reference lines (from the runs' data)
 if (exists("REF4")) { set arrow 11 from graph 0, first REF4 to graph 1, first REF4 nohead front lw 2 lc rgb oran_cb; set label 11 SYSX at graph 1.01, first REF4 left rotate by -10 front textcolor rgb "black" }
-if (exists("REF2")) { set arrow 12 from graph 0, first REF2 to graph 1, first REF2 nohead front lw 2 lc rgb "black"; set label 12 "FCFS" at graph 1.01, first REF2 left rotate by -10 front textcolor rgb "black" }
+if (exists("REF2")) { set arrow 12 from graph 0, first REF2 to graph 1, first REF2 nohead front lw 2 lc rgb "black"; set label 12 "FCFS" at graph 1.01, first (REF2 - ((exists("REF3") && abs(REF3-REF2) < 0.09) ? 0.04 : 0)) left rotate by -10 front textcolor rgb "black" }
 if (exists("REF3")) { set arrow 13 from graph 0, first REF3 to graph 1, first REF3 nohead front lw 2 lc rgb "black"; set label 13 "FCFS-P" at graph 1.01, first REF3 left rotate by -10 front textcolor rgb "black" }
 
 # block 1 columns: series x n mean median min max perf reconfig other
 # a band needs two points; a partial result with a single clip is drawn as one stacked bar
 if (words(XS) == 1) {
-set boxwidth 0.3; set key invert
+set boxwidth 0.3 relative; set key invert
 plot DATA index 1 using ($1==1 ? $2 : 1/0):($8+$9+$10) with boxes fc rgb purp_cb title "Suboptimal Placement", \
      ""   index 1 using ($1==1 ? $2 : 1/0):($8+$9) with boxes fc rgb blue_cb title "Reconfig Overhead", \
      ""   index 1 using ($1==1 ? $2 : 1/0):8 with boxes fc rgb gree_cb title "Perf Achieved"

@@ -18,6 +18,6 @@ cp <path> <path>
 make clients-down APP_NAME=train-app TARGET_APP=cmd/train-app
 make down
 make up SCHEDULER=fcfs
-LC_SLOT_OFFSET=0 LFC_APP_SEED_BASE=543134657 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-19629f8896b429ac make clients-up NUM_CLIENTS=1 APP_NAME=train-app TARGET_APP=cmd/train-app
+LC_SLOT_OFFSET=0 LFC_APP_SEED_BASE=543134657 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-4bf8e9fd4477af9d make clients-up NUM_CLIENTS=1 APP_NAME=train-app TARGET_APP=cmd/train-app
 make clients-down APP_NAME=train-app TARGET_APP=cmd/train-app
 make down

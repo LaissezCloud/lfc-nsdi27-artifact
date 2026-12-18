@@ -12,16 +12,16 @@
   "timeout_seconds": 1500,
   "no_teardown": false,
   "dry_run": false,
-  "lc_run_id": "lcae-ee88dfe6-volatility",
-  "lc_namespace": "lcae-ee88dfe6",
+  "lc_run_id": "lcae-e070f596-volatility",
+  "lc_namespace": "lcae-e070f596",
   "lc_port_base": null,
   "lc_workspace": "<path>",
-  "lc_compose_project": "lcae-ee88dfe6",
-  "lc_net": "lcae-ee88dfe6-net",
+  "lc_compose_project": "lcae-e070f596",
+  "lc_net": "lcae-e070f596-net",
   "image_identity": {
     "mode": "prebuilt",
     "digest24": null,
-    "scheduler_image": "lcae-fcfs:609954a26ca6",
+    "scheduler_image": "lcae-fcfs:92cf28b4aae3",
     "app_images": {}
   }
 }

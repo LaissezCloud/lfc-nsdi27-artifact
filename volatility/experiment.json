@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "volatility",
-  "description": "Fig. 15: retention vs. the market's upward bid clip LFC_MAX_BID_INCREASE (0.2 to 5.6 per update, step 0.6) at the 1.5 point of subscription_ratio, 3 seeds. Arm lfc has no clip; every point is normalised by the FCFS alone-runs of arm fcfs; fcfs and fcfs-preempt ignore the clip.",
+  "description": "Fig. 15: retention vs. the market's upward bid clip LFC_MAX_BID_INCREASE (0.01 to 1.0 per update, log-spaced) at the 1.5 point of subscription_ratio, 3 seeds. Arm lfc has no clip; every point is normalised by the FCFS alone-runs of arm fcfs; fcfs and fcfs-preempt ignore the clip.",
   "cluster": "subscription_ratio/cluster.json",
   "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
   "master_seed": 1649098044,
@@ -35,16 +35,119 @@
     "INFER_APP_TPUT_A100": "4.67",
     "INFER_APP_TRACE_SEC_PER_TICK": "6",
     "INFER_APP_RATE_SCALE": "0.35",
-    "BATCH_APP_BUDGET": "3439",
-    "TRAIN_APP_BUDGET": "66.9",
-    "INFER_APP_BUDGET": "4183",
+    "BATCH_APP_BUDGET": "2063",
+    "TRAIN_APP_BUDGET": "40.1",
+    "INFER_APP_BUDGET": "2510",
     "LFC_APP_GROW": "fastest",
-    "BATCH_APP_SCALEOUT_FACTOR": "0.71"
+    "BATCH_APP_SCALEOUT_FACTOR": "0.71",
+    "INFER_APP_VALUE": "4183",
+    "INFER_APP_PACE_MIN_FRAC": "0.6",
+    "INFER_APP_PACE_HOLD": "1"
   },
   "arms": [
     {
       "name": "lfc",
       "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.01",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.01"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.015",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.015"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.02",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.02"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.025",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.025"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.03",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.03"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.04",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.04"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.05",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.05"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.07",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.07"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.1",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.1"
+      },
+      "units": [
+        "exp_ratio_1_5_*"
+      ]
+    },
+    {
+      "name": "lfc-clip0.15",
+      "scheduler": "lfc",
+      "env": {
+        "LFC_MAX_BID_INCREASE": "0.15"
+      },
       "units": [
         "exp_ratio_1_5_*"
       ]
@@ -60,90 +163,40 @@
       ]
     },
     {
-      "name": "lfc-clip0.8",
+      "name": "lfc-clip0.3",
       "scheduler": "lfc",
       "env": {
-        "LFC_MAX_BID_INCREASE": "0.8"
+        "LFC_MAX_BID_INCREASE": "0.3"
       },
       "units": [
         "exp_ratio_1_5_*"
       ]
     },
     {
-      "name": "lfc-clip1.4",
+      "name": "lfc-clip0.5",
       "scheduler": "lfc",
       "env": {
-        "LFC_MAX_BID_INCREASE": "1.4"
+        "LFC_MAX_BID_INCREASE": "0.5"
       },
       "units": [
         "exp_ratio_1_5_*"
       ]
     },
     {
-      "name": "lfc-clip2.0",
+      "name": "lfc-clip0.7",
       "scheduler": "lfc",
       "env": {
-        "LFC_MAX_BID_INCREASE": "2.0"
+        "LFC_MAX_BID_INCREASE": "0.7"
       },
       "units": [
         "exp_ratio_1_5_*"
       ]
     },
     {
-      "name": "lfc-clip2.6",
+      "name": "lfc-clip1.0",
       "scheduler": "lfc",
       "env": {
-        "LFC_MAX_BID_INCREASE": "2.6"
-      },
-      "units": [
-        "exp_ratio_1_5_*"
-      ]
-    },
-    {
-      "name": "lfc-clip3.2",
-      "scheduler": "lfc",
-      "env": {
-        "LFC_MAX_BID_INCREASE": "3.2"
-      },
-      "units": [
-        "exp_ratio_1_5_*"
-      ]
-    },
-    {
-      "name": "lfc-clip3.8",
-      "scheduler": "lfc",
-      "env": {
-        "LFC_MAX_BID_INCREASE": "3.8"
-      },
-      "units": [
-        "exp_ratio_1_5_*"
-      ]
-    },
-    {
-      "name": "lfc-clip4.4",
-      "scheduler": "lfc",
-      "env": {
-        "LFC_MAX_BID_INCREASE": "4.4"
-      },
-      "units": [
-        "exp_ratio_1_5_*"
-      ]
-    },
-    {
-      "name": "lfc-clip5.0",
-      "scheduler": "lfc",
-      "env": {
-        "LFC_MAX_BID_INCREASE": "5.0"
-      },
-      "units": [
-        "exp_ratio_1_5_*"
-      ]
-    },
-    {
-      "name": "lfc-clip5.6",
-      "scheduler": "lfc",
-      "env": {
-        "LFC_MAX_BID_INCREASE": "5.6"
+        "LFC_MAX_BID_INCREASE": "1.0"
       },
       "units": [
         "exp_ratio_1_5_*"

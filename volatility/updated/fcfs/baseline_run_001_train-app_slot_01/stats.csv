@@ -1,2 +1,2 @@
 app,app_id,start_time,exec_time,work_done,slo_pass,slo_rate,goal_attainment,resource_exchanges,reconfig_duration_ms,total_spend,bankrupt,budget_exhausted_tick,unpaid_node_ticks,requests_total,requests_on_time,goal_attainment_windows
-train-app,1,2,287,400.000000000001,True,1.3937282229965193,1,4,4970,810.8100000000032,False,,0,,,
+train-app,1,2,284,395.2380952380962,False,1.0978835978836006,0.9880952380952405,4,4982,802.2300000000032,True,283,7,,,

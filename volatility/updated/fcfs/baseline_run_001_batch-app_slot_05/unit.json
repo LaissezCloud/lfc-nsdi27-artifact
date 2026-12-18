@@ -1,7 +1,7 @@
 {
   "lc_version": "1",
   "experiment": "volatility",
-  "experiment_json_sha256": "496450a5b18596a20596a6a322551c33207adacc08ffef5f4825b0ae09491e95",
+  "experiment_json_sha256": "723861eeb4ca11adc0e66caee42fa4a36cd65f420cda50a69f0b74cc520e7283",
   "variant": null,
   "config": {
     "id": "fcfs/baseline_run_001_batch-app_slot_05",
@@ -49,11 +49,14 @@
       "INFER_APP_TPUT_A100": "4.67",
       "INFER_APP_TRACE_SEC_PER_TICK": "6",
       "INFER_APP_RATE_SCALE": "0.35",
-      "BATCH_APP_BUDGET": "3439",
-      "TRAIN_APP_BUDGET": "66.9",
-      "INFER_APP_BUDGET": "4183",
+      "BATCH_APP_BUDGET": "2063",
+      "TRAIN_APP_BUDGET": "40.1",
+      "INFER_APP_BUDGET": "2510",
       "LFC_APP_GROW": "fastest",
       "BATCH_APP_SCALEOUT_FACTOR": "0.71",
+      "INFER_APP_VALUE": "4183",
+      "INFER_APP_PACE_MIN_FRAC": "0.6",
+      "INFER_APP_PACE_HOLD": "1",
       "BATCH_APP_START_TICK__SLOT1": "0",
       "BATCH_APP_START_TICK__SLOT2": "0",
       "BATCH_APP_START_TICK__SLOT3": "0",
@@ -79,39 +82,39 @@
     "cluster_sha256": "00c46705d4316305b03bff90fe9b3ea2c0f067087e6b25102c9b200dcaebe47e"
   },
   "source": {
-    "laissezcloud_tree_digest": "9a75731394e03d4f42491a42610a94572a8014fd45393137f0d1009f56301898",
-    "evaluation_tree_digest": "2114d3ba3ba1f82d6add433c8ae2c3833eb2c324e96dbe8d3aaab079cf6fc843",
-    "harness_tree_digest": "6c78d60b967aaa3de30166eaf748c0acd28537af4588bfe91277172b4dc8dee4"
+    "laissezcloud_tree_digest": "1cfa032e60a6c04da89e22e6be066879b7ffaddb07cec820ca04133dc6fb667a",
+    "evaluation_tree_digest": "4bb237526818cef98236af23fac22d0aa1eae7fa14e73d28befedcdba54e124f",
+    "harness_tree_digest": "097654a023c3043b8c2edeea287d4e3b3c5950846c1609d99ea1387f714a018e"
   },
   "images": {
     "scheduler": {
-      "ref": "lcae-fcfs:609954a26ca6",
+      "ref": "lcae-fcfs:92cf28b4aae3",
       "id": "sha256:da59f447b8d3683448dcaf8314743d93aa54accefbd3eb881adee89cd1250f09"
     },
     "cloud-madcim": {
-      "ref": "lcae-cloud-madcim:609954a26ca6",
+      "ref": "lcae-cloud-madcim:92cf28b4aae3",
       "id": "sha256:ac47ef54aa8e959be80f373c428cf5ac4b21b9258c66508d744aa54c2f085301"
     },
     "finance-dashboard": {
-      "ref": "lcae-finance-dashboard:609954a26ca6",
+      "ref": "lcae-finance-dashboard:92cf28b4aae3",
       "id": "sha256:0850ed94ffdb981d42d190eb289434286e7a38cbc2c439c42e5b685abdfc932e"
     },
     "batch-app": {
-      "ref": "lcae-app-609954a26ca6:batch-app",
-      "id": "sha256:54f490575ca20fc1563abdc0120bc706825574ec775babce9b8b3c4a0da8cfc0"
+      "ref": "lcae-app-92cf28b4aae3:batch-app",
+      "id": "sha256:4b853f45d939afcb19c60d8acaedc0fb4df1634dbe897a56191c759ad688d1a6"
     }
   },
   "infer_trace_sha256": "5fc223d97cd897c7f6e25df098dd4ac1f07cf287f9dd73b5ae868003b9bf3c4b",
   "isolation": {
-    "namespace": "lcae-c1aa3153",
-    "run_id": "lcae-c1aa3153-volatility"
+    "namespace": "lcae-aeb007bb",
+    "run_id": "lcae-aeb007bb-volatility"
   },
   "host": {
     "os": "Linux-6.12.122.1.amd64-smp-x86_64-with-glibc2.41",
     "python": "3.13.5",
-    "cpus": 12,
-    "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v4 @ 2.20GHz",
-    "mem_total": "263860092 kB",
+    "cpus": 20,
+    "cpu_model": "Intel(R) Xeon(R) Gold 6142 CPU @ 2.60GHz",
+    "mem_total": "394804684 kB",
     "docker_server": "29.10.2",
     "docker_compose": "5.8.1"
   },
@@ -128,9 +131,9 @@
     "--experiment-config",
     "harness/experiment_configs/eq1_2_exp_counts.json",
     "--run-plan-config",
-    "_gridout/fcfs/.inflight/baseline_run_001_batch-app_slot_05.c39a/unit_plan.json",
+    "_gridout/fcfs/.inflight/baseline_run_001_batch-app_slot_05.eb2f/unit_plan.json",
     "--results-dir",
-    "_gridout/fcfs/.inflight/baseline_run_001_batch-app_slot_05.c39a/run",
+    "_gridout/fcfs/.inflight/baseline_run_001_batch-app_slot_05.eb2f/run",
     "--master-seed",
     "1649098044",
     "--timeout-seconds",
@@ -140,20 +143,20 @@
     "--non-preempt-price-factor",
     "1.0",
     "--run-id",
-    "lcae-c1aa3153-volatility",
+    "lcae-aeb007bb-volatility",
     "--namespace",
-    "lcae-c1aa3153",
+    "lcae-aeb007bb",
     "--compose-project",
-    "lcae-c1aa3153",
+    "lcae-aeb007bb",
     "--net-name",
-    "lcae-c1aa3153-net",
+    "lcae-aeb007bb-net",
     "--workspace-base",
     "_gridout/.ws",
     "--no-host-ports"
   ],
-  "started_at": "2026-12-17T20:01:27+00:00",
-  "finished_at": "2026-12-17T20:02:38+00:00",
-  "wall_seconds": 71.2,
+  "started_at": "2026-12-18T10:26:42+00:00",
+  "finished_at": "2026-12-18T10:28:40+00:00",
+  "wall_seconds": 117.7,
   "run_evals_rc": 0,
   "stats_rows": 1,
   "stats_rows_expected": 1,

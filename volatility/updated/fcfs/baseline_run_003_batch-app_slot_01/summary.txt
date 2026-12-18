@@ -18,6 +18,6 @@ cp <path> <path>
 make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
 make down
 make up SCHEDULER=fcfs
-LC_SLOT_OFFSET=0 LFC_APP_SEED_BASE=175769124 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-66cf26ae9173c8d2 make clients-up NUM_CLIENTS=1 APP_NAME=batch-app TARGET_APP=cmd/batch-app
+LC_SLOT_OFFSET=0 LFC_APP_SEED_BASE=175769124 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-d5d188a20c67f69c make clients-up NUM_CLIENTS=1 APP_NAME=batch-app TARGET_APP=cmd/batch-app
 make clients-down APP_NAME=batch-app TARGET_APP=cmd/batch-app
 make down

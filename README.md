@@ -90,7 +90,7 @@ Our artifact comprises the following experiments from the paper. The table below
 | [reconfig_cost](reconfig_cost/README.md) | §5.5.2 | Figure 12 | ~2-4 min | ~10 hours | 4 per data point |
 | [spot_price](spot_price/README.md) | §5.5.2 | Figure 13 | ~2-4 min | ~3.5 hours | 4 per data point |
 | [misconfiguration](misconfiguration/README.md) | §5.5.2, §C | Figure 14 | ~2-4 min | ~6 hours | 4 per data point |
-| [volatility](volatility/README.md) | §5.5.2, §C | Figure 15 | ~2-4 min | ~4 hours | 4 per data point |
+| [volatility](volatility/README.md) | §5.5.2, §C | Figure 15 | ~2-4 min | ~5 hours | 4 per data point |
 | [econadapter_loc](econadapter_loc/README.md) | §5.5.3 | Table 2 | | seconds | 1 |
 | [llm_autoscaler](llm_autoscaler/README.md) | §7 | N/A | ~13 min | ~40 min | one GPU |
 
@@ -108,4 +108,4 @@ For the following figures, our updated results support or improve on these claim
 
 - Figure 8: A budget exceeds the retention of on-demand at 84% of its spend (0.96 at $3,530, compared to 0.81 at $4,194). Retention saturates with larger budgets.
 - Figure 14: Misestimating the overhead is benign in both directions: retention stays at 78-82% from -20% to +20% (80% without an error).
-- Figure 15: LaissezCloud outperforms FCFS and FCFS-P at all limits (80-82%, compared to 57% and 65%). The bound on how fast the floor price falls (§5.5.2) is not included in the code.
+- Figure 15: LaissezCloud outperforms FCFS and FCFS-P at all limits (73-82%, compared to 60% and 66%). The bound on how fast the floor price falls (§5.5.2) is not included in the code.

@@ -18,6 +18,6 @@ cp <path> <path>
 make clients-down APP_NAME=infer-app TARGET_APP=cmd/infer-app
 make down
 make up SCHEDULER=fcfs
-LC_SLOT_OFFSET=2 LFC_APP_SEED_BASE=964069433 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-7be31a4aea1c8bf2 make clients-up NUM_CLIENTS=1 APP_NAME=infer-app TARGET_APP=cmd/infer-app
+LC_SLOT_OFFSET=2 LFC_APP_SEED_BASE=964069433 LFC_INFER_TRACE_PATH=<path> LFC_SIMULATION_START_BARRIER=/src/.lfc-simulation-start-b224ca6f3b20a6f1 make clients-up NUM_CLIENTS=1 APP_NAME=infer-app TARGET_APP=cmd/infer-app
 make clients-down APP_NAME=infer-app TARGET_APP=cmd/infer-app
 make down
