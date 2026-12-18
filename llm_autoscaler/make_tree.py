@@ -24,7 +24,7 @@ EVAL = HERE.parent / "evaluation"
 MOVED = {"econadapter": "apps/client-econagent/ea", "inframap": "apps/cloud-madcim/madcim"}
 OVL = HERE / "overlay"
 BASE_ONLY = {"README.md", "LICENSE", "NOTICE"}  # artifact docs (LICENSE, NOTICE: in the published laissezcloud repository), not part of the run's tree
-SKIP = shutil.ignore_patterns("output", "__pycache__", "appstate")
+SKIP = shutil.ignore_patterns("output", "__pycache__", "appstate", ".git")
 
 
 def main() -> int:
