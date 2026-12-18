@@ -69,6 +69,13 @@ type LLMInferSimulator struct {
 	arrivalRate          float64 // EWMA of work arriving per tick (steady-state demand)
 	missPenaltyCoeff     float64
 	maxTicks             int // run horizon in ticks (INFER_APP_MAX_TICKS)
+	// valueRef (INFER_APP_VALUE, 0 = off): budget-paced bidding. The value of
+	// serving comes from valueRef (the service's value over the horizon, the
+	// same basis the spot and on-demand limits use) and the budget only caps
+	// and paces the spend through the multiplier mu (pace.go).
+	valueRef             float64
+	paceMu               float64
+	paceDebt             float64
 	totalSpend           float64
 	minNodeCount         int
 	history              []tickStats
@@ -183,6 +190,8 @@ func NewLLMInferSimulator(interval int, _legacy bool) *LLMInferSimulator {
 		initialBudget:        initialBudget,
 		missPenaltyCoeff:     bidEnvFloat("INFER_APP_MISS_PENALTY_COEFF", 1.0),
 		maxTicks:             maxTicks,
+		valueRef:             max(bidEnvFloat("INFER_APP_VALUE", 0.0), 0.0),
+		paceMu:               paceMuStart(max(bidEnvFloat("INFER_APP_VALUE", 0.0), 0.0), initialBudget),
 		minNodeCount:         inferMinNodeCount(),
 		history:              make([]tickStats, 0, int(inferLatencyTargetTicks)),
 		historyIdx:           0,
@@ -765,6 +774,7 @@ func (s *LLMInferSimulator) payTick(spend float64, next LLMInferState) LLMInferS
 	paid := s.ledger.charge(spend, s.initialBudget, s.Tick, "llminfer_fsm")
 	s.budget -= paid
 	s.totalSpend += paid
+	s.updatePace(paid)
 	if s.ledger.exhausted && (next == LLMInferStateRunning || next == LLMInferStateIdle) {
 		next = LLMInferStateDone
 	}
@@ -816,6 +826,9 @@ func (s *LLMInferSimulator) Value_per_work() float64 {
 	}
 	// Spend rate: the remaining budget over the remaining horizon, but never
 	// more than the planned rate (initial budget over the whole horizon).
+	if s.pacing() {
+		return s.penalty + s.missPenaltyCoeff*s.valueRef/float64(max(s.maxTicks, 1))/s.arrivalRate/(1.0+s.paceMu)
+	}
 	perTick := min(max(s.budget, 0.0)/float64(max(s.maxTicks-s.Tick, 1)), s.plannedSpendPerTick())
 	return s.penalty + s.missPenaltyCoeff*perTick/s.arrivalRate
 }
@@ -911,6 +924,12 @@ func (s *LLMInferSimulator) NodeStarting(n EA.NodeSpec) bool {
 }
 
 func (s *LLMInferSimulator) NodePricingProtected(n EA.NodeSpec) bool {
+	if s.pacing() {
+		// Budget-paced: the last replica is held at any rent only while money
+		// is not scarce (mu = 0); otherwise it is asked at its value like any
+		// other node and sold when the rent exceeds it.
+		return s.NodeStarting(n) || (len(s.cluster.nodes) <= s.minNodeCount && s.paceMu <= 0)
+	}
 	return s.NodeStarting(n) || len(s.cluster.nodes) <= s.minNodeCount
 }
 

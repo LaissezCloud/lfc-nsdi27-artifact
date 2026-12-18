@@ -12,16 +12,16 @@
   "timeout_seconds": 1500,
   "no_teardown": false,
   "dry_run": false,
-  "lc_run_id": "lcae-d259619d-cost_efficiency",
-  "lc_namespace": "lcae-d259619d",
+  "lc_run_id": "lcae-061495b6-cost_efficiency",
+  "lc_namespace": "lcae-061495b6",
   "lc_port_base": null,
   "lc_workspace": "<path>",
-  "lc_compose_project": "lcae-d259619d",
-  "lc_net": "lcae-d259619d-net",
+  "lc_compose_project": "lcae-061495b6",
+  "lc_net": "lcae-061495b6-net",
   "image_identity": {
     "mode": "prebuilt",
     "digest24": null,
-    "scheduler_image": "lcae-fcfs:609954a26ca6",
+    "scheduler_image": "lcae-fcfs:8630201060d1",
     "app_images": {}
   }
 }

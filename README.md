@@ -83,7 +83,7 @@ Our artifact comprises the following experiments from the paper. The table below
 | --- | --- | --- | --- | --- | --- |
 | [subscription_ratio](subscription_ratio/README.md) | §5.2 | Figure 6 | ~2-4 min | ~4 hours | 4 per data point |
 | [price_response](price_response/README.md) | §5.3 | Figure 7 | ~2 min | ~6 min | 4 per data point |
-| [cost_efficiency](cost_efficiency/README.md) | §5.3.1 | Figure 8 | ~5 min | ~3 hours | 4 per data point |
+| [cost_efficiency](cost_efficiency/README.md) | §5.3.1 | Figure 8 | ~5 min | ~4 hours | 4 per data point |
 | [topology](topology/README.md) | §5.3.2 | Figure 9 | ~2 min | ~45 mins | 4 per data point |
 | [power_steering](power_steering/README.md) | §5.4 | Figure 10 | ~11 min | ~2 hours | 4 per data point |
 | [scalability](scalability/README.md) | §5.5.1 | Figure 11 | 6-30 s | ~1 hour | an otherwise idle machine |
@@ -106,6 +106,6 @@ Results are affected by the load of the host, and those of `scalability` by the 
 
 For the following figures, our updated results support or improve on these claims of the paper for the figure:
 
-- Figure 8: A budget matches the retention of on-demand at 70% of its spend (0.83 at $2,926, compared to 0.81 at $4,189) and exceeds it at 89% (0.96 at $3,727). Retention saturates with larger budgets.
+- Figure 8: A budget exceeds the retention of on-demand at 84% of its spend (0.96 at $3,530, compared to 0.81 at $4,194). Retention saturates with larger budgets.
 - Figure 14: Misestimating the overhead is benign in both directions: retention stays at 78-82% from -20% to +20% (80% without an error).
 - Figure 15: LaissezCloud outperforms FCFS and FCFS-P at all limits (80-82%, compared to 57% and 65%). The bound on how fast the floor price falls (§5.5.2) is not included in the code.

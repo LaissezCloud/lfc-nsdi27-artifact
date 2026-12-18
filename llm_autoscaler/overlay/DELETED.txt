@@ -11,6 +11,7 @@ apps/client-econagent/autoscaling-fwks/fsms/growtype_test.go
 apps/client-econagent/autoscaling-fwks/fsms/inferscore.go
 apps/client-econagent/autoscaling-fwks/fsms/inferscore_test.go
 apps/client-econagent/autoscaling-fwks/fsms/order_test.go
+apps/client-econagent/autoscaling-fwks/fsms/pace.go
 apps/client-econagent/autoscaling-fwks/fsms/physical_topology.go
 apps/client-econagent/autoscaling-fwks/fsms/ratebid.go
 apps/client-econagent/autoscaling-fwks/fsms/ratebid_test.go

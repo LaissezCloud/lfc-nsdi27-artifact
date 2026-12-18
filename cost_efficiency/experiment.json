@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "cost_efficiency",
-  "description": "Fig. 8: cost vs. performance retention of one inference tenant (inference slot 1) at the 1.5 point of subscription_ratio (same tenants, cluster and seeds; 3 seeds). Only slot 1 changes: spot, on-demand (INFER_APP_PRICING__SLOT1=vm) or LaissezCloud's budget-driven bidding at k x 4183 (arm m<k>, the paper's budgets); spot and on-demand get 4183. Every market arm runs lfc. Arm fcfs runs slot 1 alone under FCFS; retention = goal / that alone goal, capped at 1.",
+  "description": "Fig. 8: cost vs. performance retention of one inference tenant (inference slot 1) at the 1.5 point of subscription_ratio (same tenants, cluster and seeds; 3 seeds). Only slot 1 changes: spot, on-demand (INFER_APP_PRICING__SLOT1=vm) or LaissezCloud's budget-driven bidding with budget k x 4183 (arm m<k>, the paper's budgets plus 0.048 and 0.072); spot and on-demand get 4183. Budget arms value serving at 4183 like spot and on-demand (INFER_APP_VALUE) and pace the budget against that value, bidding at least 0.6 x the value as spot does. Every market arm runs lfc. Arm fcfs runs slot 1 alone under FCFS; retention = goal / that alone goal, capped at 1.",
   "cluster": "subscription_ratio/cluster.json",
   "experiment_config": "harness/experiment_configs/eq1_2_exp_counts.json",
   "master_seed": 1649098044,
@@ -65,6 +65,34 @@
       }
     },
     {
+      "name": "m0.048",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "INFER_APP_PRICING__SLOT1": "lfc",
+        "INFER_APP_BUDGET__SLOT1": "201",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
+      }
+    },
+    {
+      "name": "m0.072",
+      "scheduler": "lfc",
+      "units": [
+        "exp_ratio_1_5_*"
+      ],
+      "env": {
+        "INFER_APP_PRICING__SLOT1": "lfc",
+        "INFER_APP_BUDGET__SLOT1": "301",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
+      }
+    },
+    {
       "name": "m0.096",
       "scheduler": "lfc",
       "units": [
@@ -72,7 +100,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "402"
+        "INFER_APP_BUDGET__SLOT1": "402",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -83,7 +114,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "803"
+        "INFER_APP_BUDGET__SLOT1": "803",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -94,7 +128,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "1209"
+        "INFER_APP_BUDGET__SLOT1": "1209",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -105,7 +142,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "1610"
+        "INFER_APP_BUDGET__SLOT1": "1610",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -116,7 +156,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "2414"
+        "INFER_APP_BUDGET__SLOT1": "2414",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -127,7 +170,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "3217"
+        "INFER_APP_BUDGET__SLOT1": "3217",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -138,7 +184,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "4183"
+        "INFER_APP_BUDGET__SLOT1": "4183",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -149,7 +198,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "5149"
+        "INFER_APP_BUDGET__SLOT1": "5149",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -160,7 +212,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "6438"
+        "INFER_APP_BUDGET__SLOT1": "6438",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {
@@ -171,7 +226,10 @@
       ],
       "env": {
         "INFER_APP_PRICING__SLOT1": "lfc",
-        "INFER_APP_BUDGET__SLOT1": "9654"
+        "INFER_APP_BUDGET__SLOT1": "9654",
+        "INFER_APP_VALUE__SLOT1": "4183",
+        "INFER_APP_PACE_MIN_FRAC__SLOT1": "0.6",
+        "INFER_APP_PACE_HOLD__SLOT1": "1"
       }
     },
     {

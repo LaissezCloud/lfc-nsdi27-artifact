@@ -118,8 +118,8 @@ func Price(n EA.NodeSpec, b EA.OrderBook, gs string) float64 {
 	useful := DUT.Useful_rate(n, gs)
 	// 0.01 floor: the matching engine treats a zero price as a market order.
 	retPrice := max(0.01, valuePerWork*useful)
-	log.Printf("[infer-app pricing] gs=%s node=%s bestBid=%.3f bestAsk=%.3f required=%.3f committed=%.3f value_per_work=%.4f useful_rate=%.3f budget=%.2f price=%.3f",
-		gs, n.NodeType, b.BestBid, b.BestAsk, DUT.Required_work_per_time(), DUT.Committed_work_per_time(), valuePerWork, useful, DUT.Remaining_budget(), retPrice)
+	log.Printf("[infer-app pricing] gs=%s node=%s bestBid=%.3f bestAsk=%.3f required=%.3f committed=%.3f value_per_work=%.4f useful_rate=%.3f budget=%.2f price=%.3f mu=%.3f",
+		gs, n.NodeType, b.BestBid, b.BestAsk, DUT.Required_work_per_time(), DUT.Committed_work_per_time(), valuePerWork, useful, DUT.Remaining_budget(), retPrice, DUT.Pace_multiplier())
 	return retPrice
 }
 
